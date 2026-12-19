@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Integrado do Ministério Público — Cidade dos Artistas - SP</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+    }
+    .a4-paper {
+      font-family: 'Times New Roman', Georgia, serif;
+      background: #ffffff;
+      width: 100%;
+      max-width: 794px;
+      min-height: 1020px;
+      margin: 0 auto;
+      padding: 46px 56px 52px 56px;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+      border: 1px solid #cbd5e1;
+      color: #111827;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+      font-size: 13.5px;
+    }
+    .a4-paper p {
+      text-align: justify;
+      margin-bottom: 10px;
+    }
+    .a4-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-32deg);
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      opacity: 0.04;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      font-family: 'Inter', sans-serif;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .toast-enter {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-area, #print-area * { visibility: visible !important; }
+      #print-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 18mm 20mm !important;
+        max-width: none !important;
+        min-height: auto !important;
+      }
+      @page { size: A4; margin: 0; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-[9000] hidden items-center justify-center p-4">
+    <div id="modal-content" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] overflow-y-auto p-6"></div>
+  </div>
+
+  <!-- =========================================================
+       LOGIN & CADASTRO SCREEN
+  ========================================================== -->
+  <div id="auth-screen" class="min-h-screen flex flex-col lg:flex-row bg-slate-950">
+    <!-- Left Branding Panel -->
+    <div class="lg:w-5/12 p-8 lg:p-12 flex flex-col justify-between bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#94a3b8 1px, transparent 1px); background-size: 24px 24px;"></div>
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wide text-slate-200 mb-6">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i>
+          Portal Unificado • Cidade dos Artistas - SP
+        </div>
+        <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+          Sistema de Emissão de Peças do Ministério Público
+        </h1>
+        <p class="mt-4 text-slate-300 text-sm lg:text-base leading-relaxed">
+          Plataforma integrada para elaboração, padronização e controle de peças processuais e atos extrajudiciais do <strong class="text-white">MPSP</strong>, <strong class="text-white">MPF</strong> e <strong class="text-white">PGR</strong>, com acesso segmentado por órgão e suporte a múltiplos vínculos institucionais.
+        </p>
+
+        <!-- Real-life Logo Showcase -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-white rounded-xl p-3 flex items-center justify-center shadow-lg border border-white/20 h-20" data-logo-slot="MPSP"></div>
+          <div class="bg-white rounded-xl p-3 flex items-center justify-center shadow-lg border border-white/20 h-20" data-logo-slot="MPF"></div>
+          <div class="bg-white rounded-xl p-3 flex items-center justify-center shadow-lg border border-white/20 h-20" data-logo-slot="PGR"></div>
+        </div>
+      </div>
+
+      <div class="relative z-10 mt-10 pt-6 border-t border-white/10 grid grid-cols-3 gap-4 text-center">
+        <div>
+          <div class="text-2xl font-extrabold text-white" id="login-stat-templates">46</div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Modelos Oficiais</div>
+        </div>
+        <div>
+          <div class="text-2xl font-extrabold text-white">3</div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Órgãos Integrados</div>
+        </div>
+        <div>
+          <div class="text-2xl font-extrabold text-white">A4</div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Timbrado & PDF</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Auth Form Panel -->
+    <div class="lg:w-7/12 p-6 lg:p-12 flex items-center justify-center bg-slate-50">
+      <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+        <!-- Auth Tabs -->
+        <div class="flex border-b border-slate-200 bg-slate-50/70">
+          <button id="tab-login-btn" type="button" class="flex-1 py-3.5 text-sm font-semibold border-b-2 border-slate-900 text-slate-900 transition">
+            Acessar Sistema
+          </button>
+          <button id="tab-register-btn" type="button" class="flex-1 py-3.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">
+            Solicitar Acesso
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-panel" class="p-6 lg:p-8">
+          <h2 class="text-xl font-bold text-slate-900">Identificação do Membro</h2>
+          <p class="text-sm text-slate-500 mt-1">Informe suas credenciais institucionais para acessar os órgãos autorizados.</p>
+
+          <form id="login-form" class="mt-5 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Usuário / Matrícula</label>
+              <input id="login-username" type="text" required placeholder="Ex: admin, membro.duplo, promotor.mpsp"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Senha</label>
+              <input id="login-password" type="password" required placeholder="••••••••"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-900" />
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              Entrar no Portal
+            </button>
+          </form>
+
+          <!-- Quick Demo Accounts -->
+          <div class="mt-6 pt-5 border-t border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-3">Acesso Rápido (Perfis de Demonstração)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="quick-login-buttons"></div>
+          </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-panel" class="p-6 lg:p-8 hidden">
+          <h2 class="text-xl font-bold text-slate-900">Solicitar Cadastro</h2>
+          <p class="text-sm text-slate-500 mt-1">Cadastros ficam pendentes até aprovação manual da Administração.</p>
+
+          <form id="register-form" class="mt-5 space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo</label>
+                <input id="reg-name" type="text" required placeholder="Dr. João Silva"
+                  class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Cargo / Função</label>
+                <input id="reg-role" type="text" required placeholder="Promotor de Justiça"
+                  class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Usuário</label>
+                <input id="reg-username" type="text" required placeholder="joao.silva"
+                  class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Senha</label>
+                <input id="reg-password" type="password" required minlength="4" placeholder="Mínimo 4 dígitos"
+                  class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-2">Órgão(s) de Lotação Solicitado(s)</label>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold">
+                  <input type="checkbox" name="reg-org" value="MPSP" class="accent-red-700" checked />
+                  <span>MPSP</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold">
+                  <input type="checkbox" name="reg-org" value="MPF" class="accent-indigo-900" />
+                  <span>MPF</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold">
+                  <input type="checkbox" name="reg-org" value="PGR" class="accent-blue-950" />
+                  <span>PGR</span>
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              Enviar Solicitação de Acesso
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION SHELL
+  ========================================================== -->
+  <div id="app-screen" class="hidden min-h-screen flex flex-col">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-sm">
+      <div class="max-w-[1600px] mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <!-- Brand & Current Organ -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="bg-white rounded-lg px-2 py-1 h-9 flex items-center justify-center shrink-0" id="header-organ-logo"></div>
+          <div class="min-w-0 hidden sm:block">
+            <div class="text-sm font-bold leading-tight truncate" id="header-organ-title">Ministério Público</div>
+            <div class="text-[11px] text-slate-400 truncate">Cidade dos Artistas - SP</div>
+          </div>
+        </div>
+
+        <!-- Center Navigation -->
+        <nav class="flex items-center gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700/60 overflow-x-auto max-w-full">
+          <button type="button" data-nav="catalog" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition bg-white text-slate-900 shadow-xs">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+            Modelos
+          </button>
+          <button type="button" data-nav="editor" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-300 hover:text-white">
+            <i data-lucide="file-pen-line" class="w-3.5 h-3.5"></i>
+            Emissor
+          </button>
+          <button type="button" data-nav="history" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-300 hover:text-white">
+            <i data-lucide="archive" class="w-3.5 h-3.5"></i>
+            Emitidos
+            <span id="history-count-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-slate-700 text-slate-200">0</span>
+          </button>
+          <button type="button" data-nav="admin" id="nav-admin-btn" class="nav-btn hidden px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-amber-300 hover:text-amber-200">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            Admin
+            <span id="pending-count-badge" class="hidden ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500 text-slate-950 font-bold">0</span>
+          </button>
+        </nav>
+
+        <!-- Right User & Organ Switcher -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="hidden md:flex flex-col items-end">
+            <span class="text-xs font-semibold text-white leading-tight" id="current-user-name">Usuário</span>
+            <span class="text-[10px] text-slate-400" id="current-user-orgs">MPSP</span>
+          </div>
+          <button type="button" id="logout-btn" title="Sair do Sistema" class="p-2 rounded-lg bg-slate-800 hover:bg-red-600/80 text-slate-300 hover:text-white transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Organ Selector Ribbon (shows ONLY authorized organs) -->
+      <div class="bg-slate-950/90 border-t border-slate-800/80">
+        <div class="max-w-[1600px] mx-auto px-4 py-2 flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Órgão Ativo:</span>
+            <div id="organ-switcher-tabs" class="flex items-center gap-1.5 flex-wrap"></div>
+          </div>
+          <div class="text-[11px] text-slate-400 hidden sm:flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-3 h-3 text-slate-500"></i>
+            Comarca / Subseção: <strong class="text-slate-200">Cidade dos Artistas - SP</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 lg:p-6">
+
+      <!-- VIEW 1: CATALOG OF TEMPLATES -->
+      <section id="view-catalog" class="space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900" id="catalog-heading">Catálogo de Peças Processuais</h2>
+            <p class="text-sm text-slate-500 mt-0.5" id="catalog-subheading">Selecione um modelo para preencher os dados e emitir com papel timbrado oficial.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+            <div class="relative flex-1 sm:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="catalog-search" type="text" placeholder="Buscar peça (ex: denúncia, ANPP, ADI, TAC...)"
+                class="w-full pl-9 pr-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15" />
+            </div>
+            <select id="catalog-category" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15">
+              <option value="ALL">Todas as Áreas</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- VIEW 2: DOCUMENT EDITOR & LIVE A4 PREVIEW -->
+      <section id="view-editor" class="hidden">
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" id="back-to-catalog-btn" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 shrink-0" title="Voltar ao Catálogo">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="editor-organ-badge" class="px-2 py-0.5 rounded text-[11px] font-bold text-white bg-slate-800">MPSP</span>
+                <h2 id="editor-template-title" class="text-base lg:text-lg font-bold text-slate-900 truncate">Selecione um modelo</h2>
+              </div>
+              <p id="editor-template-meta" class="text-xs text-slate-500 truncate">Base legal e estrutura oficial do Ministério Público.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap shrink-0">
+            <button type="button" id="btn-toggle-watermark" class="px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="stamp" class="w-3.5 h-3.5"></i>
+              Marca d'água
+            </button>
+            <button type="button" id="btn-copy-text" class="px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              Copiar Texto
+            </button>
+            <button type="button" id="btn-export-doc" class="px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              Baixar .DOC
+            </button>
+            <button type="button" id="btn-print-pdf" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              Imprimir / PDF
+            </button>
+            <button type="button" id="btn-save-emit" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white flex items-center gap-1.5 shadow-xs">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              Emitir e Protocolar
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+          <!-- Left Form Panel -->
+          <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs xl:sticky xl:top-32 xl:max-h-[calc(100vh-145px)] overflow-y-auto custom-scroll">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-500"></i>
+                Dados da Peça Processual
+              </h3>
+              <button type="button" id="btn-fill-example" class="text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 bg-indigo-50 px-2.5 py-1 rounded-md transition">
+                Preencher exemplo
+              </button>
+            </div>
+            <div id="editor-form-fields" class="space-y-3.5"></div>
+          </div>
+
+          <!-- Right A4 Live Preview -->
+          <div class="xl:col-span-7 overflow-x-auto pb-6">
+            <div id="print-area" class="a4-paper rounded-sm">
+              <!-- Populated live by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: HISTORY OF EMITTED DOCUMENTS -->
+      <section id="view-history" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Documentos Emitidos e Protocolados</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Registro de peças geradas nos órgãos em que você possui acesso.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="history-search" type="text" placeholder="Filtrar por protocolo, título ou réu..."
+              class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15 w-full sm:w-64" />
+          </div>
+        </div>
+        <div id="history-list" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"></div>
+      </section>
+
+      <!-- VIEW 4: ADMIN PANEL -->
+      <section id="view-admin" class="hidden space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Usuários Ativos</div>
+            <div class="text-3xl font-extrabold text-slate-900 mt-1" id="admin-stat-active">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="text-xs font-semibold text-amber-600 uppercase tracking-wide">Pendentes de Aprovação</div>
+            <div class="text-3xl font-extrabold text-amber-600 mt-1" id="admin-stat-pending">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total de Emissões</div>
+            <div class="text-3xl font-extrabold text-slate-900 mt-1" id="admin-stat-docs">0</div>
+          </div>
+        </div>
+
+        <!-- Users & Multi-Organ Access Management -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Gestão de Membros e Vínculos por Órgão</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Aprove cadastros manualmente e marque um ou mais órgãos (MPSP, MPF, PGR) para cada usuário.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3">Membro / Cargo</th>
+                  <th class="px-4 py-3">Usuário</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3">Órgãos Autorizados (Múltiplos)</th>
+                  <th class="px-4 py-3 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Audit Log -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-slate-200">
+            <h3 class="text-base font-bold text-slate-900">Registro de Auditoria e Acessos</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Histórico operacional de logins, alterações de permissão e emissões de documentos.</p>
+          </div>
+          <div class="overflow-x-auto max-h-96 overflow-y-auto custom-scroll">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 uppercase tracking-wider text-slate-500 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-4 py-2.5">Data / Hora</th>
+                  <th class="px-4 py-2.5">Usuário</th>
+                  <th class="px-4 py-2.5">Órgão</th>
+                  <th class="px-4 py-2.5">Ação</th>
+                  <th class="px-4 py-2.5">Detalhes</th>
+                </tr>
+              </thead>
+              <tbody id="admin-logs-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. REAL-LIFE OFFICIAL-STYLE VECTOR LOGOS (MPSP, MPF, PGR)
+    // =========================================================================
+    const ORGANS = {
+      MPSP: {
+        id: 'MPSP',
+        sigla: 'MPSP',
+        nome: 'Ministério Público do Estado de São Paulo',
+        unidade: 'Promotoria de Justiça da Comarca de Cidade dos Artistas',
+        local: 'Cidade dos Artistas - SP',
+        endereco: 'Av. das Artes, nº 1000, Fórum de Cidade dos Artistas - SP • CEP 01000-000',
+        contato: 'Tel.: (11) 3000-0100 • E-mail: pj.cidadedosartistas@mpsp.mp.br',
+        accent: '#b80f18',
+        accentDark: '#8c0a11',
+        badgeBg: 'bg-red-700',
+        borderClass: 'border-red-700',
+        softBg: 'bg-red-50',
+        softText: 'text-red-800',
+        cargoPadrao: 'Promotor(a) de Justiça',
+        juizoPadrao: 'EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DE DIREITO DA ___ VARA CRIMINAL DA COMARCA DE CIDADE DOS ARTISTAS - SP',
+        logoSvg: (compact = false) => compact
+          ? `<svg viewBox="0 0 185 48" class="h-7 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="MPSP">
+               <text x="0" y="38" font-family="Arial Black, Inter, Arial, sans-serif" font-weight="900" font-size="42" letter-spacing="-2.5" fill="#212125">MP</text>
+               <text x="69" y="38" font-family="Arial Black, Inter, Arial, sans-serif" font-weight="900" font-size="42" letter-spacing="-2.5" fill="#b80f18">SP</text>
+               <line x1="136" y1="8" x2="136" y2="40" stroke="#cbd5e1" stroke-width="2"/>
+               <text x="142" y="21" font-family="Arial, sans-serif" font-weight="700" font-size="8.5" fill="#212125">MINISTÉRIO</text>
+               <text x="142" y="30" font-family="Arial, sans-serif" font-weight="700" font-size="8.5" fill="#212125">PÚBLICO</text>
+               <text x="142" y="39" font-family="Arial, sans-serif" font-weight="700" font-size="7.5" fill="#b80f18">SÃO PAULO</text>
+             </svg>`
+          : `<svg viewBox="0 0 260 66" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Ministério Público do Estado de São Paulo">
+               <text x="0" y="47" font-family="Arial Black, Inter, Arial, sans-serif" font-weight="900" font-size="54" letter-spacing="-3" fill="#212125">MP</text>
+               <text x="89" y="47" font-family="Arial Black, Inter, Arial, sans-serif" font-weight="900" font-size="54" letter-spacing="-3" fill="#b80f18">SP</text>
+               <text x="2" y="61" font-family="Arial, sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.4" fill="#212125">MINISTÉRIO PÚBLICO DO ESTADO DE SÃO PAULO</text>
+             </svg>`
+      },
+      MPF: {
+        id: 'MPF',
+        sigla: 'MPF',
+        nome: 'Ministério Público Federal',
+        unidade: 'Procuradoria da República no Município de Cidade dos Artistas - SP',
+        local: 'Cidade dos Artistas - SP',
+        endereco: 'Rua da República Federal, nº 450, Centro — Cidade dos Artistas - SP • CEP 01010-000',
+        contato: 'Tel.: (11) 3000-0200 • E-mail: prm-cidadedosartistas@mpf.mp.br',
+        accent: '#1f1759',
+        accentDark: '#15103d',
+        badgeBg: 'bg-indigo-950',
+        borderClass: 'border-indigo-900',
+        softBg: 'bg-indigo-50',
+        softText: 'text-indigo-950',
+        cargoPadrao: 'Procurador(a) da República',
+        juizoPadrao: 'EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) FEDERAL DA ___ VARA FEDERAL DE CIDADE DOS ARTISTAS - SEÇÃO JUDICIÁRIA DE SÃO PAULO',
+        logoSvg: (compact = false) => compact
+          ? `<svg viewBox="0 0 185 48" class="h-7 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="MPF">
+               <text x="0" y="34" font-family="Arial Black, Inter, Arial, sans-serif" font-weight="900" font-size="38" letter-spacing="-1.5" fill="#1f1759">MPF</text>
+               <text x="1" y="45" font-family="Arial, sans-serif" font-weight="700" font-size="8.6" fill="#18181b">Ministério Público Federal</text>
+             </svg>`
+          : `<svg viewBox="0 0 210 66" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Ministério Público Federal">
+               <text x="2" y="46" font-family="Arial Black, Inter, Arial, sans-serif" font-weight="900" font-size="56" letter-spacing="-2" fill="#1f1759">MPF</text>
+               <text x="4" y="61" font-family="Arial, sans-serif" font-weight="700" font-size="13.2" letter-spacing="-0.2" fill="#18181b">Ministério Público Federal</text>
+             </svg>`
+      },
+      PGR: {
+        id: 'PGR',
+        sigla: 'PGR',
+        nome: 'Procuradoria-Geral da República',
+        unidade: 'Ministério Público Federal • Procuradoria-Geral da República (Brasília - DF)',
+        local: 'Brasília - DF (Atuação ref. Cidade dos Artistas - SP)',
+        endereco: 'SAF Sul Quadra 4 Conjunto C — Brasília - DF • CEP 70050-900',
+        contato: 'Tel.: (61) 3105-5100 • Portal: www.mpf.mp.br/pgr',
+        accent: '#000a6e',
+        accentDark: '#000647',
+        badgeBg: 'bg-blue-950',
+        borderClass: 'border-blue-950',
+        softBg: 'bg-blue-50',
+        softText: 'text-blue-950',
+        cargoPadrao: 'Procurador(a)-Geral da República',
+        juizoPadrao: 'EXCELENTÍSSIMO(A) SENHOR(A) MINISTRO(A) PRESIDENTE DO SUPREMO TRIBUNAL FEDERAL',
+        logoSvg: (compact = false) => compact
+          ? `<svg viewBox="0 0 185 48" class="h-7 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="PGR">
+               <g transform="translate(38,24) rotate(-14)">
+                 <ellipse cx="0" cy="0" rx="34" ry="18" fill="#000a6e"/>
+                 <text x="0" y="9" text-anchor="middle" transform="rotate(14)" font-family="Arial Black, Inter, Arial, sans-serif" font-weight="900" font-size="22" letter-spacing="-0.5" fill="#ffffff">PGR</text>
+               </g>
+               <text x="80" y="21" font-family="Arial, sans-serif" font-weight="800" font-size="8.5" fill="#000a6e">PROCURADORIA</text>
+               <text x="80" y="30" font-family="Arial, sans-serif" font-weight="800" font-size="8.5" fill="#000a6e">GERAL DA</text>
+               <text x="80" y="39" font-family="Arial, sans-serif" font-weight="800" font-size="8.5" fill="#000a6e">REPÚBLICA</text>
+             </svg>`
+          : `<svg viewBox="0 0 190 78" class="h-14 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Procuradoria-Geral da República">
+               <g transform="translate(95,28) rotate(-13)">
+                 <ellipse cx="0" cy="0" rx="54" ry="23" fill="#000a6e"/>
+                 <text x="0" y="12" text-anchor="middle" transform="rotate(13)" font-family="Arial Black, Inter, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="-0.5" fill="#ffffff">PGR</text>
+               </g>
+               <text x="95" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11.2" letter-spacing="0.4" fill="#111827">PROCURADORIA GERAL</text>
+               <text x="95" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11.2" letter-spacing="0.4" fill="#111827">DA REPÚBLICA</text>
+             </svg>`
+      }
+    };
+
+    // =========================================================================
+    // 2. COMPLETE CATALOG OF 46 PROCEDURAL DOCUMENT TEMPLATES
+    // =========================================================================
+    const TEMPLATES = [
+      // ----------------- MPSP: CRIMINAL -----------------
+      {
+        id: 'mpsp-denuncia', organ: 'MPSP', category: 'Criminal',
+        title: 'Denúncia Criminal',
+        legalRef: 'Arts. 24 e 41 do CPP',
+        summary: 'Peça acusatória inaugural da Ação Penal Pública Incondicionada.',
+        defaultFields: {
+          enderecamento: ORGANS.MPSP.juizoPadrao,
+          processo: 'IP nº 2026.000142-3 / DDM - Cidade dos Artistas',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'FULANO DE TAL, brasileiro, portador do RG nº 00.000.000-0 SSP/SP',
+          assunto: 'Imputação do crime previsto no art. 155, § 4º, do Código Penal',
+          fatos: 'Consta dos inclusos autos de inquérito policial que, no dia ___ de ___________ de 2026, por volta das ___h___, na Avenida das Artes, nesta Comarca de Cidade dos Artistas - SP, o denunciado subtraiu, para si ou para outrem, coisa alheia móvel pertencente à vítima, conforme boletim de ocorrência, laudo pericial e depoimentos colhidos em sede policial.',
+          fundamentacao: 'A materialidade delitiva encontra-se plenamente demonstrada pelo boletim de ocorrência, auto de exibição e apreensão e laudo de avaliação. Os indícios suficientes de autoria recaem sobre o denunciado, que foi reconhecido pelas testemunhas e pela vítima, subsumindo-se a conduta ao tipo penal descrito no art. 155, § 4º, do Código Penal.',
+          pedidos: 'Ante o exposto, o Ministério Público do Estado de São Paulo DENUNCIA o acusado como incurso nas penas do dispositivo supra e requer que, recebida e autuada esta, seja o réu citado para responder à acusação no prazo legal, prosseguindo-se nos termos dos arts. 396 e seguintes do Código de Processo Penal, até final condenação, ouvindo-se as testemunhas do rol abaixo.'
+        }
+      },
+      {
+        id: 'mpsp-arquivamento-ip', organ: 'MPSP', category: 'Criminal',
+        title: 'Promoção de Arquivamento de IP',
+        legalRef: 'Art. 28 do CPP (Lei 13.964/2019)',
+        summary: 'Promoção fundamentada de arquivamento de inquérito policial por ausência de justa causa ou atipicidade.',
+        defaultFields: {
+          processo: 'IP nº 2026.000188-0',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Investigado: NÃO IDENTIFICADO / A APURAR',
+          assunto: 'Arquivamento de Inquérito Policial por ausência de elementos mínimos de autoria',
+          fatos: 'Trata-se de inquérito policial instaurado para apurar suposto delito ocorrido nesta Comarca de Cidade dos Artistas - SP. Foram realizadas as diligências investigativas de praxe, incluindo oitiva de testemunhas e requisição de imagens de monitoramento.',
+          fundamentacao: 'Esgotadas todas as linhas investigativas disponíveis, não foram angariados indícios mínimos de autoria ou materialidade que autorizem o oferecimento de denúncia. Ausente a justa causa exigida pelo art. 395, inciso III, do Código de Processo Penal, impõe-se o arquivamento do feito, ressalvada a possibilidade de reabertura em caso de novas provas (art. 18 do CPP).',
+          pedidos: 'Diante do exposto, o Ministério Público do Estado de São Paulo promove o ARQUIVAMENTO do presente inquérito policial, determinando-se a comunicação à vítima, ao investigado e à autoridade policial, nos termos do art. 28, caput, do Código de Processo Penal.'
+        }
+      },
+      {
+        id: 'mpsp-req-ip', organ: 'MPSP', category: 'Criminal',
+        title: 'Requisição de Instauração de IP',
+        legalRef: 'Art. 5º, II, do CPP e Art. 129, VIII, da CF',
+        summary: 'Requisição direta à Polícia Civil para instauração de Inquérito Policial.',
+        defaultFields: {
+          enderecamento: 'ILUSTRÍSSIMO(A) SENHOR(A) DELEGADO(A) DE POLÍCIA TITULAR DO ___ DISTRITO POLICIAL DE CIDADE DOS ARTISTAS - SP',
+          processo: 'Notícia de Fato nº 2026.000091-1',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Averiguado: A identificar / Fulano de Tal',
+          assunto: 'Instauração de Inquérito Policial para apuração de delito de ação penal pública',
+          fatos: 'Chegou ao conhecimento desta Promotoria de Justiça de Cidade dos Artistas - SP notícia de fato narrando conduta em tese delituosa ocorrida em ___/___/2026, conforme documentos anexos.',
+          fundamentacao: 'Com fulcro no art. 129, inciso VIII, da Constituição Federal, e no art. 5º, inciso II, do Código de Processo Penal, incumbe ao Ministério Público requisitar diligências investigatórias e a instauração de inquérito policial diante de elementos que indiquem a possível prática de infração penal.',
+          pedidos: 'REQUISITA-SE a Vossa Senhoria a instauração de Inquérito Policial para completa apuração dos fatos, com a realização das seguintes diligências preliminares: (a) oitiva da vítima e testemunhas; (b) apreensão e perícia dos objetos pertinentes; (c) remessa dos autos ao MP no prazo legal de 30 (trinta) dias.'
+        }
+      },
+      {
+        id: 'mpsp-cota-diligencias', organ: 'MPSP', category: 'Criminal',
+        title: 'Cota Ministerial — Diligências Complementares',
+        legalRef: 'Art. 16 e Art. 47 do CPP',
+        summary: 'Devolução dos autos à delegacia para cumprimento de diligências imprescindíveis à denúncia.',
+        defaultFields: {
+          processo: 'IP nº 2026.000210-7',
+          partePassiva: 'Indiciado: FULANO DE TAL',
+          assunto: 'Baixa dos autos à Polícia Civil para diligências imprescindíveis',
+          fatos: 'Os presentes autos foram remetidos a esta Promotoria de Justiça para análise da opinio delicti.',
+          fundamentacao: 'Verifica-se, entretanto, que o conjunto probatório ainda não está maduro para a formação segura da convicção ministerial, pendendo diligências essenciais para esclarecimento da materialidade e da autoria delitiva.',
+          pedidos: 'Requer-se o retorno dos autos à autoridade policial de Cidade dos Artistas - SP, pelo prazo de 30 (trinta) dias, para que sejam cumpridas as seguintes diligências:\n1. Juntada de laudo pericial definitivo;\n2. Oitiva da testemunha presencial indicada às fls. ___;\n3. Folha de antecedentes criminais atualizada do investigado.'
+        }
+      },
+      {
+        id: 'mpsp-flagrante', organ: 'MPSP', category: 'Criminal',
+        title: 'Manifestação em Auto de Prisão em Flagrante',
+        legalRef: 'Art. 310 do CPP',
+        summary: 'Parecer em audiência de custódia opinando pela homologação, preventiva ou liberdade provisória.',
+        defaultFields: {
+          processo: 'APF nº 1002345-12.2026.8.26.0000',
+          partePassiva: 'Autuado: FULANO DE TAL',
+          assunto: 'Manifestação sobre homologação de flagrante e medidas cautelares (Audiência de Custódia)',
+          fatos: 'Trata-se de Auto de Prisão em Flagrante lavrado pela autoridade policial de Cidade dos Artistas - SP em desfavor do autuado pela prática, em tese, de crime previsto no Código Penal.',
+          fundamentacao: 'O auto formalmente cumpre os requisitos dos arts. 302 e 304 do CPP, não havendo ilegalidade ou abuso. Analisando a necessidade da custódia cautelar à luz dos arts. 312 e 313 do CPP, verificam-se presentes o fumus comissi delicti e o periculum libertatis diante da gravidade concreta da conduta e do risco de reiteração delitiva.',
+          pedidos: 'Ante o exposto, manifesta-se o Ministério Público pela HOMOLOGAÇÃO da prisão em flagrante e sua CONVERSÃO em prisão preventiva, expedindo-se o competente mandado de prisão no BNMP.'
+        }
+      },
+      {
+        id: 'mpsp-preventiva', organ: 'MPSP', category: 'Criminal',
+        title: 'Pedido de Prisão Preventiva / Temporária',
+        legalRef: 'Arts. 311 a 313 do CPP / Lei 7.960/89',
+        summary: 'Representação ou requerimento cautelar de prisão para garantia da ordem pública ou instrução.',
+        defaultFields: {
+          processo: 'IP nº 2026.000315-2',
+          partePassiva: 'Representado: FULANO DE TAL',
+          assunto: 'Requerimento de decretação de prisão preventiva',
+          fatos: 'Apura-se nos autos crime doloso punido com pena privativa de liberdade máxima superior a 4 (quatro) anos, cometido na Comarca de Cidade dos Artistas - SP.',
+          fundamentacao: 'Encontram-se sobejamente preenchidos os pressupostos do art. 312 do CPP: prova da materialidade e indícios suficientes de autoria. As medidas cautelares diversas da prisão (art. 319 do CPP) mostram-se insuficientes e inadequadas frente à gravidade concreta e ao risco de frustração da aplicação da lei penal.',
+          pedidos: 'Requer o Ministério Público a DECRETAÇÃO DA PRISÃO PREVENTIVA do representado, com fundamento nos arts. 311, 312 e 313, inciso I, do CPP, expedindo-se o respectivo mandado de prisão.'
+        }
+      },
+      {
+        id: 'mpsp-anpp', organ: 'MPSP', category: 'Criminal',
+        title: 'Acordo de Não Persecução Penal (ANPP)',
+        legalRef: 'Art. 28-A do CPP',
+        summary: 'Instrumento de solução consensual penal para delitos sem violência ou grave ameaça.',
+        defaultFields: {
+          processo: 'IP nº 2026.000275-0',
+          partePassiva: 'Investigado: FULANO DE TAL',
+          assunto: 'Proposta e Termo de Acordo de Não Persecução Penal (ANPP)',
+          fatos: 'O investigado confessou formal e circunstancialmente a prática de infração penal sem violência ou grave ameaça, com pena mínima inferior a 4 (quatro) anos, ocorrida em Cidade dos Artistas - SP.',
+          fundamentacao: 'Preenchidos os requisitos legais do art. 28-A do CPP e não sendo caso de arquivamento, revela-se o ANPP necessário e suficiente para reprovação e prevenção do crime, observando-se as diretrizes institucionais do MPSP.',
+          pedidos: 'Propõe-se o cumprimento cumulativo das seguintes condições:\n1. Reparação do dano causado à vítima;\n2. Prestação de serviços à comunidade pelo prazo de ___ meses em entidade de Cidade dos Artistas - SP;\n3. Pagamento de prestação pecuniária no valor de R$ _________.\nCumpridas as condições, será promovida a extinção da punibilidade (art. 28-A, § 13, do CPP).'
+        }
+      },
+      {
+        id: 'mpsp-transacao', organ: 'MPSP', category: 'Criminal',
+        title: 'Transação Penal / Sursis Processual',
+        legalRef: 'Arts. 76 e 89 da Lei 9.099/95',
+        summary: 'Proposta de medida despenalizadora no âmbito do Juizado Especial Criminal.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DE DIREITO DO JUIZADO ESPECIAL CRIMINAL DE CIDADE DOS ARTISTAS - SP',
+          processo: 'TC nº 0004521-10.2026.8.26.0000',
+          partePassiva: 'Autor do Fato: FULANO DE TAL',
+          assunto: 'Proposta de Transação Penal',
+          fatos: 'Trata-se de Termo Circunstanciado lavrado por infração de menor potencial ofensivo registrada em Cidade dos Artistas - SP.',
+          fundamentacao: 'Não sendo caso de arquivamento e não incidindo os óbices do art. 76, § 2º, da Lei nº 9.099/95, mostra-se cabível a aplicação imediata de pena restritiva de direitos ou multa.',
+          pedidos: 'Propõe o Ministério Público a TRANSAÇÃO PENAL consistente no pagamento de prestação pecuniária ou prestação de serviços à comunidade pelo prazo de ___ meses, advertindo-se que o descumprimento injustificado implicará retomada da persecução penal.'
+        }
+      },
+      {
+        id: 'mpsp-alegacoes', organ: 'MPSP', category: 'Criminal',
+        title: 'Alegações Finais (Memoriais)',
+        legalRef: 'Art. 403, § 3º, do CPP',
+        summary: 'Memoriais escritos após encerrada a instrução criminal.',
+        defaultFields: {
+          processo: 'Ação Penal nº 1500892-33.2026.8.26.0000',
+          partePassiva: 'Réu: FULANO DE TAL',
+          assunto: 'Memoriais finais do Ministério Público',
+          fatos: 'Findada a instrução criminal sob o crivo do contraditório e da ampla defesa na ___ Vara Criminal de Cidade dos Artistas - SP, os autos vieram com vista ao Ministério Público.',
+          fundamentacao: 'A prova oral colhida em juízo confirmou integralmente os termos da denúncia. As versões apresentadas pela defesa restaram isoladas e desamparadas de elementos idôneos. A materialidade e a autoria estão estreme de dúvidas, não incidindo excludentes de ilicitude ou culpabilidade.',
+          pedidos: 'Pelo exposto, requer o Ministério Público seja JULGADA PROCEDENTE a pretensão punitiva estatal, condenando-se o réu nas penas do delito imputado na denúncia, com fixação do regime inicial cabível e reparação mínima dos danos à vítima (art. 387, IV, do CPP).'
+        }
+      },
+      {
+        id: 'mpsp-contrarrazoes', organ: 'MPSP', category: 'Criminal',
+        title: 'Contrarrazões de Apelação Criminal',
+        legalRef: 'Art. 600 do CPP',
+        summary: 'Resposta ministerial ao recurso de apelação interposto pela defesa.',
+        defaultFields: {
+          enderecamento: 'EGRÉGIO TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO — COLENDA CÂMARA DE DIREITO CRIMINAL',
+          processo: 'Apelação nº 1500892-33.2026.8.26.0000',
+          partePassiva: 'Apelante: FULANO DE TAL',
+          assunto: 'Contrarrazões de Apelação do Ministério Público',
+          fatos: 'Insurge-se o apelante contra a respeitável sentença condenatória proferida pelo Juízo da ___ Vara Criminal de Cidade dos Artistas - SP.',
+          fundamentacao: 'A decisão recorrida não merece qualquer reparo. O magistrado analisou minuciosamente o conjunto probatório e realizou a dosimetria da pena em estrita observância ao método trifásico do art. 68 do Código Penal, afastando teses defensivas destituídas de lastro.',
+          pedidos: 'Ante o exposto, pugna o Ministério Público pelo CONHECIMENTO e DESPROVIMENTO do recurso interposto, mantendo-se integralmente a r. sentença condenatória por seus próprios fundamentos.'
+        }
+      },
+      {
+        id: 'mpsp-rese', organ: 'MPSP', category: 'Criminal',
+        title: 'Recurso em Sentido Estrito (RESE)',
+        legalRef: 'Art. 581 do CPP',
+        summary: 'Interposição e razões de recurso contra decisões interlocutórias previstas no rol legal.',
+        defaultFields: {
+          processo: 'Processo nº 1500450-11.2026.8.26.0000',
+          partePassiva: 'Recorrido: FULANO DE TAL',
+          assunto: 'Interposição de Recurso em Sentido Estrito',
+          fatos: 'O juízo a quo proferiu decisão rejeitando a denúncia / impronunciando o réu / concedendo habeas corpus na Comarca de Cidade dos Artistas - SP.',
+          fundamentacao: 'A r. decisão diverge dos elementos constantes dos autos e da jurisprudência consolidada do Tribunal de Justiça de São Paulo e dos Tribunais Superiores, preenchendo os requisitos de admissibilidade do art. 581 do CPP.',
+          pedidos: 'Requer-se o recebimento do presente recurso, com juízo de retratação (art. 589 do CPP), ou, mantendo-se a decisão, a remessa ao Egrégio Tribunal de Justiça de São Paulo para reforma.'
+        }
+      },
+      {
+        id: 'mpsp-juri', organ: 'MPSP', category: 'Criminal',
+        title: 'Alegações Finais — Tribunal do Júri (Pronúncia)',
+        legalRef: 'Art. 413 do CPP',
+        summary: 'Manifestação ministerial requerendo pronúncia em crimes dolosos contra a vida.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DE DIREITO DA VARA DO JÚRI DE CIDADE DOS ARTISTAS - SP',
+          processo: 'Processo nº 1500777-22.2026.8.26.0000',
+          partePassiva: 'Réu: FULANO DE TAL',
+          assunto: 'Requerimento de decisão de pronúncia',
+          fatos: 'Encerrada a primeira fase do procedimento do Tribunal do Júri (judicium accusationis), restou apurado crime doloso contra a vida ocorrido em Cidade dos Artistas - SP.',
+          fundamentacao: 'A materialidade está comprovada pelo laudo necroscópico/lesões corporais, e os indícios suficientes de autoria emergem dos depoimentos colhidos. Nesta fase vigora o princípio in dubio pro societate, devendo a causa ser submetida ao juízo natural do Conselho de Sentença.',
+          pedidos: 'Requer o Ministério Público a PRONÚNCIA do réu, nos termos do art. 413 do CPP, a fim de que seja submetido a julgamento perante o Tribunal do Júri da Comarca de Cidade dos Artistas - SP.'
+        }
+      },
+      // ----------------- MPSP: CÍVEL E EXTRAJUDICIAL -----------------
+      {
+        id: 'mpsp-portaria-ic', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Portaria de Instauração de Inquérito Civil',
+        legalRef: 'Resolução CNMP nº 23/2007',
+        summary: 'Abertura formal de investigação extrajudicial para tutela de interesses difusos ou coletivos.',
+        defaultFields: {
+          processo: 'IC nº 14.0001.0000123/2026-1',
+          partePassiva: 'Investigado: Órgão / Empresa / Pessoa Física',
+          assunto: 'Instauração de Inquérito Civil — Tutela de Direitos Difusos e Coletivos',
+          fatos: 'Considerando a notícia de fato aportada nesta Promotoria de Justiça de Cidade dos Artistas - SP indicando possíveis irregularidades lesivas ao patrimônio público, meio ambiente ou consumidor.',
+          fundamentacao: 'O Ministério Público é instituição permanente essencial à função jurisdicional do Estado, incumbindo-lhe instaurar o inquérito civil e a ação civil pública para proteção de interesses difusos e coletivos (art. 129, III, da CF).',
+          pedidos: 'RESOLVE instaurar INQUÉRITO CIVIL, determinando: (1) registro no sistema eletrônico; (2) expedição de ofício requisitando informações no prazo de 15 dias; (3) nomeação de secretário para secretariar os trabalhos.'
+        }
+      },
+      {
+        id: 'mpsp-pp-nf', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Despacho de Notícia de Fato / Procedimento Preparatório',
+        legalRef: 'Resolução CNMP nº 174/2017',
+        summary: 'Instauração ou conversão de Notícia de Fato em Procedimento Preparatório.',
+        defaultFields: {
+          processo: 'NF / PP nº 38.0001.0000088/2026-4',
+          partePassiva: 'Representado: Órgão ou Particular',
+          assunto: 'Instauração de Procedimento Preparatório',
+          fatos: 'Trata-se de expediente recebido nesta Promotoria de Justiça de Cidade dos Artistas - SP necessitando de coleta preliminar de informações para definição do objeto investigativo.',
+          fundamentacao: 'Nos termos do art. 2º, § 4º, da Resolução CNMP nº 23/2007, antes da instauração do inquérito civil pode o membro do Ministério Público promover diligências preliminares em procedimento preparatório pelo prazo de 90 (noventa) dias.',
+          pedidos: 'Determina-se a conversão em Procedimento Preparatório e a expedição de ofícios informativos para instrução inicial do caderno extrajudicial.'
+        }
+      },
+      {
+        id: 'mpsp-acp', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Ação Civil Pública (ACP)',
+        legalRef: 'Lei nº 7.347/1985',
+        summary: 'Petição inicial para tutela jurisdicional de interesses difusos, coletivos ou individuais homogêneos.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DE DIREITO DA ___ VARA CÍVEL DA COMARCA DE CIDADE DOS ARTISTAS - SP',
+          processo: 'Originário do IC nº 14.0001.0000123/2026-1',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Réu(s): MUNICÍPIO / EMPRESA / PESSOA FÍSICA',
+          assunto: 'Ação Civil Pública com Pedido de Tutela de Urgência',
+          fatos: 'No curso do Inquérito Civil apurou-se conduta comissiva/omissiva que viola direitos coletivos e impõe graves prejuízos à coletividade de Cidade dos Artistas - SP.',
+          fundamentacao: 'A legitimidade ativa do MPSP decorre do art. 129, III, da Constituição Federal e do art. 5º, I, da Lei nº 7.347/85. Presentes a probabilidade do direito e o perigo de dano irreversível (art. 300 do CPC).',
+          pedidos: 'Requer-se: (a) concessão de tutela de urgência determinando obrigação de fazer/não fazer sob pena de multa diária; (b) citação do réu; (c) procedência total para condenação na obrigação definitiva e reparação de danos morais coletivos.'
+        }
+      },
+      {
+        id: 'mpsp-tac', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Termo de Ajustamento de Conduta (TAC)',
+        legalRef: 'Art. 5º, § 6º, da Lei nº 7.347/85',
+        summary: 'Título executivo extrajudicial consensual para regularização de conduta lesiva.',
+        defaultFields: {
+          processo: 'IC nº 14.0001.0000155/2026-0',
+          partePassiva: 'Compromissário: EMPRESA / ENTE PÚBLICO',
+          assunto: 'Termo de Compromisso de Ajustamento de Conduta',
+          fatos: 'As partes, buscando solução consensual célere e eficaz em Cidade dos Artistas - SP, acordam medidas de adequação legal e reparação.',
+          fundamentacao: 'O presente termo possui eficácia de título executivo extrajudicial, nos termos do art. 5º, § 6º, da Lei nº 7.347/85 e do art. 784, XII, do CPC.',
+          pedidos: 'Cláusula 1ª — Do Objeto: O compromissário obriga-se a sanar as irregularidades apontadas no prazo de ___ dias.\nCláusula 2ª — Da Multa: Em caso de descumprimento, incidirá multa diária de R$ _________ revertida ao fundo legal.\nCláusula 3ª — Da Fiscalização: Caberá ao MPSP acompanhar o integral cumprimento.'
+        }
+      },
+      {
+        id: 'mpsp-recomendacao', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Recomendação Ministerial',
+        legalRef: 'Resolução CNMP nº 164/2017',
+        summary: 'Instrumento preventivo de atuação extrajudicial visando correção de práticas administrativas.',
+        defaultFields: {
+          enderecamento: 'AO EXCELENTÍSSIMO(A) SENHOR(A) PREFEITO(A) / SECRETÁRIO(A) MUNICIPAL DE CIDADE DOS ARTISTAS - SP',
+          processo: 'Procedimento Administrativo nº 62.0001.0000044/2026-8',
+          partePassiva: 'Destinatário: Administração Pública Municipal / Entidade',
+          assunto: 'Recomendação Administrativa Preventiva',
+          fatos: 'Identificou esta Promotoria de Justiça de Cidade dos Artistas - SP situação que exige pronta adequação aos princípios da legalidade, impessoalidade e eficiência administrativa.',
+          fundamentacao: 'Com fulcro no art. 129, II, da Constituição Federal e no art. 27, parágrafo único, IV, da Lei nº 8.625/93, compete ao Ministério Público expedir recomendações para melhoria dos serviços públicos e respeito aos direitos constitucionais.',
+          pedidos: 'RECOMENDA-SE a adoção imediata das providências legais cabíveis para regularizar a situação descrita, requisitando-se resposta formal no prazo de 10 (dez) dias úteis.'
+        }
+      },
+      {
+        id: 'mpsp-oficio', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Ofício Requisitório de Informações',
+        legalRef: 'Art. 129, VI, da CF / Art. 26, I, Lei 8.625/93',
+        summary: 'Requisição formal de documentos, certidões ou esclarecimentos sob prazo legal.',
+        defaultFields: {
+          enderecamento: 'AO(À) ILUSTRÍSSIMO(A) SENHOR(A) DIRETOR(A) / RESPONSÁVEL',
+          processo: 'Ofício nº ___/2026 — PJ Cidade dos Artistas',
+          partePassiva: 'Destinatário: Órgão / Instituição Pública ou Privada',
+          assunto: 'Requisição de documentos e informações',
+          fatos: 'Para instruir procedimento em trâmite nesta Promotoria de Justiça da Comarca de Cidade dos Artistas - SP, faz-se necessária a apresentação de informações técnicas e documentais.',
+          fundamentacao: 'A requisição fundamenta-se no art. 129, inciso VI, da Constituição Federal, que assegura ao Ministério Público poder requisitório para o exercício de suas funções institucionais.',
+          pedidos: 'REQUISITA-SE a remessa, no prazo de 15 (quinze) dias, de cópia integral dos documentos relacionados ao objeto descrito, com aviso de recebimento eletrônico.'
+        }
+      },
+      {
+        id: 'mpsp-parecer-civel', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Parecer Ministerial (Custos Legis)',
+        legalRef: 'Art. 178 do CPC',
+        summary: 'Manifestação do MP como fiscal da ordem jurídica em processos cíveis, família ou Fazenda Pública.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DE DIREITO DA ___ VARA CÍVEL E DE FAMÍLIA DE CIDADE DOS ARTISTAS - SP',
+          processo: 'Processo nº 1005678-90.2026.8.26.0000',
+          autor: 'Requerente: FULANO(A) DE TAL',
+          partePassiva: 'Requerido: BELTRANO(A) DE TAL',
+          assunto: 'Parecer do Ministério Público como fiscal da ordem jurídica',
+          fatos: 'Trata-se de ação envolvendo interesse de incapaz / interesse público e social em curso na Comarca de Cidade dos Artistas - SP.',
+          fundamentacao: 'Presentes os pressupostos processuais e as condições da ação. No mérito, a prova documental e o estudo técnico corroboram o atendimento ao melhor interesse tutelado pelo ordenamento jurídico pátrio.',
+          pedidos: 'Ante o exposto, oficia o Ministério Público do Estado de São Paulo pela PROCEDÊNCIA do pedido formulado na inicial, resguardando-se os direitos fundamentais das partes.'
+        }
+      },
+
+      // ----------------- MPF: CRIMINAL FEDERAL -----------------
+      {
+        id: 'mpf-denuncia', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Denúncia Federal',
+        legalRef: 'Art. 109 da CF e Art. 41 do CPP',
+        summary: 'Peça acusatória federal perante a Justiça Federal (crimes contra a União, autarquias ou interestaduais).',
+        defaultFields: {
+          enderecamento: ORGANS.MPF.juizoPadrao,
+          processo: 'IPL nº 2026.000450-PF/SP',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'Denunciado: FULANO DE TAL',
+          assunto: 'Denúncia por crime de competência da Justiça Federal',
+          fatos: 'Apura-se no incluso Inquérito Policial Federal que o denunciado praticou fato típico lesivo a bens, serviços ou interesses da União Federal, no município de Cidade dos Artistas - SP.',
+          fundamentacao: 'A competência da Justiça Federal está firmada no art. 109, inciso IV, da Constituição Federal. A materialidade e os indícios de autoria encontram-se robustamente demonstrados pelos laudos periciais e relatórios da Polícia Federal.',
+          pedidos: 'O Ministério Público Federal oferece DENÚNCIA e requer seu recebimento, citação do réu para apresentação de resposta à acusação, instrução processual e condenação nas penas cominadas no tipo penal federal.'
+        }
+      },
+      {
+        id: 'mpf-arquivamento', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Promoção de Arquivamento (MPF)',
+        legalRef: 'Art. 28 do CPP e LC 75/93',
+        summary: 'Arquivamento de investigação criminal federal no âmbito da Procuradoria da República.',
+        defaultFields: {
+          processo: 'IPL nº 2026.000512-PF/SP',
+          partePassiva: 'Investigado: A APURAR / FULANO DE TAL',
+          assunto: 'Promoção de Arquivamento de Inquérito Policial Federal',
+          fatos: 'O presente inquérito foi instaurado pela Polícia Federal para apurar suposto delito federal com reflexo em Cidade dos Artistas - SP.',
+          fundamentacao: 'Concluídas as diligências, inexistem indícios suficientes de autoria ou materialidade para sustentar ação penal. Aplicável, ainda, a revisão pela 2ª Câmara de Coordenação e Revisão (2ª CCR) do MPF nos termos da LC nº 75/93.',
+          pedidos: 'Promove o Ministério Público Federal o ARQUIVAMENTO do feito, com as comunicações legais cabíveis.'
+        }
+      },
+      {
+        id: 'mpf-req-ipl', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Requisição de Instauração de IPL (Polícia Federal)',
+        legalRef: 'Art. 129, VIII, da CF e LC 75/93',
+        summary: 'Requisição à Superintendência/Delegacia da Polícia Federal para abertura de inquérito.',
+        defaultFields: {
+          enderecamento: 'ILUSTRÍSSIMO(A) SENHOR(A) DELEGADO(A) DE POLÍCIA FEDERAL — DELEGACIA DA POLÍCIA FEDERAL EM SÃO PAULO',
+          processo: 'PIC / NF nº 1.34.000.000210/2026-12',
+          partePassiva: 'Investigado: A IDENTIFICAR',
+          assunto: 'Requisição de Instauração de Inquérito Policial Federal',
+          fatos: 'Tramita nesta Procuradoria da República no Município de Cidade dos Artistas - SP notícia de fato relatando possível ilícito de competência federal.',
+          fundamentacao: 'Com amparo no art. 7º, inciso II, da Lei Complementar nº 75/93 e no art. 5º, inciso II, do CPP, incumbe ao MPF requisitar a instauração de IPL quando presentes indícios de crime federal.',
+          pedidos: 'REQUISITA-SE a instauração de Inquérito Policial Federal e a realização das diligências preliminares discriminadas em anexo, com devolução no prazo legal.'
+        }
+      },
+      {
+        id: 'mpf-cota-pf', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Cota Ministerial — Diligências à Polícia Federal',
+        legalRef: 'Art. 7º, II, da LC 75/93',
+        summary: 'Devolução do inquérito à Polícia Federal para novas perícias, oitivas ou quebras de sigilo.',
+        defaultFields: {
+          processo: 'IPL nº 2026.000602-PF/SP',
+          partePassiva: 'Indiciado: FULANO DE TAL',
+          assunto: 'Cota de devolução para diligências complementares',
+          fatos: 'Após análise do relatório parcial da autoridade policial federal, verifica-se a necessidade de complementação probatória.',
+          fundamentacao: 'Nos termos do art. 47 do CPP e art. 129, VIII, da CF, as diligências requisitadas são imprescindíveis para a precisa delimitação da conduta e responsabilidade penal.',
+          pedidos: 'Baixem-se os autos à Polícia Federal para cumprimento em 30 (trinta) dias: (a) perícia contábil complementar; (b) intimação das testemunhas; (c) certificação de antecedentes.'
+        }
+      },
+      {
+        id: 'mpf-cautelar', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Pedido de Prisão / Busca e Apreensão Federal',
+        legalRef: 'Arts. 240 e 312 do CPP',
+        summary: 'Requerimento de medidas cautelares patrimoniais, busca e apreensão ou prisão em esfera federal.',
+        defaultFields: {
+          processo: 'Autos nº 5001234-55.2026.4.03.6100',
+          partePassiva: 'Investigado: FULANO DE TAL',
+          assunto: 'Pedido de Busca e Apreensão e Medidas Cautelares',
+          fatos: 'Investiga-se organização voltada à prática de crimes financeiros e contra a Administração Pública Federal em Cidade dos Artistas - SP.',
+          fundamentacao: 'Há fundadas razões para acreditar que no endereço indicado encontram-se documentos, mídias digitais e ativos ilícitos indispensáveis à prova (art. 240, § 1º, do CPP).',
+          pedidos: 'Requer o MPF a expedição de MANDADO DE BUSCA E APREENSÃO domiciliar e pessoal, com autorização de acesso e perícia em dispositivos eletrônicos apreendidos.'
+        }
+      },
+      {
+        id: 'mpf-anpp', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Acordo de Não Persecução Penal Federal (ANPP)',
+        legalRef: 'Art. 28-A do CPP',
+        summary: 'Acordo consensual criminal firmado no âmbito da Procuradoria da República.',
+        defaultFields: {
+          processo: 'PIC nº 1.34.000.000333/2026-44',
+          partePassiva: 'Investigado: FULANO DE TAL',
+          assunto: 'Termo de Acordo de Não Persecução Penal Federal',
+          fatos: 'O investigado confessou a prática de infração penal federal sem violência ou grave ameaça, apurada na jurisdição de Cidade dos Artistas - SP.',
+          fundamentacao: 'Preenchidos os requisitos objetivos e subjetivos do art. 28-A do CPP e observado o Enunciado da 2ª CCR/MPF.',
+          pedidos: 'Ficam ajustadas as obrigações de reparação do dano à União e prestação pecuniária/serviços à comunidade, submetendo-se o termo à homologação judicial.'
+        }
+      },
+      {
+        id: 'mpf-memoriais', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Alegações Finais / Memoriais Federais',
+        legalRef: 'Art. 403, § 3º, do CPP',
+        summary: 'Razões finais escritas do MPF após encerramento da instrução na Justiça Federal.',
+        defaultFields: {
+          processo: 'Ação Penal Federal nº 5002345-10.2026.4.03.6100',
+          partePassiva: 'Réu: FULANO DE TAL',
+          assunto: 'Alegações Finais do Ministério Público Federal',
+          fatos: 'Concluída a fase instrutória na ___ Vara Federal de Cidade dos Artistas - SP, abriu-se vista para apresentação de memoriais.',
+          fundamentacao: 'As provas documentais, laudos da PF e oitivas judiciais corroboram integralmente a imputação deduzida na denúncia federal.',
+          pedidos: 'Pugna o MPF pela total procedência da ação penal, com condenação do acusado e fixação de valor mínimo para reparação do dano ao erário federal.'
+        }
+      },
+      {
+        id: 'mpf-apelacao', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Razões / Contrarrazões de Apelação (TRF-3)',
+        legalRef: 'Arts. 593 e 600 do CPP',
+        summary: 'Peça recursal dirigida ao Tribunal Regional Federal da 3ª Região.',
+        defaultFields: {
+          enderecamento: 'EGRÉGIO TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — COLENDA TURMA CRIMINAL',
+          processo: 'Apelação Criminal nº 5002345-10.2026.4.03.6100',
+          partePassiva: 'Apelado/Apelante: FULANO DE TAL',
+          assunto: 'Razões/Contrarrazões de Apelação Criminal Federal',
+          fatos: 'Trata-se de recurso interposto contra sentença proferida pelo Juízo Federal de Cidade dos Artistas - SP.',
+          fundamentacao: 'A apreciação técnica da prova nos autos e a jurisprudência consolidada do TRF-3 e do STJ amparam integralmente a tese sustentada pelo Ministério Público Federal.',
+          pedidos: 'Requer-se o conhecimento e provimento (ou desprovimento, em contrarrazões) do recurso nos exatos termos expostos.'
+        }
+      },
+      // ----------------- MPF: CÍVEL / TUTELA COLETIVA -----------------
+      {
+        id: 'mpf-portaria-ic', organ: 'MPF', category: 'Tutela Coletiva e Cível',
+        title: 'Portaria de Inquérito Civil Federal (ICF)',
+        legalRef: 'Art. 129, III, da CF e LC 75/93',
+        summary: 'Abertura formal de Inquérito Civil no MPF para apuração de lesão a bens federais ou direitos sociais.',
+        defaultFields: {
+          processo: 'IC nº 1.34.000.000401/2026-88',
+          partePassiva: 'Investigado: Órgão Federal / Município / Empresa',
+          assunto: 'Instauração de Inquérito Civil Federal',
+          fatos: 'Considerando os elementos reunidos em Cidade dos Artistas - SP acerca de possível irregularidade em verbas federais / dano ambiental / direitos humanos.',
+          fundamentacao: 'Nos termos do art. 6º, inciso VII, da LC nº 75/93 e da Resolução CSMPF nº 87/2006, incumbe ao MPF instaurar o competente inquérito civil.',
+          pedidos: 'RESOLVE instaurar Inquérito Civil, determinando a expedição de requisições iniciais e comunicação à Câmara de Coordenação e Revisão competente.'
+        }
+      },
+      {
+        id: 'mpf-acp-improbidade', organ: 'MPF', category: 'Tutela Coletiva e Cível',
+        title: 'Ação Civil Pública / Improbidade Administrativa',
+        legalRef: 'Lei 7.347/85 e Lei 8.429/92 (alterada pela Lei 14.230/21)',
+        summary: 'Ação federal para proteção do patrimônio público, meio ambiente ou combate à improbidade.',
+        defaultFields: {
+          processo: 'IC nº 1.34.000.000401/2026-88',
+          partePassiva: 'Requerido(s): AGENTE PÚBLICO / EMPRESA PRIVADA',
+          assunto: 'Ação Civil Pública com Pedido Liminar',
+          fatos: 'Apurou-se desvio de recursos federais ou conduta dolosa lesiva aos interesses da União no município de Cidade dos Artistas - SP.',
+          fundamentacao: 'Demonstrado o dolo específico exigido pela legislação atual e o efetivo prejuízo ao erário ou aos bens difusos tutelados pela Constituição Federal.',
+          pedidos: 'Requer-se a condenação do(s) requerido(s) ao ressarcimento integral do dano, indisponibilidade de bens em tutela de urgência e demais cominações legais.'
+        }
+      },
+      {
+        id: 'mpf-tac', organ: 'MPF', category: 'Tutela Coletiva e Cível',
+        title: 'Termo de Ajustamento de Conduta Federal (TAC)',
+        legalRef: 'Art. 5º, § 6º, da Lei 7.347/85',
+        summary: 'Compromisso de ajustamento de conduta em matéria de atribuição do MPF.',
+        defaultFields: {
+          processo: 'IC nº 1.34.000.000509/2026-30',
+          partePassiva: 'Compromissário: EMPRESA / ENTE',
+          assunto: 'Termo de Ajustamento de Conduta Federal',
+          fatos: 'Buscando a reparação célere e efetiva do dano identificado em Cidade dos Artistas - SP, o MPF e o compromissário firmam o presente ajuste.',
+          fundamentacao: 'O compromisso possui força de título executivo extrajudicial nos termos legais.',
+          pedidos: 'O compromissário assume as obrigações de fazer, não fazer e compensar, sujeitando-se à multa cominatória em caso de inadimplemento.'
+        }
+      },
+      {
+        id: 'mpf-recomendacao', organ: 'MPF', category: 'Tutela Coletiva e Cível',
+        title: 'Recomendação Federal',
+        legalRef: 'Art. 6º, XX, da LC 75/93',
+        summary: 'Recomendação visando ao efetivo respeito aos direitos constitucionalmente assegurados.',
+        defaultFields: {
+          enderecamento: 'AO(À) EXCELENTÍSSIMO(A) SENHOR(A) GESTOR(A) / AUTORIDADE FEDERAL OU MUNICIPAL',
+          processo: 'PA nº 1.34.000.000612/2026-05',
+          partePassiva: 'Destinatário: Órgão / Autarquia / Município de Cidade dos Artistas',
+          assunto: 'Recomendação do Ministério Público Federal',
+          fatos: 'Constatou-se situação que demanda imediata adequação às normas federais e constitucionais em Cidade dos Artistas - SP.',
+          fundamentacao: 'Expedido com fundamento no art. 6º, inciso XX, da Lei Complementar nº 75/93.',
+          pedidos: 'RECOMENDA-SE a adoção das medidas corretivas cabíveis, solicitando resposta escrita em 15 (quinze) dias.'
+        }
+      },
+      {
+        id: 'mpf-oficio', organ: 'MPF', category: 'Tutela Coletiva e Cível',
+        title: 'Ofício Requisitório / Notificação (MPF)',
+        legalRef: 'Art. 8º da LC 75/93',
+        summary: 'Requisição de informações ou notificação de comparecimento à Procuradoria da República.',
+        defaultFields: {
+          processo: 'Ofício nº ___/2026 — PRM Cidade dos Artistas',
+          partePassiva: 'Destinatário: Autoridade / Representante Legal',
+          assunto: 'Requisição de informações / Notificação',
+          fatos: 'Para fins de instrução do procedimento em curso nesta Procuradoria da República de Cidade dos Artistas - SP.',
+          fundamentacao: 'O poder requisitório do MPF está expressamente previsto no art. 8º da Lei Complementar nº 75/93.',
+          pedidos: 'Requisita-se a apresentação das informações e documentos solicitados no prazo de 10 (dez) dias úteis.'
+        }
+      },
+      {
+        id: 'mpf-parecer', organ: 'MPF', category: 'Tutela Coletiva e Cível',
+        title: 'Parecer em Mandado de Segurança / Ação Federal',
+        legalRef: 'Art. 12 da Lei 12.016/2009',
+        summary: 'Manifestação do MPF como custos legis em mandados de segurança e ações federais.',
+        defaultFields: {
+          processo: 'MS nº 5004567-88.2026.4.03.6100',
+          autor: 'Impetrante: FULANO DE TAL',
+          partePassiva: 'Impetrado: Autoridade Coatora Federal',
+          assunto: 'Parecer do MPF em Mandado de Segurança',
+          fatos: 'Trata-se de mandado de segurança impetrado contra ato de autoridade pública federal com jurisdição em Cidade dos Artistas - SP.',
+          fundamentacao: 'Analisados o direito líquido e certo alegado e as informações prestadas pela autoridade impetrada.',
+          pedidos: 'Diante do exposto, manifesta-se o Ministério Público Federal pela CONCESSÃO (ou DENEGAÇÃO) da segurança pleiteada.'
+        }
+      },
+
+      // ----------------- PGR: CONSTITUCIONAL / STF -----------------
+      {
+        id: 'pgr-adi', organ: 'PGR', category: 'Controle de Constitucionalidade (STF)',
+        title: 'Ação Direta de Inconstitucionalidade (ADI)',
+        legalRef: 'Art. 102, I, "a", e Art. 103, VI, da CF • Lei 9.868/99',
+        summary: 'Impugnação abstrata de lei ou ato normativo federal ou estadual perante o STF.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'ADI (Distribuição Originária — STF)',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Requerido: Assembleia Legislativa / Governador / Congresso Nacional',
+          assunto: 'Ação Direta de Inconstitucionalidade com Pedido de Medida Cautelar',
+          fatos: 'A presente ação impugna dispositivos legais editados no Estado de São Paulo (com repercussão direta em Cidade dos Artistas - SP) que afrontam frontalmente a Constituição da República.',
+          fundamentacao: 'A legitimidade ativa universal da PGR decorre do art. 103, inciso VI, da CF. Verifica-se vício de inconstitucionalidade formal/material por usurpação de competência legislativa privativa da União ou violação aos princípios republicano, da isonomia e da legalidade.',
+          pedidos: 'Requer-se: (a) concessão de medida cautelar suspendendo a eficácia das normas impugnadas; (b) solicitação de informações às autoridades requeridas e oitiva da AGU; (c) procedência do pedido para declaração de inconstitucionalidade com efeitos ex tunc.'
+        }
+      },
+      {
+        id: 'pgr-adpf', organ: 'PGR', category: 'Controle de Constitucionalidade (STF)',
+        title: 'Arguição de Descumprimento de Preceito Fundamental (ADPF)',
+        legalRef: 'Art. 102, § 1º, da CF • Lei 9.882/99',
+        summary: 'Ação para evitar ou reparar lesão a preceito fundamental resultante de ato do Poder Público.',
+        defaultFields: {
+          processo: 'ADPF (Distribuição Originária — STF)',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Ato Impugnado: Ato normativo ou decisão do Poder Público',
+          assunto: 'Arguição de Descumprimento de Preceito Fundamental com Pedido Liminar',
+          fatos: 'Trata-se de ato estatal pré-constitucional, municipal ou judicial com grave impacto em Cidade dos Artistas - SP, violador de preceito fundamental da Constituição Federal.',
+          fundamentacao: 'Atendido o requisito da subsidiariedade (art. 4º, § 1º, da Lei 9.882/99), por inexistir outro meio eficaz para sanar a lesividade de forma ampla e imediata.',
+          pedidos: 'Pugna-se pela concessão de liminar para suspender os efeitos do ato lesivo e, no mérito, pela procedência da ADPF.'
+        }
+      },
+      {
+        id: 'pgr-adc', organ: 'PGR', category: 'Controle de Constitucionalidade (STF)',
+        title: 'Ação Declaratória de Constitucionalidade (ADC)',
+        legalRef: 'Art. 102, I, "a", da CF • Lei 9.868/99',
+        summary: 'Declaração de validade constitucional de lei ou ato normativo federal diante de controvérsia judicial.',
+        defaultFields: {
+          processo: 'ADC (Distribuição Originária — STF)',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Objeto: Dispositivo de lei federal em controvérsia',
+          assunto: 'Ação Declaratória de Constitucionalidade',
+          fatos: 'Instaurou-se relevante controvérsia judicial em diversas instâncias — inclusive no Estado de São Paulo / Cidade dos Artistas - SP — acerca da validade constitucional de norma federal.',
+          fundamentacao: 'Demonstrada a compatibilidade vertical do dispositivo com o texto constitucional e preenchido o requisito do art. 14, III, da Lei 9.868/99.',
+          pedidos: 'Requer-se a declaração de constitucionalidade da norma, com eficácia contra todos e efeito vinculante (art. 102, § 2º, da CF).'
+        }
+      },
+      {
+        id: 'pgr-ado', organ: 'PGR', category: 'Controle de Constitucionalidade (STF)',
+        title: 'Ação Direta de Inconstitucionalidade por Omissão (ADO)',
+        legalRef: 'Art. 103, § 2º, da CF • Lei 12.063/2009',
+        summary: 'Combate à omissão normativa inconstitucional que impede a efetividade de norma da Constituição.',
+        defaultFields: {
+          processo: 'ADO (Distribuição Originária — STF)',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Autoridade Omissa: Poder Legislativo / Órgão Administrativo',
+          assunto: 'Ação Direta de Inconstitucionalidade por Omissão',
+          fatos: 'Verifica-se inércia injustificada do legislador ou administrador em editar medida necessária à efetivação de comando constitucional.',
+          fundamentacao: 'A mora legislativa prolongada esvazia a força normativa da Constituição e compromete direitos fundamentais da coletividade.',
+          pedidos: 'Requer-se o reconhecimento da mora inconstitucional e a fixação de prazo razoável para edição da norma regulamentadora.'
+        }
+      },
+      {
+        id: 'pgr-parecer-adi', organ: 'PGR', category: 'Controle de Constitucionalidade (STF)',
+        title: 'Parecer da PGR em ADI / ADPF / Repercussão Geral',
+        legalRef: 'Art. 103, § 1º, da CF',
+        summary: 'Pronunciamento obrigatório do Procurador-Geral da República nos processos de competência do STF.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) MINISTRO(A) RELATOR(A) DO SUPREMO TRIBUNAL FEDERAL',
+          processo: 'ADI / RE nº 0000000/DF (Ref. Cidade dos Artistas - SP)',
+          autor: 'Procuradoria-Geral da República',
+          partePassiva: 'Requerente / Requerido conforme autuação',
+          assunto: 'Parecer do Procurador-Geral da República',
+          fatos: 'Vieram os autos com vista à Procuradoria-Geral da República após a prestação das informações e manifestação da Advocacia-Geral da União.',
+          fundamentacao: 'Na condição de fiscal da ordem constitucional, analisa-se a conformidade da norma impugnada com os parâmetros constitucionais invocados.',
+          pedidos: 'Em face do exposto, opina o Procurador-Geral da República pela PROCEDÊNCIA (ou IMPROCEDÊNCIA) do pedido formulado, com a fixação da tese sugerida.'
+        }
+      },
+      // ----------------- PGR: PENAL ORIGINÁRIO E SUPERIORES -----------------
+      {
+        id: 'pgr-denuncia-stf', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Denúncia Originária (Foro por Prerrogativa — STF)',
+        legalRef: 'Art. 102, I, "b" e "c", da CF • Lei 8.038/90',
+        summary: 'Denúncia criminal oferecida pelo PGR contra autoridades com foro no Supremo Tribunal Federal.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'Inq nº 0000/DF (Ref. Cidade dos Artistas - SP)',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Denunciado(a): Autoridade com prerrogativa de foro',
+          assunto: 'Denúncia em Competência Penal Originária',
+          fatos: 'Em sede de Inquérito instaurado perante esta Suprema Corte, apuraram-se fatos delituosos atribuídos à autoridade com foro por prerrogativa de função.',
+          fundamentacao: 'A justa causa está demonstrada por provas documentais, laudos periciais e depoimentos colhidos sob autorização judicial, nos moldes da Lei nº 8.038/90.',
+          pedidos: 'O Procurador-Geral da República oferece DENÚNCIA e requer a notificação do denunciado para resposta no prazo de 15 dias (art. 4º da Lei 8.038/90), recebimento e ulterior condenação.'
+        }
+      },
+      {
+        id: 'pgr-pedido-inq', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Pedido de Instauração de Inquérito (STF)',
+        legalRef: 'Art. 102, I, "b", da CF e Regimento Interno do STF',
+        summary: 'Requerimento formal ao STF para abertura de inquérito contra autoridade com foro.',
+        defaultFields: {
+          processo: 'Petição (Sigilo / Distribuição STF)',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Investigado(a): Autoridade com foro no STF',
+          assunto: 'Requerimento de Instauração de Inquérito Originário',
+          fatos: 'Chegaram à Procuradoria-Geral da República elementos informativos remetidos de São Paulo (Cidade dos Artistas - SP) noticiando indícios de ilícito penal.',
+          fundamentacao: 'Diante da prerrogativa de foro constitucional, a supervisão judicial da investigação compete exclusivamente ao Supremo Tribunal Federal.',
+          pedidos: 'Requer-se a instauração de Inquérito e a autorização das diligências preliminares requeridas pela Polícia Federal.'
+        }
+      },
+      {
+        id: 'pgr-arquivamento-stf', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Pedido de Arquivamento de Inquérito Originário',
+        legalRef: 'Art. 3º, I, da Lei 8.038/90',
+        summary: 'Promoção de arquivamento apresentada pelo titular exclusivo da ação penal originária.',
+        defaultFields: {
+          processo: 'Inq nº 0000/DF',
+          partePassiva: 'Investigado(a): Autoridade com foro',
+          assunto: 'Promoção de Arquivamento de Inquérito no STF',
+          fatos: 'Encerradas as diligências investigatórias autorizadas pelo relator.',
+          fundamentacao: 'Inexistem indícios mínimos de autoria ou materialidade que viabilizem o oferecimento de denúncia, impondo-se o arquivamento.',
+          pedidos: 'Requer o Procurador-Geral da República o ARQUIVAMENTO dos autos do presente Inquérito, com a devida baixa.'
+        }
+      },
+      {
+        id: 'pgr-parecer-hc', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Parecer em Habeas Corpus (STF / STJ)',
+        legalRef: 'Art. 647 do CPP e Lei 8.038/90',
+        summary: 'Manifestação ministerial em ordem de habeas corpus nos Tribunais Superiores.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) MINISTRO(A) RELATOR(A) DO STF / STJ',
+          processo: 'HC nº 000000/SP (Origem: Cidade dos Artistas - SP)',
+          partePassiva: 'Paciente: FULANO DE TAL',
+          assunto: 'Parecer da Procuradoria-Geral da República em Habeas Corpus',
+          fatos: 'Trata-se de habeas corpus impetrado contra acórdão que manteve prisão preventiva ou negou pedido defensivo oriundo de Cidade dos Artistas - SP.',
+          fundamentacao: 'Analisada a eventual existência de constrangimento ilegal manifesto, à luz da jurisprudência consolidada desta Corte Superior.',
+          pedidos: 'Opina a Procuradoria-Geral da República pela DENEGAÇÃO (ou CONCESSÃO) da ordem de habeas corpus.'
+        }
+      },
+      {
+        id: 'pgr-parecer-resp-re', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Parecer em Recurso Especial (REsp) / Extraordinário (RE)',
+        legalRef: 'Arts. 102, III, e 105, III, da CF',
+        summary: 'Parecer técnico da PGR/MPF em recursos excepcionais dirigidos ao STF ou STJ.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) MINISTRO(A) RELATOR(A) DO STJ / STF',
+          processo: 'REsp / RE nº 000000/SP',
+          partePassiva: 'Recorrente/Recorrido conforme autos',
+          assunto: 'Parecer em Recurso Excepcional',
+          fatos: 'Trata-se de recurso interposto contra acórdão do TJSP/TRF-3 envolvendo questão federal ou constitucional originada em Cidade dos Artistas - SP.',
+          fundamentacao: 'Examinam-se os requisitos de admissibilidade (prequestionamento, repercussão geral e Súmula 7/STJ ou 279/STF) e o mérito recursal.',
+          pedidos: 'Ante o exposto, manifesta-se a Procuradoria-Geral da República pelo NÃO CONHECIMENTO / DESPROVIMENTO (ou PROVIMENTO) do recurso.'
+        }
+      },
+      {
+        id: 'pgr-sls', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Pedido de Suspensão de Liminar ou Sentença (SLS)',
+        legalRef: 'Art. 4º da Lei 8.437/92 e Art. 15 da Lei 12.016/09',
+        summary: 'Contracautela para evitar grave lesão à ordem, saúde, segurança ou economia públicas.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'SLS / SL (Presidência — STF/STJ)',
+          partePassiva: 'Decisão Impugnada: Liminar/Sentença de instância inferior',
+          assunto: 'Pedido de Suspensão de Liminar com Tutela de Urgência',
+          fatos: 'Decisão judicial proferida com efeitos em Cidade dos Artistas - SP ameaça gravemente a ordem pública e a estabilidade fiscal/administrativa.',
+          fundamentacao: 'Configurada a hipótese de grave lesão aos interesses públicos tutelados pelo instituto da contracautela.',
+          pedidos: 'Requer-se a SUSPENSÃO imediata dos efeitos da decisão impugnada até o trânsito em julgado da ação principal.'
+        }
+      },
+      {
+        id: 'pgr-rcl', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Reclamação Constitucional (Rcl)',
+        legalRef: 'Art. 102, I, "l", da CF • Art. 988 do CPC',
+        summary: 'Ação para preservar a competência do STF ou garantir a autoridade de suas decisões.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'Reclamação (STF)',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Autoridade Reclamada: Juízo / Tribunal',
+          assunto: 'Reclamação Constitucional por descumprimento de precedente vinculante',
+          fatos: 'A autoridade reclamada proferiu decisão em processo oriundo de Cidade dos Artistas - SP em afronta direta à súmula vinculante / tese vinculante desta Corte.',
+          fundamentacao: 'Presentes os requisitos do art. 988 do CPC, impõe-se o imediato restabelecimento da autoridade da decisão paradigma.',
+          pedidos: 'Requer-se a cassação da decisão reclamada e a determinação para que outra seja proferida em conformidade com o entendimento vinculante do STF.'
+        }
+      },
+      {
+        id: 'pgr-intervencao', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Representação de Intervenção Federal',
+        legalRef: 'Art. 34, VII, e Art. 36, III, da CF • Lei 12.562/2011',
+        summary: 'Medida excepcional para garantia de princípios constitucionais sensíveis ou cumprimento de decisão judicial.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'IF nº 0000/SP',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Estado-Membro / Poder Público Estadual',
+          assunto: 'Representação para Intervenção Federal',
+          fatos: 'Verifica-se descumprimento persistente de ordem judicial ou afronta a princípio constitucional sensível com reflexos graves no Estado de São Paulo.',
+          fundamentacao: 'A intervenção federal é medida extrema, legitimada exclusivamente pelo Procurador-Geral da República nos termos do art. 36, inciso III, da Constituição Federal.',
+          pedidos: 'Requer-se o provimento da representação para requisição de intervenção federal no ente federativo nos estritos limites constitucionais.'
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & SEEDED DATA
+    // =========================================================================
+    const STORAGE_KEYS = {
+      USERS: 'mp_cda_users_v1',
+      DOCS: 'mp_cda_docs_v1',
+      LOGS: 'mp_cda_logs_v1'
+    };
+
+    const DEFAULT_USERS = [
+      {
+        id: 'u-admin',
+        username: 'admin',
+        password: '123',
+        name: 'Dr. Victor Schmutz',
+        role: 'Coordenador Geral / Administrador',
+        status: 'active',
+        isAdmin: true,
+        organs: ['MPSP', 'MPF', 'PGR']
+      },
+      {
+        id: 'u-duplo',
+        username: 'membro.duplo',
+        password: '123',
+        name: 'Dra. Helena Vasconcelos',
+        role: 'Promotora & Procuradora Designada',
+        status: 'active',
+        isAdmin: false,
+        organs: ['MPSP', 'MPF']
+      },
+      {
+        id: 'u-mpsp',
+        username: 'promotor.mpsp',
+        password: '123',
+        name: 'Dr. Ricardo Almeida',
+        role: '1º Promotor de Justiça Criminal',
+        status: 'active',
+        isAdmin: false,
+        organs: ['MPSP']
+      },
+      {
+        id: 'u-mpf',
+        username: 'procurador.mpf',
+        password: '123',
+        name: 'Dra. Beatriz Monteiro',
+        role: 'Procuradora da República',
+        status: 'active',
+        isAdmin: false,
+        organs: ['MPF']
+      },
+      {
+        id: 'u-pgr',
+        username: 'pgr.membro',
+        password: '123',
+        name: 'Dr. Carlos Eduardo Nogueira',
+        role: 'Subprocurador-Geral da República',
+        status: 'active',
+        isAdmin: false,
+        organs: ['PGR']
+      }
+    ];
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function safeSave(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        // Sandboxed storage fallback — state remains in memory
+      }
+    }
+
+    let state = {
+      users: safeLoad(STORAGE_KEYS.USERS, DEFAULT_USERS),
+      docs: safeLoad(STORAGE_KEYS.DOCS, []),
+      logs: safeLoad(STORAGE_KEYS.LOGS, [
+        {
+          at: new Date().toLocaleString('pt-BR'),
+          user: 'sistema',
+          organ: 'GERAL',
+          action: 'INICIALIZAÇÃO',
+          details: 'Portal Unificado MPSP/MPF/PGR iniciado em Cidade dos Artistas - SP.'
+        }
+      ]),
+      currentUser: null,
+      activeOrgan: null,
+      activeView: 'catalog',
+      selectedTemplate: null,
+      showWatermark: true,
+      form: {}
+    };
+
+    // Helper: Escaping HTML
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function addLog(organ, action, details) {
+      const entry = {
+        at: new Date().toLocaleString('pt-BR'),
+        user: state.currentUser ? state.currentUser.username : 'visitante',
+        organ: organ || 'GERAL',
+        action,
+        details
+      };
+      state.logs.unshift(entry);
+      if (state.logs.length > 200) state.logs.pop();
+      safeSave(STORAGE_KEYS.LOGS, state.logs);
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-700 text-white border-emerald-600',
+        error: 'bg-red-700 text-white border-red-600',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      const el = document.createElement('div');
+      el.className = `toast-enter px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold flex items-center gap-2 ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${esc(msg)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function formatDateBR(isoDate) {
+      if (!isoDate) return '';
+      const [y, m, d] = isoDate.split('-');
+      const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+      if (!y || !m || !d) return isoDate;
+      return `${parseInt(d, 10)} de ${meses[parseInt(m, 10) - 1] || m} de ${y}`;
+    }
+
+    function todayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function generateProtocol(organId) {
+      const year = new Date().getFullYear();
+      const count = state.docs.filter(d => d.organ === organId).length + 1;
+      return `${organId}-${year}-${String(count).padStart(4, '0')}`;
+    }
+
+    // =========================================================================
+    // 4. AUTH & NAVIGATION LOGIC
+    // =========================================================================
+    function renderLoginLogos() {
+      document.querySelectorAll('[data-logo-slot]').forEach(slot => {
+        const org = slot.getAttribute('data-logo-slot');
+        if (ORGANS[org]) slot.innerHTML = ORGANS[org].logoSvg(false);
+      });
+      document.getElementById('login-stat-templates').textContent = TEMPLATES.length;
+
+      const quickBox = document.getElementById('quick-login-buttons');
+      const demos = [
+        { u: 'admin', label: 'Admin (Todos os órgãos)', badge: 'MPSP + MPF + PGR', cls: 'border-slate-300 hover:border-slate-900' },
+        { u: 'membro.duplo', label: 'Membro Duplo', badge: 'MPSP + MPF', cls: 'border-indigo-200 hover:border-indigo-800' },
+        { u: 'promotor.mpsp', label: 'Promotor MPSP', badge: 'MPSP', cls: 'border-red-200 hover:border-red-700' },
+        { u: 'procurador.mpf', label: 'Procuradora MPF', badge: 'MPF', cls: 'border-indigo-200 hover:border-indigo-900' },
+        { u: 'pgr.membro', label: 'Membro PGR', badge: 'PGR', cls: 'border-blue-200 hover:border-blue-950' }
+      ];
+      quickBox.innerHTML = demos.map(d => `
+        <button type="button" data-quick-login="${d.u}" class="p-2.5 rounded-lg border ${d.cls} bg-slate-50/70 hover:bg-white text-left transition flex flex-col gap-0.5">
+          <span class="text-xs font-bold text-slate-900">${esc(d.label)}</span>
+          <span class="text-[10px] font-semibold text-slate-500">${esc(d.badge)} • senha: 123</span>
+        </button>
+      `).join('');
+
+      quickBox.querySelectorAll('[data-quick-login]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const uname = btn.getAttribute('data-quick-login');
+          document.getElementById('login-username').value = uname;
+          document.getElementById('login-password').value = '123';
+          doLogin(uname, '123');
+        });
+      });
+    }
+
+    function doLogin(username, password) {
+      const user = state.users.find(u => u.username.toLowerCase() === username.trim().toLowerCase());
+      if (!user || user.password !== password) {
+        showToast('Usuário ou senha inválidos.', 'error');
+        return;
+      }
+      if (user.status === 'pending') {
+        showToast('Seu cadastro está aguardando aprovação da Administração.', 'info');
+        return;
+      }
+      if (user.status === 'rejected') {
+        showToast('Seu acesso foi recusado pela Administração.', 'error');
+        return;
+      }
+      if (!user.organs || user.organs.length === 0) {
+        showToast('Nenhum órgão vinculado à sua conta. Contate o Administrador.', 'error');
+        return;
+      }
+
+      state.currentUser = user;
+      state.activeOrgan = user.organs[0];
+      addLog(state.activeOrgan, 'LOGIN', `Acesso autorizado (${user.organs.join(', ')}).`);
+
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+
+      updateHeaderAndTabs();
+      switchView('catalog');
+      showToast(`Bem-vindo(a), ${user.name}!`);
+    }
+
+    function updateHeaderAndTabs() {
+      const user = state.currentUser;
+      const org = ORGANS[state.activeOrgan] || ORGANS[user.organs[0]];
+
+      document.getElementById('header-organ-logo').innerHTML = org.logoSvg(true);
+      document.getElementById('header-organ-title').textContent = org.nome;
+      document.getElementById('current-user-name').textContent = user.name;
+      document.getElementById('current-user-orgs').textContent = `Vínculo: ${user.organs.join(' • ')}`;
+
+      // Admin nav visibility & pending badge
+      const adminBtn = document.getElementById('nav-admin-btn');
+      const pendingCount = state.users.filter(u => u.status === 'pending').length;
+      const pendingBadge = document.getElementById('pending-count-badge');
+      if (user.isAdmin) {
+        adminBtn.classList.remove('hidden');
+        if (pendingCount > 0) {
+          pendingBadge.classList.remove('hidden');
+          pendingBadge.textContent = pendingCount;
+        } else {
+          pendingBadge.classList.add('hidden');
+        }
+      } else {
+        adminBtn.classList.add('hidden');
+      }
+
+      // History count (scoped to user's authorized organs)
+      const visibleDocs = state.docs.filter(d => user.organs.includes(d.organ));
+      document.getElementById('history-count-badge').textContent = visibleDocs.length;
+
+      // Render Organ Switcher Ribbon (strictly authorized organs only!)
+      const ribbon = document.getElementById('organ-switcher-tabs');
+      ribbon.innerHTML = user.organs.map(oid => {
+        const o = ORGANS[oid];
+        const active = oid === state.activeOrgan;
+        return `
+          <button type="button" data-select-organ="${oid}"
+            class="px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 border ${
+              active
+                ? 'bg-white text-slate-900 border-white shadow-xs'
+                : 'bg-slate-900 text-slate-300 border-slate-700 hover:text-white hover:border-slate-500'
+            }">
+            <span class="w-2 h-2 rounded-full" style="background:${o.accent}"></span>
+            ${o.sigla}
+          </button>
+        `;
+      }).join('');
+
+      ribbon.querySelectorAll('[data-select-organ]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const oid = btn.getAttribute('data-select-organ');
+          if (!state.currentUser.organs.includes(oid)) return;
+          state.activeOrgan = oid;
+          updateHeaderAndTabs();
+          if (state.activeView === 'catalog') {
+            populateCategoryFilter();
+            renderCatalog();
+          } else if (state.activeView === 'editor') {
+            const firstOfOrgan = TEMPLATES.find(t => t.organ === oid);
+            if (firstOfOrgan) openTemplateInEditor(firstOfOrgan.id);
+          } else if (state.activeView === 'history') {
+            renderHistory();
+          }
+        });
+      });
+    }
+
+    function switchView(viewName) {
+      if (viewName === 'admin' && !state.currentUser?.isAdmin) return;
+      state.activeView = viewName;
+
+      ['catalog', 'editor', 'history', 'admin'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-nav') === viewName;
+        btn.classList.toggle('bg-white', isCurrent);
+        btn.classList.toggle('text-slate-900', isCurrent);
+        btn.classList.toggle('shadow-xs', isCurrent);
+        btn.classList.toggle('text-slate-300', !isCurrent);
+      });
+
+      if (viewName === 'catalog') {
+        populateCategoryFilter();
+        renderCatalog();
+      } else if (viewName === 'editor') {
+        if (!state.selectedTemplate || state.selectedTemplate.organ !== state.activeOrgan) {
+          const first = TEMPLATES.find(t => t.organ === state.activeOrgan);
+          if (first) openTemplateInEditor(first.id);
+        } else {
+          renderEditorForm();
+          renderPreview();
+        }
+      } else if (viewName === 'history') {
+        renderHistory();
+      } else if (viewName === 'admin') {
+        renderAdmin();
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. CATALOG VIEW
+    // =========================================================================
+    function populateCategoryFilter() {
+      const catSelect = document.getElementById('catalog-category');
+      const current = catSelect.value;
+      const cats = [...new Set(TEMPLATES.filter(t => t.organ === state.activeOrgan).map(t => t.category))];
+      catSelect.innerHTML = `<option value="ALL">Todas as Áreas (${cats.length})</option>` +
+        cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      if (cats.includes(current)) catSelect.value = current;
+    }
+
+    function renderCatalog() {
+      const org = ORGANS[state.activeOrgan];
+      const q = document.getElementById('catalog-search').value.trim().toLowerCase();
+      const cat = document.getElementById('catalog-category').value;
+
+      document.getElementById('catalog-heading').textContent = `Modelos — ${org.nome}`;
+      document.getElementById('catalog-subheading').textContent = `${org.unidade} • ${org.local}`;
+
+      const items = TEMPLATES.filter(t => {
+        if (t.organ !== state.activeOrgan) return false;
+        if (cat !== 'ALL' && t.category !== cat) return false;
+        if (q) {
+          const hay = `${t.title} ${t.summary} ${t.legalRef} ${t.category}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('catalog-grid');
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-sm font-semibold text-slate-700">Nenhum modelo encontrado para essa busca.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(t => `
+        <article class="bg-white rounded-2xl border border-slate-200 hover:border-slate-400 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide ${org.softBg} ${org.softText}">${esc(t.category)}</span>
+              <span class="text-[11px] font-medium text-slate-400">${esc(t.organ)}</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-slate-700 leading-snug">${esc(t.title)}</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${esc(t.summary)}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-medium text-slate-500 truncate" title="${esc(t.legalRef)}">${esc(t.legalRef)}</span>
+            <button type="button" data-open-template="${t.id}"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white shrink-0 transition"
+              style="background:${org.accent}">
+              Usar modelo
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-open-template]').forEach(btn => {
+        btn.addEventListener('click', () => openTemplateInEditor(btn.getAttribute('data-open-template')));
+      });
+    }
+
+    // =========================================================================
+    // 6. EDITOR & LIVE A4 PREVIEW
+    // =========================================================================
+    function openTemplateInEditor(templateId, customData = null) {
+      const tpl = TEMPLATES.find(t => t.id === templateId);
+      if (!tpl) return;
+      if (!state.currentUser.organs.includes(tpl.organ)) {
+        showToast('Você não possui permissão para acessar este órgão.', 'error');
+        return;
+      }
+
+      state.selectedTemplate = tpl;
+      state.activeOrgan = tpl.organ;
+      const org = ORGANS[tpl.organ];
+
+      state.form = customData ? { ...customData } : {
+        protocolo: generateProtocol(tpl.organ),
+        enderecamento: tpl.defaultFields.enderecamento || org.juizoPadrao,
+        processo: tpl.defaultFields.processo || '',
+        autor: tpl.defaultFields.autor || org.nome,
+        partePassiva: tpl.defaultFields.partePassiva || '',
+        assunto: tpl.defaultFields.assunto || tpl.title,
+        fatos: tpl.defaultFields.fatos || '',
+        fundamentacao: tpl.defaultFields.fundamentacao || '',
+        pedidos: tpl.defaultFields.pedidos || '',
+        rolTestemunhas: '',
+        data: todayISO(),
+        cidade: org.local,
+        assinante: state.currentUser.name,
+        cargo: state.currentUser.role || org.cargoPadrao,
+        unidade: org.unidade
+      };
+
+      updateHeaderAndTabs();
+      state.activeView = 'editor';
+      ['catalog', 'editor', 'history', 'admin'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== 'editor');
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-nav') === 'editor';
+        btn.classList.toggle('bg-white', isCurrent);
+        btn.classList.toggle('text-slate-900', isCurrent);
+        btn.classList.toggle('shadow-xs', isCurrent);
+        btn.classList.toggle('text-slate-300', !isCurrent);
+      });
+
+      const badge = document.getElementById('editor-organ-badge');
+      badge.textContent = tpl.organ;
+      badge.style.backgroundColor = org.accent;
+      document.getElementById('editor-template-title').textContent = tpl.title;
+      document.getElementById('editor-template-meta').textContent = `${tpl.category} • Fundamentação base: ${tpl.legalRef}`;
+
+      renderEditorForm();
+      renderPreview();
+      lucide.createIcons();
+    }
+
+    function renderEditorForm() {
+      const container = document.getElementById('editor-form-fields');
+      const fields = [
+        { key: 'protocolo', label: 'Nº de Protocolo', type: 'text' },
+        { key: 'processo', label: 'Nº dos Autos / Inquérito / IC / NF', type: 'text' },
+        { key: 'enderecamento', label: 'Endereçamento / Autoridade Destinatária', type: 'textarea', rows: 2 },
+        { key: 'assunto', label: 'Assunto / Ementa / Objeto', type: 'text' },
+        { key: 'autor', label: 'Órgão / Autor / Requerente', type: 'text' },
+        { key: 'partePassiva', label: 'Réu / Investigado / Destinatário', type: 'text' },
+        { key: 'fatos', label: 'I. Dos Fatos', type: 'textarea', rows: 4 },
+        { key: 'fundamentacao', label: 'II. Da Fundamentação Jurídica', type: 'textarea', rows: 4 },
+        { key: 'pedidos', label: 'III. Dos Pedidos / Determinações / Conclusão', type: 'textarea', rows: 4 },
+        { key: 'rolTestemunhas', label: 'Rol de Testemunhas / Anexos (Opcional)', type: 'textarea', rows: 2 },
+        { key: 'unidade', label: 'Unidade / Promotoria / Procuradoria', type: 'text' },
+        { key: 'cidade', label: 'Local / Comarca', type: 'text' },
+        { key: 'data', label: 'Data de Emissão', type: 'date' },
+        { key: 'assinante', label: 'Membro Signatário', type: 'text' },
+        { key: 'cargo', label: 'Cargo', type: 'text' }
+      ];
+
+      container.innerHTML = fields.map(f => {
+        const val = esc(state.form[f.key] || '');
+        if (f.type === 'textarea') {
+          return `
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">${esc(f.label)}</label>
+              <textarea data-field="${f.key}" rows="${f.rows}"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-slate-900/15">${val}</textarea>
+            </div>`;
+        }
+        return `
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">${esc(f.label)}</label>
+            <input data-field="${f.key}" type="${f.type}" value="${val}"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15" />
+          </div>`;
+      }).join('');
+
+      container.querySelectorAll('[data-field]').forEach(el => {
+        el.addEventListener('input', () => {
+          state.form[el.getAttribute('data-field')] = el.value;
+          renderPreview();
+        });
+      });
+    }
+
+    function formatParagraphs(text) {
+      if (!text) return '';
+      return text.split('\n').filter(l => l.trim() !== '').map(l => `<p style="text-indent: 32px; margin-bottom: 8px;">${esc(l)}</p>`).join('');
+    }
+
+    function renderPreview() {
+      const tpl = state.selectedTemplate;
+      if (!tpl) return;
+      const org = ORGANS[tpl.organ];
+      const f = state.form;
+
+      const html = `
+        ${state.showWatermark ? `<div class="a4-watermark" style="color:${org.accent}">${esc(org.sigla)} • OFICIAL</div>` : ''}
+
+        <!-- OFFICIAL LETTERHEAD -->
+        <div style="border-bottom: 2.5px solid ${org.accent}; padding-bottom: 14px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <div style="flex-shrink: 0;">${org.logoSvg(false)}</div>
+          <div style="text-align: right; font-family: 'Inter', Arial, sans-serif;">
+            <div style="font-size: 11px; font-weight: 800; color: ${org.accent}; text-transform: uppercase; letter-spacing: 0.4px;">${esc(org.nome)}</div>
+            <div style="font-size: 10px; font-weight: 600; color: #334155; margin-top: 2px;">${esc(f.unidade || org.unidade)}</div>
+            <div style="font-size: 9.5px; color: #64748b; margin-top: 2px;">Protocolo: <strong>${esc(f.protocolo)}</strong></div>
+          </div>
+        </div>
+
+        <!-- ENDEREÇAMENTO -->
+        <div style="font-weight: 700; text-transform: uppercase; margin-bottom: 18px; font-size: 12.5px; line-height: 1.4;">
+          ${esc(f.enderecamento).replace(/\n/g, '<br/>')}
+        </div>
+
+        <!-- METADATA BOX -->
+        <div style="border: 1px solid #cbd5e1; border-left: 4px solid ${org.accent}; background: #f8fafc; padding: 10px 14px; margin-bottom: 18px; font-family: 'Inter', Arial, sans-serif; font-size: 11px;">
+          <div style="margin-bottom: 3px;"><strong>Autos / Referência:</strong> ${esc(f.processo)}</div>
+          <div style="margin-bottom: 3px;"><strong>Autor / Órgão:</strong> ${esc(f.autor)}</div>
+          <div style="margin-bottom: 3px;"><strong>Parte / Destinatário:</strong> ${esc(f.partePassiva)}</div>
+          <div><strong>Assunto:</strong> ${esc(f.assunto)}</div>
+        </div>
+
+        <!-- TITLE -->
+        <div style="text-align: center; margin: 18px 0 20px 0;">
+          <div style="font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: ${org.accentDark};">${esc(tpl.title)}</div>
+          <div style="font-size: 11px; color: #475569; margin-top: 2px; font-style: italic;">(${esc(tpl.legalRef)})</div>
+        </div>
+
+        <!-- BODY -->
+        <div style="flex: 1;">
+          ${f.fatos ? `<h4 style="font-size: 12.5px; font-weight: 700; text-transform: uppercase; margin: 14px 0 6px 0; color: #0f172a;">I — Dos Fatos</h4>${formatParagraphs(f.fatos)}` : ''}
+          ${f.fundamentacao ? `<h4 style="font-size: 12.5px; font-weight: 700; text-transform: uppercase; margin: 14px 0 6px 0; color: #0f172a;">II — Da Fundamentação Jurídica</h4>${formatParagraphs(f.fundamentacao)}` : ''}
+          ${f.pedidos ? `<h4 style="font-size: 12.5px; font-weight: 700; text-transform: uppercase; margin: 14px 0 6px 0; color: #0f172a;">III — Dos Pedidos e Determinações</h4>${formatParagraphs(f.pedidos)}` : ''}
+          ${f.rolTestemunhas && f.rolTestemunhas.trim() ? `<h4 style="font-size: 12.5px; font-weight: 700; text-transform: uppercase; margin: 14px 0 6px 0; color: #0f172a;">IV — Rol de Testemunhas / Anexos</h4>${formatParagraphs(f.rolTestemunhas)}` : ''}
+        </div>
+
+        <!-- DATE & SIGNATURE -->
+        <div style="margin-top: 34px; text-align: center;">
+          <div style="margin-bottom: 36px; font-size: 12.5px;">
+            ${esc(f.cidade)}, ${esc(formatDateBR(f.data))}.
+          </div>
+          <div style="display: inline-block; min-width: 290px; border-top: 1px solid #0f172a; padding-top: 6px;">
+            <div style="font-weight: 700; font-size: 13px;">${esc(f.assinante)}</div>
+            <div style="font-size: 11.5px; color: #334155;">${esc(f.cargo)}</div>
+            <div style="font-size: 10.5px; color: ${org.accent}; font-weight: 600;">${esc(org.nome)}</div>
+          </div>
+          <div style="margin-top: 10px; font-family: 'Inter', Arial, sans-serif; font-size: 9.5px; color: #64748b;">
+            Documento emitido eletronicamente • Protocolo de verificação: ${esc(f.protocolo)}
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="margin-top: 26px; padding-top: 10px; border-top: 1px solid #cbd5e1; text-align: center; font-family: 'Inter', Arial, sans-serif; font-size: 9.2px; color: #64748b;">
+          <div>${esc(org.endereco)}</div>
+          <div>${esc(org.contato)}</div>
+        </div>
+      `;
+
+      document.getElementById('print-area').innerHTML = html;
+    }
+
+    function getPlainTextDocument() {
+      const tpl = state.selectedTemplate;
+      const org = ORGANS[tpl.organ];
+      const f = state.form;
+      return [
+        `${org.nome.toUpperCase()}`,
+        `${f.unidade || org.unidade}`,
+        `Protocolo: ${f.protocolo}`,
+        '',
+        `${f.enderecamento}`,
+        '',
+        `Autos / Referência: ${f.processo}`,
+        `Autor / Órgão: ${f.autor}`,
+        `Parte / Destinatário: ${f.partePassiva}`,
+        `Assunto: ${f.assunto}`,
+        '',
+        `${tpl.title.toUpperCase()} (${tpl.legalRef})`,
+        '',
+        `I — DOS FATOS`,
+        `${f.fatos}`,
+        '',
+        `II — DA FUNDAMENTAÇÃO JURÍDICA`,
+        `${f.fundamentacao}`,
+        '',
+        `III — DOS PEDIDOS E DETERMINAÇÕES`,
+        `${f.pedidos}`,
+        f.rolTestemunhas ? `\nIV — ROL DE TESTEMUNHAS / ANEXOS\n${f.rolTestemunhas}` : '',
+        '',
+        `${f.cidade}, ${formatDateBR(f.data)}.`,
+        '',
+        `${f.assinante}`,
+        `${f.cargo} — ${org.sigla}`
+      ].filter(Boolean).join('\n');
+    }
+
+    function saveAndEmitDocument() {
+      const tpl = state.selectedTemplate;
+      if (!tpl) return;
+      const docRecord = {
+        id: 'doc-' + Date.now(),
+        protocolo: state.form.protocolo || generateProtocol(tpl.organ),
+        organ: tpl.organ,
+        templateId: tpl.id,
+        title: tpl.title,
+        category: tpl.category,
+        partePassiva: state.form.partePassiva,
+        emittedBy: state.currentUser.name,
+        emittedByUser: state.currentUser.username,
+        emittedAt: new Date().toLocaleString('pt-BR'),
+        data: { ...state.form }
+      };
+      state.docs.unshift(docRecord);
+      safeSave(STORAGE_KEYS.DOCS, state.docs);
+      addLog(tpl.organ, 'EMISSÃO', `Emitido ${tpl.title} (${docRecord.protocolo}).`);
+      updateHeaderAndTabs();
+      showToast(`Peça emitida e protocolada sob nº ${docRecord.protocolo}!`);
+    }
+
+    // =========================================================================
+    // 7. HISTORY VIEW
+    // =========================================================================
+    function renderHistory() {
+      const q = document.getElementById('history-search').value.trim().toLowerCase();
+      const visible = state.docs.filter(d => {
+        if (!state.currentUser.organs.includes(d.organ)) return false;
+        if (q) {
+          const hay = `${d.protocolo} ${d.title} ${d.partePassiva} ${d.organ} ${d.emittedBy}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      const container = document.getElementById('history-list');
+      if (visible.length === 0) {
+        container.innerHTML = `
+          <div class="p-10 text-center">
+            <p class="text-sm font-semibold text-slate-700">Nenhum documento emitido ainda nos seus órgãos autorizados.</p>
+            <p class="text-xs text-slate-500 mt-1">Acesse o catálogo, preencha uma peça e clique em "Emitir e Protocolar".</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">Protocolo</th>
+                <th class="px-4 py-3">Órgão</th>
+                <th class="px-4 py-3">Peça Processual</th>
+                <th class="px-4 py-3">Parte / Destinatário</th>
+                <th class="px-4 py-3">Emitido por</th>
+                <th class="px-4 py-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${visible.map(d => {
+                const org = ORGANS[d.organ];
+                return `
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-4 py-3 font-mono text-xs font-bold text-slate-900 whitespace-nowrap">${esc(d.protocolo)}</td>
+                    <td class="px-4 py-3">
+                      <span class="px-2 py-0.5 rounded text-[10px] font-bold text-white" style="background:${org.accent}">${esc(d.organ)}</span>
+                    </td>
+                    <td class="px-4 py-3 font-semibold text-slate-900">${esc(d.title)}</td>
+                    <td class="px-4 py-3 text-xs text-slate-600 max-w-xs truncate">${esc(d.partePassiva)}</td>
+                    <td class="px-4 py-3 text-xs text-slate-500 whitespace-nowrap">${esc(d.emittedBy)}<br/><span class="text-[10px]">${esc(d.emittedAt)}</span></td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+                      <button type="button" data-reopen-doc="${d.id}" class="px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold">Abrir</button>
+                      <button type="button" data-delete-doc="${d.id}" class="px-2.5 py-1 rounded-md border border-red-200 hover:bg-red-50 text-red-700 text-xs font-semibold">Excluir</button>
+                    </td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>`;
+
+      container.querySelectorAll('[data-reopen-doc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const doc = state.docs.find(d => d.id === btn.getAttribute('data-reopen-doc'));
+          if (doc) openTemplateInEditor(doc.templateId, doc.data);
+        });
+      });
+
+      container.querySelectorAll('[data-delete-doc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-delete-doc');
+          const doc = state.docs.find(d => d.id === id);
+          if (!doc) return;
+          openConfirmModal(
+            'Excluir documento emitido?',
+            `O protocolo <strong>${esc(doc.protocolo)}</strong> (${esc(doc.title)}) será removido do histórico.`,
+            () => {
+              state.docs = state.docs.filter(d => d.id !== id);
+              safeSave(STORAGE_KEYS.DOCS, state.docs);
+              addLog(doc.organ, 'EXCLUSÃO', `Removido protocolo ${doc.protocolo}.`);
+              updateHeaderAndTabs();
+              renderHistory();
+              showToast('Documento removido do histórico.');
+            }
+          );
+        });
+      });
+    }
+
+    // =========================================================================
+    // 8. ADMIN PANEL (APPROVAL + MULTI-ORGAN ACCESS + LOGS)
+    // =========================================================================
+    function renderAdmin() {
+      const activeCount = state.users.filter(u => u.status === 'active').length;
+      const pendingCount = state.users.filter(u => u.status === 'pending').length;
+      document.getElementById('admin-stat-active').textContent = activeCount;
+      document.getElementById('admin-stat-pending').textContent = pendingCount;
+      document.getElementById('admin-stat-docs').textContent = state.docs.length;
+
+      const tbody = document.getElementById('admin-users-tbody');
+      tbody.innerHTML = state.users.map(u => {
+        const statusBadge = {
+          active: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Ativo</span>',
+          pending: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Pendente</span>',
+          rejected: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-800">Recusado</span>'
+        }[u.status] || u.status;
+
+        const orgChecks = ['MPSP', 'MPF', 'PGR'].map(oid => {
+          const checked = u.organs.includes(oid) ? 'checked' : '';
+          return `
+            <label class="inline-flex items-center gap-1 mr-2.5 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" data-toggle-org="${u.id}:${oid}" ${checked} class="accent-slate-900" />
+              <span>${oid}</span>
+            </label>`;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-slate-50/70">
+            <td class="px-4 py-3">
+              <div class="font-semibold text-slate-900">${esc(u.name)}</div>
+              <div class="text-[11px] text-slate-500">${esc(u.role)}</div>
+            </td>
+            <td class="px-4 py-3 font-mono text-xs text-slate-700">${esc(u.username)}</td>
+            <td class="px-4 py-3">${statusBadge}</td>
+            <td class="px-4 py-3 whitespace-nowrap">${orgChecks}</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+              ${u.status !== 'active' ? `<button type="button" data-set-status="${u.id}:active" class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Aprovar</button>` : ''}
+              ${u.status === 'pending' ? `<button type="button" data-set-status="${u.id}:rejected" class="px-2.5 py-1 rounded-md border border-red-200 hover:bg-red-50 text-red-700 text-xs font-semibold">Recusar</button>` : ''}
+            </td>
+          </tr>`;
+      }).join('');
+
+      tbody.querySelectorAll('[data-toggle-org]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const [uid, oid] = chk.getAttribute('data-toggle-org').split(':');
+          const user = state.users.find(u => u.id === uid);
+          if (!user) return;
+          if (chk.checked) {
+            if (!user.organs.includes(oid)) user.organs.push(oid);
+          } else {
+            if (user.organs.length === 1 && user.id === state.currentUser.id) {
+              chk.checked = true;
+              showToast('Você deve manter ao menos um órgão na sua própria conta.', 'error');
+              return;
+            }
+            user.organs = user.organs.filter(x => x !== oid);
+          }
+          safeSave(STORAGE_KEYS.USERS, state.users);
+          addLog(oid, 'PERMISSÃO', `Vínculo de ${user.username} atualizado: ${user.organs.join(', ') || 'nenhum'}.`);
+          if (user.id === state.currentUser.id) {
+            state.currentUser = user;
+            if (!user.organs.includes(state.activeOrgan)) state.activeOrgan = user.organs[0];
+            updateHeaderAndTabs();
+          }
+          renderAdminLogs();
+          showToast(`Permissões de ${user.name} atualizadas.`);
+        });
+      });
+
+      tbody.querySelectorAll('[data-set-status]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [uid, status] = btn.getAttribute('data-set-status').split(':');
+          const user = state.users.find(u => u.id === uid);
+          if (!user) return;
+          user.status = status;
+          safeSave(STORAGE_KEYS.USERS, state.users);
+          addLog('ADMIN', status === 'active' ? 'APROVAÇÃO' : 'RECUSA', `Usuário ${user.username} marcado como ${status}.`);
+          updateHeaderAndTabs();
+          renderAdmin();
+          showToast(`Status de ${user.name} atualizado para ${status === 'active' ? 'Ativo' : 'Recusado'}.`);
+        });
+      });
+
+      renderAdminLogs();
+    }
+
+    function renderAdminLogs() {
+      document.getElementById('admin-logs-tbody').innerHTML = state.logs.slice(0, 60).map(l => `
+        <tr>
+          <td class="px-4 py-2 text-slate-500 whitespace-nowrap">${esc(l.at)}</td>
+          <td class="px-4 py-2 font-mono font-semibold text-slate-800">${esc(l.user)}</td>
+          <td class="px-4 py-2 font-bold text-slate-700">${esc(l.organ)}</td>
+          <td class="px-4 py-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[10px]">${esc(l.action)}</span></td>
+          <td class="px-4 py-2 text-slate-600">${esc(l.details)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // In-page modal (no alert/confirm)
+    function openConfirmModal(title, messageHtml, onConfirm) {
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-content');
+      box.innerHTML = `
+        <h3 class="text-lg font-bold text-slate-900">${esc(title)}</h3>
+        <p class="text-sm text-slate-600 mt-2">${messageHtml}</p>
+        <div class="mt-6 flex justify-end gap-2">
+          <button type="button" id="modal-cancel" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancelar</button>
+          <button type="button" id="modal-confirm" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-semibold text-white">Confirmar</button>
+        </div>`;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.getElementById('modal-cancel').onclick = () => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      };
+      document.getElementById('modal-confirm').onclick = () => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        onConfirm();
+      };
+    }
+
+    // =========================================================================
+    // 9. EVENT BINDINGS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLoginLogos();
+      lucide.createIcons();
+
+      // Auth Tab Switch
+      const tabLogin = document.getElementById('tab-login-btn');
+      const tabReg = document.getElementById('tab-register-btn');
+      const panelLogin = document.getElementById('login-panel');
+      const panelReg = document.getElementById('register-panel');
+
+      tabLogin.addEventListener('click', () => {
+        panelLogin.classList.remove('hidden');
+        panelReg.classList.add('hidden');
+        tabLogin.classList.add('border-slate-900', 'text-slate-900');
+        tabLogin.classList.remove('border-transparent', 'text-slate-500');
+        tabReg.classList.remove('border-slate-900', 'text-slate-900');
+        tabReg.classList.add('border-transparent', 'text-slate-500');
+      });
+
+      tabReg.addEventListener('click', () => {
+        panelReg.classList.remove('hidden');
+        panelLogin.classList.add('hidden');
+        tabReg.classList.add('border-slate-900', 'text-slate-900');
+        tabReg.classList.remove('border-transparent', 'text-slate-500');
+        tabLogin.classList.remove('border-slate-900', 'text-slate-900');
+        tabLogin.classList.add('border-transparent', 'text-slate-500');
+      });
+
+      // Login Submit
+      document.getElementById('login-form').addEventListener('submit', e => {
+        e.preventDefault();
+        doLogin(
+          document.getElementById('login-username').value,
+          document.getElementById('login-password').value
+        );
+      });
+
+      // Register Submit
+      document.getElementById('register-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('reg-name').value.trim();
+        const role = document.getElementById('reg-role').value.trim();
+        const username = document.getElementById('reg-username').value.trim().toLowerCase();
+        const password = document.getElementById('reg-password').value;
+        const organs = [...document.querySelectorAll('input[name="reg-org"]:checked')].map(c => c.value);
+
+        if (organs.length === 0) {
+          showToast('Selecione ao menos um órgão solicitado.', 'error');
+          return;
+        }
+        if (state.users.some(u => u.username.toLowerCase() === username)) {
+          showToast('Este nome de usuário já está em uso.', 'error');
+          return;
+        }
+
+        state.users.push({
+          id: 'u-' + Date.now(),
+          username, password, name, role,
+          status: 'pending',
+          isAdmin: false,
+          organs
+        });
+        safeSave(STORAGE_KEYS.USERS, state.users);
+        addLog(organs.join('/'), 'SOLICITAÇÃO', `Novo cadastro pendente: ${username} (${organs.join(', ')}).`);
+        showToast('Solicitação enviada! Aguarde aprovação no painel Admin.');
+        e.target.reset();
+        tabLogin.click();
+      });
+
+      // Navigation
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav')));
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        addLog(state.activeOrgan, 'LOGOUT', 'Sessão encerrada pelo usuário.');
+        state.currentUser = null;
+        document.getElementById('app-screen').classList.add('hidden');
+        document.getElementById('auth-screen').classList.remove('hidden');
+        showToast('Sessão encerrada com segurança.', 'info');
+      });
+
+      // Catalog Filters
+      document.getElementById('catalog-search').addEventListener('input', renderCatalog);
+      document.getElementById('catalog-category').addEventListener('change', renderCatalog);
+      document.getElementById('history-search').addEventListener('input', renderHistory);
+
+      // Editor Controls
+      document.getElementById('back-to-catalog-btn').addEventListener('click', () => switchView('catalog'));
+
+      document.getElementById('btn-toggle-watermark').addEventListener('click', () => {
+        state.showWatermark = !state.showWatermark;
+        renderPreview();
+        showToast(state.showWatermark ? 'Marca d\'água ativada.' : 'Marca d\'água ocultada.', 'info');
+      });
+
+      document.getElementById('btn-fill-example').addEventListener('click', () => {
+        if (!state.selectedTemplate) return;
+        const org = ORGANS[state.selectedTemplate.organ];
+        state.form.processo = `${state.selectedTemplate.organ}-2026.000742-8`;
+        state.form.partePassiva = 'MARCOS VINÍCIUS DE OLIVEIRA, brasileiro, residente na Rua dos Teatros, nº 215, Cidade dos Artistas - SP';
+        state.form.rolTestemunhas = '1. Ana Carolina Souza — RG 11.222.333-4 SSP/SP\n2. Investigador / Agente responsável pela diligência';
+        state.form.unidade = org.unidade;
+        renderEditorForm();
+        renderPreview();
+        showToast('Campos preenchidos com dados de exemplo!');
+      });
+
+      document.getElementById('btn-copy-text').addEventListener('click', () => {
+        const text = getPlainTextDocument();
+        const fallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(fallback);
+        } else {
+          fallback();
+        }
+        showToast('Texto completo da peça copiado!');
+      });
+
+      document.getElementById('btn-export-doc').addEventListener('click', () => {
+        if (!state.selectedTemplate) return;
+        const content = document.getElementById('print-area').innerHTML;
+        const docHtml = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${esc(state.selectedTemplate.title)}</title><style>body{font-family:'Times New Roman',serif;max-width:780px;margin:24px auto;line-height:1.55;color:#111;padding:24px;}p{text-align:justify;}</style></head><body>${content}</body></html>`;
+        const blob = new Blob([docHtml], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${state.form.protocolo || 'peca-mp'}.doc`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Arquivo .DOC exportado com sucesso!');
+      });
+
+      document.getElementById('btn-print-pdf').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.getElementById('btn-save-emit').addEventListener('click', saveAndEmitDocument);
+    });
+  </script>
+</body>
+</html>
