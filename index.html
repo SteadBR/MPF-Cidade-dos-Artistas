@@ -152,16 +152,16 @@
     <!-- Right Auth Form Panel -->
     <div class="lg:w-7/12 p-6 lg:p-12 flex items-center justify-center bg-slate-50">
       <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
-        <!-- Auth Tabs -->
+        <!-- Auth Tabs (Padrão PCESP: Login / Primeiro Acesso / Solicitar Acesso) -->
         <div class="flex border-b border-slate-200 bg-slate-50/70">
-          <button id="tab-login-btn" type="button" class="flex-1 py-3.5 text-sm font-semibold border-b-2 border-slate-900 text-slate-900 transition">
+          <button id="tab-login-btn" type="button" class="flex-1 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-slate-900 text-slate-900 transition">
             Acessar Sistema
           </button>
-          <button id="tab-register-btn" type="button" class="flex-1 py-3.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">
-            Solicitar Acesso
+          <button id="tab-first-access-btn" type="button" class="flex-1 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">
+            Primeiro Acesso
           </button>
-          <button id="tab-recover-btn" type="button" class="flex-1 py-3.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">
-            Recuperar Senha
+          <button id="tab-register-btn" type="button" class="flex-1 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">
+            Solicitar Acesso
           </button>
         </div>
 
@@ -247,10 +247,48 @@
           </form>
         </div>
 
+        <!-- First Access Panel (Padrão PCESP: pre_cadastros -> login_lookup -> Auth) -->
+        <div id="first-access-panel" class="p-6 lg:p-8 hidden">
+          <h2 class="text-xl font-bold text-slate-900">Primeiro Acesso</h2>
+          <p class="text-sm text-slate-500 mt-1">Se a Chefia do MP já pré-cadastrou seu e-mail institucional, valide-o abaixo para vincular seu e-mail real e criar sua própria senha.</p>
+
+          <form id="first-access-form" class="mt-5 space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">E-mail Institucional Pré-cadastrado</label>
+              <input id="fa-inst-email" type="email" required placeholder="nome.sobrenome@mpsp.mp.br ou @mpf.mp.br"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Seu E-mail Real (login Firebase & recuperação de senha)</label>
+              <input id="fa-real-email" type="email" required placeholder="seuemail@gmail.com"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Criar Senha</label>
+                <input id="fa-password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres"
+                  class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Confirmar Senha</label>
+                <input id="fa-password-confirm" type="password" required minlength="6" placeholder="Repita a senha"
+                  class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="key-round" class="w-4 h-4"></i>
+              Ativar Conta e Entrar
+            </button>
+          </form>
+        </div>
+
         <!-- Password Recovery Form -->
         <div id="recover-panel" class="p-6 lg:p-8 hidden">
-          <h2 class="text-xl font-bold text-slate-900">Recuperação de Senha</h2>
-          <p class="text-sm text-slate-500 mt-1">Enviaremos o link ou instrução de redefinição para o <strong>e-mail real</strong> vinculado ao seu cadastro.</p>
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-xl font-bold text-slate-900">Recuperação de Senha</h2>
+            <button type="button" id="btn-back-to-login" class="text-xs font-semibold text-slate-600 hover:text-slate-900 hover:underline">Voltar ao login</button>
+          </div>
+          <p class="text-sm text-slate-500 mt-1">Informe seu <strong>e-mail institucional</strong> ou <strong>e-mail real</strong>. O sistema localiza sua conta via <code>login_lookup</code> e envia o link nativo do Firebase Auth diretamente para o seu e-mail real.</p>
 
           <form id="recover-form" class="mt-5 space-y-4">
             <div>
@@ -631,7 +669,7 @@
             <div>
               <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                 <i data-lucide="user-plus" class="w-4 h-4 text-slate-600"></i>
-                Cadastrar Novo Membro (Geração Automática de E-mails Institucionais)
+                Pré-Cadastrar Novo Membro (Padrão PCESP: Primeiro Acesso pelo Próprio Usuário)
               </h3>
               <p class="text-xs text-slate-500 mt-0.5">Padrão real: <code>nome.sobrenome@mpsp.mp.br</code> (MPSP) e <code>nome.sobrenome@mpf.mp.br</code> (MPF / PGR).</p>
             </div>
@@ -654,7 +692,7 @@
             <div class="md:col-span-3">
               <label class="block text-xs font-semibold text-slate-700 mb-1">Senha Inicial</label>
               <div class="flex gap-1.5">
-                <input id="cu-password" type="text" required minlength="6" placeholder="Mín. 6 caracteres"
+                <input id="cu-password" type="text" placeholder="Opcional (criada no 1º acesso)"
                   class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-slate-900/15" />
                 <button type="button" id="btn-gen-pass" title="Gerar senha" class="px-2.5 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">Gerar</button>
               </div>
@@ -674,7 +712,7 @@
             </div>
             <div class="md:col-span-2">
               <button type="submit" class="w-full py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-                Criar e Notificar
+                Pré-Cadastrar
               </button>
             </div>
           </form>
@@ -712,7 +750,7 @@
                 <i data-lucide="cloud" class="w-4 h-4 text-indigo-700"></i>
                 Integração Firebase & Serviço de E-mail
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Configure seu projeto Firebase (Auth + Firestore + extensão <em>Trigger Email</em>) e/ou EmailJS para disparos reais. Administrador principal: <strong>leovitorjipa@gmail.com</strong>.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Padrão <strong>PCESP</strong> (sem EmailJS e sem plano pago): usa <code>pre_cadastros</code>, <code>login_lookup</code> e o envio nativo <code>sendPasswordResetEmail</code> do Firebase Auth. Conta master: <strong>leovitorjipa@gmail.com</strong>.</p>
             </div>
             <span id="firebase-status-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 shrink-0">Modo Local (Prévia)</span>
           </div>
@@ -1619,6 +1657,8 @@
       FOLDERS: 'mp_cda_folders_v1',
       NEWS: 'mp_cda_news_v1',
       FB_CFG: 'mp_cda_fb_cfg_v2',
+      LOOKUP: 'mp_cda_login_lookup_v1',
+      PRECAD: 'mp_cda_pre_cadastros_v1',
       EJS_CFG: 'mp_cda_ejs_cfg_v1'
     };
 
@@ -1731,6 +1771,8 @@
       roles: safeLoad(STORAGE_KEYS.ROLES, DEFAULT_ROLES),
       folders: safeLoad(STORAGE_KEYS.FOLDERS, []),
       news: safeLoad(STORAGE_KEYS.NEWS, DEFAULT_NEWS),
+      loginLookup: safeLoad(STORAGE_KEYS.LOOKUP, { "procurador.geral@mpsp.mp.br": ADMIN_EMAIL, "procurador.geral@mpf.mp.br": ADMIN_EMAIL }),
+      preCadastros: safeLoad(STORAGE_KEYS.PRECAD, {}),
       fbConfig: safeLoad(STORAGE_KEYS.FB_CFG, DEFAULT_FIREBASE_CONFIG),
       ejsConfig: safeLoad(STORAGE_KEYS.EJS_CFG, DEFAULT_EMAILJS_CONFIG),
       activeFolderId: null,
@@ -1920,20 +1962,49 @@
       });
     }
 
-    async function doLogin(identifier, password) {
-      let user = findUserByEmail(identifier);
-      if (fbConnected && fbAuth && user && user.realEmail) {
+    async function resolveRealEmailViaLookup(identifier) {
+      const q = String(identifier || '').trim().toLowerCase();
+      if (fbConnected && fbDb && (q.endsWith('@mpsp.mp.br') || q.endsWith('@mpf.mp.br'))) {
         try {
-          await fbAuth.signInWithEmailAndPassword(user.realEmail, password);
+          const snap = await fbDb.collection('login_lookup').doc(q).get();
+          if (snap.exists && snap.data().realEmail) return snap.data().realEmail.toLowerCase();
+        } catch (e) {}
+      }
+      if (state.loginLookup && state.loginLookup[q]) return state.loginLookup[q].toLowerCase();
+      const u = findUserByEmail(q);
+      return u?.realEmail ? u.realEmail.toLowerCase() : q;
+    }
+
+    async function doLogin(identifier, password) {
+      const resolvedEmail = await resolveRealEmailViaLookup(identifier);
+      let user = findUserByEmail(resolvedEmail) || findUserByEmail(identifier);
+      if (fbConnected && fbAuth) {
+        try {
+          const cred = await fbAuth.signInWithEmailAndPassword(resolvedEmail, password);
+          if (!user && cred.user) {
+            user = {
+              id: cred.user.uid,
+              username: makeNameSlug(resolvedEmail.split('@')[0]),
+              name: cred.user.displayName || resolvedEmail.split('@')[0],
+              role: resolvedEmail === ADMIN_EMAIL ? 'Procurador-Geral da República' : 'Promotor de Justiça',
+              realEmail: resolvedEmail,
+              institutionalEmails: generateInstitutionalEmails(resolvedEmail.split('@')[0], resolvedEmail === ADMIN_EMAIL ? ['MPSP', 'MPF', 'PGR'] : ['MPSP']),
+              status: 'active',
+              isAdmin: resolvedEmail === ADMIN_EMAIL,
+              canManageUsers: resolvedEmail === ADMIN_EMAIL,
+              organs: resolvedEmail === ADMIN_EMAIL ? ['MPSP', 'MPF', 'PGR'] : ['MPSP']
+            };
+            state.users.push(user);
+            safeSave(STORAGE_KEYS.USERS, state.users);
+          }
         } catch (err) {
-          // fallback para verificação local caso usuário ainda não esteja no Auth
           if (!user || user.password !== password) {
-            showToast('E-mail ou senha inválidos.', 'error');
+            showToast('E-mail ou senha inválidos. Use Primeiro Acesso se acabou de ser pré-cadastrado.', 'error');
             return;
           }
         }
       } else if (!user || user.password !== password) {
-        showToast('E-mail ou senha inválidos. Apenas usuários cadastrados têm acesso.', 'error');
+        showToast('E-mail ou senha inválidos. Apenas membros cadastrados têm acesso.', 'error');
         return;
       }
       if (user.status === 'pending') {
@@ -3049,23 +3120,26 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
 
       initFirebase();
 
-      // Auth Tab Switch (Login / Solicitar Acesso / Recuperar Senha)
+      // Auth Tab Switch (Padrão PCESP)
       const tabLogin = document.getElementById('tab-login-btn');
+      const tabFa = document.getElementById('tab-first-access-btn');
       const tabReg = document.getElementById('tab-register-btn');
-      const tabRec = document.getElementById('tab-recover-btn');
       const panelLogin = document.getElementById('login-panel');
+      const panelFa = document.getElementById('first-access-panel');
       const panelReg = document.getElementById('register-panel');
       const panelRec = document.getElementById('recover-panel');
 
       function setAuthTab(active) {
-        const pairs = [
-          { id: 'login', btn: tabLogin, panel: panelLogin },
-          { id: 'reg', btn: tabReg, panel: panelReg },
-          { id: 'rec', btn: tabRec, panel: panelRec }
-        ];
-        pairs.forEach(p => {
+        panelLogin.classList.toggle('hidden', active !== 'login');
+        panelFa.classList.toggle('hidden', active !== 'fa');
+        panelReg.classList.toggle('hidden', active !== 'reg');
+        panelRec.classList.toggle('hidden', active !== 'rec');
+        [
+          { id: 'login', btn: tabLogin },
+          { id: 'fa', btn: tabFa },
+          { id: 'reg', btn: tabReg }
+        ].forEach(p => {
           const isAct = p.id === active;
-          p.panel.classList.toggle('hidden', !isAct);
           p.btn.classList.toggle('border-slate-900', isAct);
           p.btn.classList.toggle('text-slate-900', isAct);
           p.btn.classList.toggle('border-transparent', !isAct);
@@ -3074,9 +3148,89 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
       }
 
       tabLogin.addEventListener('click', () => setAuthTab('login'));
+      tabFa.addEventListener('click', () => setAuthTab('fa'));
       tabReg.addEventListener('click', () => setAuthTab('reg'));
-      tabRec.addEventListener('click', () => setAuthTab('rec'));
       document.getElementById('link-forgot-password').addEventListener('click', () => setAuthTab('rec'));
+      document.getElementById('btn-back-to-login').addEventListener('click', () => setAuthTab('login'));
+
+      // Primeiro Acesso Submit (pre_cadastros -> Firebase Auth -> login_lookup)
+      document.getElementById('first-access-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const instEmail = document.getElementById('fa-inst-email').value.trim().toLowerCase();
+        const realEmail = document.getElementById('fa-real-email').value.trim().toLowerCase();
+        const pass = document.getElementById('fa-password').value;
+        const passConf = document.getElementById('fa-password-confirm').value;
+
+        if (pass !== passConf) {
+          showToast('As senhas não coincidem.', 'error');
+          return;
+        }
+
+        let pre = null;
+        if (fbConnected && fbDb) {
+          try {
+            const snap = await fbDb.collection('pre_cadastros').doc(instEmail).get();
+            if (snap.exists) pre = snap.data();
+          } catch (err) {}
+        }
+        if (!pre && state.preCadastros[instEmail]) pre = state.preCadastros[instEmail];
+        const existingUser = findUserByEmail(instEmail);
+        if (!pre && !existingUser) {
+          showToast('Pré-cadastro não encontrado para este e-mail institucional.', 'error');
+          return;
+        }
+
+        if (fbConnected && fbAuth) {
+          try {
+            const cred = await fbAuth.createUserWithEmailAndPassword(realEmail, pass);
+            if (fbDb) {
+              await fbDb.collection('login_lookup').doc(instEmail).set({ instEmail, realEmail, uid: cred.user.uid }, { merge: true });
+              await fbDb.collection('users').doc(cred.user.uid).set({
+                name: (pre || existingUser).name,
+                role: (pre || existingUser).role,
+                realEmail,
+                organs: (pre || existingUser).organs,
+                status: 'active',
+                instEmail
+              }, { merge: true });
+              if (pre) { try { await fbDb.collection('pre_cadastros').doc(instEmail).delete(); } catch (err) {} }
+            }
+          } catch (err) {
+            showToast('Erro no Firebase Auth: ' + (err.message || err.code), 'error');
+            return;
+          }
+        }
+
+        state.loginLookup[instEmail] = realEmail;
+        safeSave(STORAGE_KEYS.LOOKUP, state.loginLookup);
+        delete state.preCadastros[instEmail];
+        safeSave(STORAGE_KEYS.PRECAD, state.preCadastros);
+
+        if (existingUser) {
+          existingUser.realEmail = realEmail;
+          existingUser.password = pass;
+          existingUser.status = 'active';
+        } else {
+          state.users.push({
+            id: 'u-' + Date.now(),
+            username: makeNameSlug(pre.name),
+            name: pre.name,
+            role: pre.role,
+            realEmail,
+            password: pass,
+            institutionalEmails: pre.institutionalEmails || generateInstitutionalEmails(pre.name, pre.organs),
+            status: 'active',
+            isAdmin: false,
+            canManageUsers: !!pre.canManageUsers,
+            organs: pre.organs || ['MPSP']
+          });
+        }
+        safeSave(STORAGE_KEYS.USERS, state.users);
+        addLog('AUTH', 'PRIMEIRO ACESSO', `Conta ativada para ${instEmail} → ${realEmail}.`);
+        showToast('Conta ativada com sucesso! Entrando...');
+        e.target.reset();
+        doLogin(realEmail, pass);
+      });
 
       setupSignaturePad();
       document.getElementById('sig-enable-toggle').addEventListener('change', e => {
@@ -3254,38 +3408,32 @@ Assim que aprovada, você receberá neste e-mail suas credenciais institucionais
         setAuthTab('login');
       });
 
-      // Recover Password Submit
+      // Recover Password Submit (Padrão PCESP: login_lookup -> Firebase sendPasswordResetEmail nativo)
       document.getElementById('recover-form').addEventListener('submit', async e => {
         e.preventDefault();
         const identifier = document.getElementById('recover-email').value.trim().toLowerCase();
-        const user = findUserByEmail(identifier);
+        const target = await resolveRealEmailViaLookup(identifier);
         const feedback = document.getElementById('recover-feedback');
-        if (!user) {
-          showToast('E-mail não localizado no cadastro.', 'error');
-          return;
-        }
-        const target = user.realEmail || identifier;
+        let sentViaFirebase = false;
         if (fbConnected && fbAuth) {
           try {
             await fbAuth.sendPasswordResetEmail(target);
+            sentViaFirebase = true;
           } catch (err) {
-            // mantém registro local para acompanhamento
+            showToast('Verifique se o e-mail possui conta ativa no Firebase Auth.', 'error');
           }
         }
-        await dispatchEmail(
-          target,
-          'Recuperação de Senha — Sistema do Ministério Público',
-          `Olá, ${user.name}.
-
-Recebemos uma solicitação de recuperação de senha para a sua conta.
-E-mail(s) institucional(is): ${uniqueEmailList(user.institutionalEmails).join(', ')}
-
-Caso não tenha solicitado, desconsidere ou contate ${ADMIN_EMAIL}.`
-        );
-        addLog('AUTH', 'RECUPERAÇÃO', `E-mail de recuperação enviado para ${target}.`);
-        feedback.textContent = `Instruções de recuperação enviadas para o e-mail real cadastrado (${target}).`;
+        addLog('AUTH', 'RECUPERAÇÃO', `Redefinição solicitada para ${identifier} → ${target} (${sentViaFirebase ? 'Firebase Auth nativo' : 'Prévia Local'}).`);
+        const maskedTarget = (() => {
+          const [u, d] = String(target || '').split('@');
+          if (!d) return '***';
+          return `${u.slice(0, 2)}***@${d}`;
+        })();
+        feedback.textContent = sentViaFirebase
+          ? `Link nativo do Firebase Auth enviado para ${maskedTarget}! Verifique sua caixa de entrada e spam.`
+          : `Conta localizada (${maskedTarget}). Com o Firebase Auth publicado, o link oficial de redefinição será enviado para este endereço.`;
         feedback.classList.remove('hidden');
-        showToast('E-mail de recuperação disparado!');
+        showToast(sentViaFirebase ? 'Link de recuperação enviado via Firebase!' : 'Recuperação processada.');
       });
 
       // Admin Create User Submit
@@ -3322,6 +3470,23 @@ Caso não tenha solicitado, desconsidere ou contate ${ADMIN_EMAIL}.`
         }
         state.users.push(newUser);
         safeSave(STORAGE_KEYS.USERS, state.users);
+
+        for (const instEmail of uniqueEmailList(instEmails)) {
+          state.preCadastros[instEmail] = {
+            name, role, realEmail, organs,
+            institutionalEmails: instEmails,
+            canManageUsers
+          };
+          state.loginLookup[instEmail] = realEmail;
+          if (fbConnected && fbDb) {
+            try {
+              await fbDb.collection('pre_cadastros').doc(instEmail).set(state.preCadastros[instEmail], { merge: true });
+              await fbDb.collection('login_lookup').doc(instEmail).set({ instEmail, realEmail }, { merge: true });
+            } catch (err) {}
+          }
+        }
+        safeSave(STORAGE_KEYS.PRECAD, state.preCadastros);
+        safeSave(STORAGE_KEYS.LOOKUP, state.loginLookup);
 
         await dispatchEmail(
           realEmail,
