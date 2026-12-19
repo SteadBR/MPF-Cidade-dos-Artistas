@@ -6,6 +6,10 @@
   <title>Sistema Integrado do Ministério Público — Cidade dos Artistas - SP</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <!-- Firebase v10 Compat SDK (para deploy direto no GitHub Pages sem build) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -131,16 +135,16 @@
 
       <div class="relative z-10 mt-10 pt-6 border-t border-white/10 grid grid-cols-3 gap-4 text-center">
         <div>
-          <div class="text-2xl font-extrabold text-white" id="login-stat-templates">46</div>
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Modelos Oficiais</div>
+          <div class="text-lg font-extrabold text-amber-400 flex items-center justify-center gap-1"><i data-lucide="lock" class="w-4 h-4"></i>Restrito</div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Somente Cadastrados</div>
         </div>
         <div>
           <div class="text-2xl font-extrabold text-white">3</div>
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Órgãos Integrados</div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Órgãos Oficiais</div>
         </div>
         <div>
-          <div class="text-2xl font-extrabold text-white">A4</div>
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Timbrado & PDF</div>
+          <div class="text-lg font-extrabold text-emerald-400 flex items-center justify-center gap-1" id="auth-firebase-badge"><i data-lucide="database" class="w-4 h-4"></i>Local</div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Status Integração</div>
         </div>
       </div>
     </div>
@@ -156,21 +160,32 @@
           <button id="tab-register-btn" type="button" class="flex-1 py-3.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">
             Solicitar Acesso
           </button>
+          <button id="tab-recover-btn" type="button" class="flex-1 py-3.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">
+            Recuperar Senha
+          </button>
         </div>
 
         <!-- Login Form -->
         <div id="login-panel" class="p-6 lg:p-8">
-          <h2 class="text-xl font-bold text-slate-900">Identificação do Membro</h2>
-          <p class="text-sm text-slate-500 mt-1">Informe suas credenciais institucionais para acessar os órgãos autorizados.</p>
+          <div class="flex items-center gap-2 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mb-4">
+            <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
+            <span>Acesso exclusivo para membros do Ministério Público</span>
+          </div>
+
+          <h2 class="text-xl font-bold text-slate-900">Identificação Institucional</h2>
+          <p class="text-sm text-slate-500 mt-1">Entre com seu e-mail institucional (<code>@mpsp.mp.br</code> / <code>@mpf.mp.br</code>) ou e-mail real cadastrado.</p>
 
           <form id="login-form" class="mt-5 space-y-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Usuário / Matrícula</label>
-              <input id="login-username" type="text" required placeholder="Ex: admin, membro.duplo, promotor.mpsp"
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">E-mail Institucional ou Real</label>
+              <input id="login-identifier" type="email" required placeholder="nome.sobrenome@mpsp.mp.br"
                 class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-900" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Senha</label>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">Senha</label>
+                <button type="button" id="link-forgot-password" class="text-xs font-semibold text-indigo-700 hover:underline">Esqueci minha senha</button>
+              </div>
               <input id="login-password" type="password" required placeholder="••••••••"
                 class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-900" />
             </div>
@@ -180,42 +195,33 @@
             </button>
           </form>
 
-          <!-- Quick Demo Accounts -->
-          <div class="mt-6 pt-5 border-t border-slate-200">
-            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-3">Acesso Rápido (Perfis de Demonstração)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="quick-login-buttons"></div>
-          </div>
+          <p class="mt-5 text-[11px] text-slate-500 text-center">
+            Suporte institucional: <strong class="text-slate-700">leovitorjipa@gmail.com</strong>.
+          </p>
         </div>
 
-        <!-- Register Form -->
+        <!-- Request Access Form -->
         <div id="register-panel" class="p-6 lg:p-8 hidden">
-          <h2 class="text-xl font-bold text-slate-900">Solicitar Cadastro</h2>
-          <p class="text-sm text-slate-500 mt-1">Cadastros ficam pendentes até aprovação manual da Administração.</p>
+          <h2 class="text-xl font-bold text-slate-900">Solicitar Acesso</h2>
+          <p class="text-sm text-slate-500 mt-1">Os dados de acesso serão enviados diretamente para o e-mail informado abaixo após a liberação.</p>
 
-          <form id="register-form" class="mt-5 space-y-3.5">
+          <form id="register-form" class="mt-5 space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo</label>
-                <input id="reg-name" type="text" required placeholder="Dr. João Silva"
+                <input id="reg-name" type="text" required placeholder="Ex: Maria Clara Oliveira"
                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Cargo / Função</label>
-                <input id="reg-role" type="text" required placeholder="Promotor de Justiça"
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ID</label>
+                <input id="reg-user-id" type="text" required placeholder="Ex: 1042"
                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Usuário</label>
-                <input id="reg-username" type="text" required placeholder="joao.silva"
-                  class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Senha</label>
-                <input id="reg-password" type="password" required minlength="4" placeholder="Mínimo 4 dígitos"
-                  class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
-              </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Seu E-mail Real</label>
+              <input id="reg-real-email" type="email" required placeholder="seuemail@gmail.com"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-2">Órgão(s) de Lotação Solicitado(s)</label>
@@ -235,10 +241,29 @@
               </div>
             </div>
             <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
-              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <i data-lucide="send" class="w-4 h-4"></i>
               Enviar Solicitação de Acesso
             </button>
           </form>
+        </div>
+
+        <!-- Password Recovery Form -->
+        <div id="recover-panel" class="p-6 lg:p-8 hidden">
+          <h2 class="text-xl font-bold text-slate-900">Recuperação de Senha</h2>
+          <p class="text-sm text-slate-500 mt-1">Enviaremos o link ou instrução de redefinição para o <strong>e-mail real</strong> vinculado ao seu cadastro.</p>
+
+          <form id="recover-form" class="mt-5 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Seu E-mail Real ou Institucional</label>
+              <input id="recover-email" type="email" required placeholder="seuemail@gmail.com ou nome.sobrenome@mpsp.mp.br"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              Enviar E-mail de Recuperação
+            </button>
+          </form>
+          <div id="recover-feedback" class="hidden mt-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900"></div>
         </div>
       </div>
     </div>
@@ -262,7 +287,20 @@
 
         <!-- Center Navigation -->
         <nav class="flex items-center gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700/60 overflow-x-auto max-w-full">
-          <button type="button" data-nav="catalog" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition bg-white text-slate-900 shadow-xs">
+          <button type="button" data-nav="home" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition bg-white text-slate-900 shadow-xs">
+            <i data-lucide="home" class="w-3.5 h-3.5"></i>
+            Home
+          </button>
+          <button type="button" data-nav="news" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-300 hover:text-white">
+            <i data-lucide="newspaper" class="w-3.5 h-3.5"></i>
+            Notícias
+          </button>
+          <button type="button" data-nav="folders" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-300 hover:text-white">
+            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+            Processos
+            <span id="folders-count-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-slate-700 text-slate-200">0</span>
+          </button>
+          <button type="button" data-nav="catalog" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-300 hover:text-white">
             <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
             Modelos
           </button>
@@ -276,8 +314,8 @@
             <span id="history-count-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-slate-700 text-slate-200">0</span>
           </button>
           <button type="button" data-nav="admin" id="nav-admin-btn" class="nav-btn hidden px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-amber-300 hover:text-amber-200">
-            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-            Admin
+            <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+            Gestão MP
             <span id="pending-count-badge" class="hidden ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500 text-slate-950 font-bold">0</span>
           </button>
         </nav>
@@ -312,8 +350,103 @@
     <!-- Main View Container -->
     <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 lg:p-6">
 
+      <!-- VIEW 0A: HOME PORTAL (ESTILO SITE OFICIAL DO MP) -->
+      <section id="view-home" class="space-y-6">
+        <div id="home-hero-banner" class="rounded-2xl p-6 lg:p-10 text-white shadow-lg relative overflow-hidden"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Pastas de Processos</div>
+            <div class="text-3xl font-extrabold text-slate-900 mt-1" id="home-stat-folders">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Peças Emitidas</div>
+            <div class="text-3xl font-extrabold text-slate-900 mt-1" id="home-stat-docs">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Modelos Disponíveis</div>
+            <div class="text-3xl font-extrabold text-slate-900 mt-1" id="home-stat-templates">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Notícias Publicadas</div>
+            <div class="text-3xl font-extrabold text-slate-900 mt-1" id="home-stat-news">0</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="newspaper" class="w-4 h-4 text-slate-600"></i>Últimas Notícias e Comunicados</h3>
+              <button type="button" data-go-nav="news" class="text-xs font-semibold text-indigo-700 hover:underline">Ver todas</button>
+            </div>
+            <div id="home-news-list" class="space-y-3"></div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="compass" class="w-4 h-4 text-slate-600"></i>Acesso Rápido Institucional</h3>
+            <div class="space-y-2.5">
+              <button type="button" data-go-nav="folders" class="w-full p-3 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 text-left transition flex items-center gap-3">
+                <i data-lucide="folder-plus" class="w-5 h-5 text-slate-700 shrink-0"></i>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">Criar Pasta de Processo</div>
+                  <div class="text-[11px] text-slate-500">Organize e emita peças dentro do processo</div>
+                </div>
+              </button>
+              <button type="button" data-go-nav="catalog" class="w-full p-3 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 text-left transition flex items-center gap-3">
+                <i data-lucide="file-text" class="w-5 h-5 text-slate-700 shrink-0"></i>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">Catálogo de Peças Processuais</div>
+                  <div class="text-[11px] text-slate-500">Modelos oficiais com assinatura digital</div>
+                </div>
+              </button>
+              <button type="button" data-go-nav="history" class="w-full p-3 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 text-left transition flex items-center gap-3">
+                <i data-lucide="archive" class="w-5 h-5 text-slate-700 shrink-0"></i>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">Arquivo de Protocolos</div>
+                  <div class="text-[11px] text-slate-500">Consulte peças emitidas e assinadas</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 0B: NOTÍCIAS E COMUNICADOS -->
+      <section id="view-news" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Notícias e Comunicados Oficiais</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Informes institucionais, operações e notas públicas — Cidade dos Artistas - SP.</p>
+          </div>
+          <button type="button" id="btn-open-new-news" class="hidden px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 shrink-0">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Publicar Notícia
+          </button>
+        </div>
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- VIEW 0C: PASTAS DE PROCESSOS -->
+      <section id="view-folders" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900" id="folders-heading">Pastas de Processos</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Crie uma pasta para cada processo, inquérito ou procedimento antes de emitir as peças processuais.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="folders-search" type="text" placeholder="Buscar processo ou investigado..."
+              class="px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15 w-full sm:w-64" />
+            <button type="button" id="btn-new-folder" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="folder-plus" class="w-4 h-4"></i>
+              Nova Pasta
+            </button>
+          </div>
+        </div>
+        <div id="folders-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        <div id="folder-detail-panel" class="hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"></div>
+      </section>
+
       <!-- VIEW 1: CATALOG OF TEMPLATES -->
-      <section id="view-catalog" class="space-y-5">
+      <section id="view-catalog" class="hidden space-y-5">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 class="text-xl font-bold text-slate-900" id="catalog-heading">Catálogo de Peças Processuais</h2>
@@ -386,7 +519,44 @@
                 Preencher exemplo
               </button>
             </div>
+            <!-- Process Folder Selector (Required to emit inside a process) -->
+            <div class="mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <i data-lucide="folder" class="w-3.5 h-3.5 text-slate-600"></i>
+                  Pasta do Processo
+                </label>
+                <button type="button" id="btn-quick-folder" class="text-[11px] font-semibold text-indigo-700 hover:underline">+ Nova Pasta</button>
+              </div>
+              <select id="editor-folder-select" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-slate-900/15"></select>
+            </div>
+
             <div id="editor-form-fields" class="space-y-3.5"></div>
+
+            <!-- Digital Signature Module -->
+            <div class="mt-5 pt-4 border-t border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                  <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-indigo-700"></i>
+                  Assinatura Digital
+                </label>
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="sig-enable-toggle" class="accent-indigo-900" checked />
+                  Incluir no documento
+                </label>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" id="sig-mode-stamp" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-slate-900 bg-slate-900 text-white">Selo Eletrônico</button>
+                <button type="button" id="sig-mode-draw" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-slate-300 bg-white text-slate-700">Desenhar Rubrica</button>
+              </div>
+              <div id="sig-draw-box" class="hidden space-y-1.5">
+                <canvas id="signature-canvas" width="380" height="120" class="w-full border border-dashed border-slate-400 rounded-lg bg-slate-50 cursor-crosshair touch-none"></canvas>
+                <div class="flex justify-between items-center">
+                  <span class="text-[10px] text-slate-500">Assine acima com mouse ou toque</span>
+                  <button type="button" id="btn-clear-sig" class="text-[11px] font-semibold text-red-700 hover:underline">Limpar assinatura</button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Right A4 Live Preview -->
@@ -430,12 +600,92 @@
           </div>
         </div>
 
+        <!-- Gestão de Cargos do MP -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="award" class="w-4 h-4 text-slate-700"></i>
+                Cargos do Ministério Público
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Crie e gerencie os cargos oficiais disponíveis para atribuição aos membros do MPSP, MPF e PGR.</p>
+            </div>
+          </div>
+          <form id="admin-role-form" class="flex flex-col sm:flex-row gap-2">
+            <input id="new-role-name" type="text" required placeholder="Ex: Promotor de Justiça Substituto"
+              class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15" />
+            <select id="new-role-organ" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+              <option value="GERAL">Todos os Órgãos</option>
+              <option value="MPSP">MPSP</option>
+              <option value="MPF">MPF</option>
+              <option value="PGR">PGR</option>
+            </select>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap">Adicionar Cargo</button>
+          </form>
+          <div id="admin-roles-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Create New User Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="user-plus" class="w-4 h-4 text-slate-600"></i>
+                Cadastrar Novo Membro (Geração Automática de E-mails Institucionais)
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Padrão real: <code>nome.sobrenome@mpsp.mp.br</code> (MPSP) e <code>nome.sobrenome@mpf.mp.br</code> (MPF / PGR).</p>
+            </div>
+          </div>
+          <form id="admin-create-user-form" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-3">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo</label>
+              <input id="cu-name" type="text" required placeholder="Ex: João Pedro Santos"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15" />
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Cargo do Ministério Público</label>
+              <select id="cu-role" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"></select>
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail Real (Recuperação / Avisos)</label>
+              <input id="cu-real-email" type="email" required placeholder="joao@gmail.com"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15" />
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Senha Inicial</label>
+              <div class="flex gap-1.5">
+                <input id="cu-password" type="text" required minlength="6" placeholder="Mín. 6 caracteres"
+                  class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-slate-900/15" />
+                <button type="button" id="btn-gen-pass" title="Gerar senha" class="px-2.5 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">Gerar</button>
+              </div>
+            </div>
+            <div class="md:col-span-6">
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Órgãos Vinculados (pode marcar mais de um)</label>
+              <div class="flex flex-wrap gap-3">
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="MPSP" class="accent-red-700" checked /> MPSP</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="MPF" class="accent-indigo-900" /> MPF</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="PGR" class="accent-blue-950" /> PGR</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer ml-3 text-amber-800"><input type="checkbox" id="cu-can-manage" class="accent-amber-600" /> Pode gerenciar membros e cargos</label>
+              </div>
+            </div>
+            <div class="md:col-span-4 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">E-mails Institucionais Gerados</div>
+              <div id="cu-email-preview" class="text-[11px] font-mono text-slate-800 truncate">—</div>
+            </div>
+            <div class="md:col-span-2">
+              <button type="submit" class="w-full py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                Criar e Notificar
+              </button>
+            </div>
+          </form>
+        </div>
+
         <!-- Users & Multi-Organ Access Management -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
           <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-bold text-slate-900">Gestão de Membros e Vínculos por Órgão</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Aprove cadastros manualmente e marque um ou mais órgãos (MPSP, MPF, PGR) para cada usuário.</p>
+              <h3 class="text-base font-bold text-slate-900">Gestão de Membros, E-mails Institucionais e Vínculos</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Aprove solicitações, gerencie permissões de cadastro e marque um ou mais órgãos (MPSP, MPF, PGR).</p>
             </div>
           </div>
           <div class="overflow-x-auto">
@@ -443,13 +693,79 @@
               <thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
                 <tr>
                   <th class="px-4 py-3">Membro / Cargo</th>
-                  <th class="px-4 py-3">Usuário</th>
+                  <th class="px-4 py-3">E-mail Real & Institucionais</th>
                   <th class="px-4 py-3">Status</th>
-                  <th class="px-4 py-3">Órgãos Autorizados (Múltiplos)</th>
+                  <th class="px-4 py-3">Órgãos & Função</th>
                   <th class="px-4 py-3 text-right">Ações</th>
                 </tr>
               </thead>
               <tbody id="admin-users-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Firebase & Email Integration Config (Admin Only) -->
+        <div id="admin-integration-card" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="cloud" class="w-4 h-4 text-indigo-700"></i>
+                Integração Firebase & Serviço de E-mail
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Configure seu projeto Firebase (Auth + Firestore + extensão <em>Trigger Email</em>) e/ou EmailJS para disparos reais. Administrador principal: <strong>leovitorjipa@gmail.com</strong>.</p>
+            </div>
+            <span id="firebase-status-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 shrink-0">Modo Local (Prévia)</span>
+          </div>
+          <form id="firebase-config-form" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Firebase apiKey</label>
+              <input id="fb-apiKey" type="text" placeholder="AIza..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Firebase authDomain</label>
+              <input id="fb-authDomain" type="text" placeholder="seu-projeto.firebaseapp.com" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Firebase projectId</label>
+              <input id="fb-projectId" type="text" placeholder="seu-projeto" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">EmailJS Service ID (Opcional)</label>
+              <input id="ejs-serviceId" type="text" placeholder="service_xxxxxx" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">EmailJS Template ID (Opcional)</label>
+              <input id="ejs-templateId" type="text" placeholder="template_xxxxxx" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">EmailJS Public Key (Opcional)</label>
+              <input id="ejs-publicKey" type="text" placeholder="public_key..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
+            </div>
+            <div class="md:col-span-3 flex items-center justify-end gap-2 pt-1">
+              <button type="button" id="btn-test-email" class="px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">Testar E-mail para Admin</button>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-semibold">Salvar Configuração</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Email Outbox / Queue -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-slate-200">
+            <h3 class="text-base font-bold text-slate-900">Central de E-mails Enviados / Fila de Disparo</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Notificações de acesso, credenciais criadas e recuperações de senha (gravadas também na coleção <code>mail</code> do Firestore quando conectado).</p>
+          </div>
+          <div class="overflow-x-auto max-h-80 overflow-y-auto custom-scroll">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 uppercase tracking-wider text-slate-500 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-4 py-2.5">Data / Hora</th>
+                  <th class="px-4 py-2.5">Destinatário</th>
+                  <th class="px-4 py-2.5">Assunto</th>
+                  <th class="px-4 py-2.5">Canal</th>
+                  <th class="px-4 py-2.5 text-right">Visualizar</th>
+                </tr>
+              </thead>
+              <tbody id="admin-emails-tbody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
@@ -1276,62 +1592,119 @@
     // =========================================================================
     // 3. STATE MANAGEMENT & SEEDED DATA
     // =========================================================================
-    const STORAGE_KEYS = {
-      USERS: 'mp_cda_users_v1',
-      DOCS: 'mp_cda_docs_v1',
-      LOGS: 'mp_cda_logs_v1'
+    // =========================================================================
+    // CONFIGURAÇÃO DE FIREBASE (COLE SUAS CHAVES PARA DEPLOY NO GITHUB PAGES)
+    // =========================================================================
+    const ADMIN_EMAIL = 'leovitorjipa@gmail.com';
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDwGJ4o7rZucacGcTk_vPxoH4Q0vJxqSew",
+      authDomain: "mp-cidade-dos-artistas.firebaseapp.com",
+      projectId: "mp-cidade-dos-artistas",
+      storageBucket: "mp-cidade-dos-artistas.firebasestorage.app",
+      messagingSenderId: "712945313241",
+      appId: "1:712945313241:web:10a9f40982324822d1e5c8"
     };
+    const DEFAULT_EMAILJS_CONFIG = {
+      serviceId: '',
+      templateId: '',
+      publicKey: ''
+    };
+
+    const STORAGE_KEYS = {
+      USERS: 'mp_cda_users_v3',
+      DOCS: 'mp_cda_docs_v3',
+      LOGS: 'mp_cda_logs_v3',
+      EMAILS: 'mp_cda_emails_v3',
+      ROLES: 'mp_cda_roles_v1',
+      FOLDERS: 'mp_cda_folders_v1',
+      NEWS: 'mp_cda_news_v1',
+      FB_CFG: 'mp_cda_fb_cfg_v2',
+      EJS_CFG: 'mp_cda_ejs_cfg_v1'
+    };
+
+    const DEFAULT_ROLES = [
+      { id: 'r-pgj', name: 'Procurador-Geral de Justiça', organ: 'MPSP' },
+      { id: 'r-pgr', name: 'Procurador-Geral da República', organ: 'PGR' },
+      { id: 'r-subpgr', name: 'Subprocurador-Geral da República', organ: 'PGR' },
+      { id: 'r-proc-just', name: 'Procurador de Justiça', organ: 'MPSP' },
+      { id: 'r-prom', name: 'Promotor de Justiça', organ: 'MPSP' },
+      { id: 'r-prom-sub', name: 'Promotor de Justiça Substituto', organ: 'MPSP' },
+      { id: 'r-proc-rep', name: 'Procurador da República', organ: 'MPF' },
+      { id: 'r-assessor', name: 'Assessor Jurídico do MP', organ: 'GERAL' },
+      { id: 'r-analista', name: 'Analista Ministerial', organ: 'GERAL' }
+    ];
+
+    const DEFAULT_NEWS = [
+      {
+        id: 'n-1',
+        organ: 'MPSP',
+        title: 'MPSP de Cidade dos Artistas reforça integração com forças de segurança',
+        summary: 'Promotoria Criminal implanta novo fluxo digital para recebimento de inquéritos e emissão padronizada de peças processuais com assinatura eletrônica.',
+        author: 'Assessoria de Comunicação MPSP',
+        date: '19 de dezembro de 2026'
+      },
+      {
+        id: 'n-2',
+        organ: 'MPF',
+        title: 'Procuradoria da República instaura força-tarefa de combate a desvios federais',
+        summary: 'Unidade de Cidade dos Artistas - SP amplia fiscalização sobre repasses públicos e contratos vinculados a programas federais.',
+        author: 'Assessoria de Comunicação MPF',
+        date: '18 de dezembro de 2026'
+      },
+      {
+        id: 'n-3',
+        organ: 'PGR',
+        title: 'PGR consolida diretrizes de atuação constitucional e controle abstrato',
+        summary: 'Orientação técnica padroniza protocolos de ADI, ADPF e manifestações perante os Tribunais Superiores.',
+        author: 'Comunicação PGR',
+        date: '16 de dezembro de 2026'
+      }
+    ];
+
+    // Padrão real de e-mail institucional por órgão:
+    // MPSP -> nome.sobrenome@mpsp.mp.br
+    // MPF  -> nome.sobrenome@mpf.mp.br
+    // PGR  -> nome.sobrenome@mpf.mp.br (a PGR integra o MPF e utiliza @mpf.mp.br)
+    function makeNameSlug(fullName) {
+      const cleaned = String(fullName || '')
+        .normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/^(dr\.?|dra\.?|prof\.?|min\.?)\s+/i, '')
+        .toLowerCase()
+        .replace(/[^a-z\s]/g, ' ')
+        .trim();
+      const parts = cleaned.split(/\s+/).filter(p => p && !['de', 'da', 'do', 'das', 'dos', 'e'].includes(p));
+      if (parts.length === 0) return 'membro';
+      if (parts.length === 1) return parts[0];
+      return `${parts[0]}.${parts[parts.length - 1]}`;
+    }
+
+    function generateInstitutionalEmails(fullName, organs) {
+      const slug = makeNameSlug(fullName);
+      const map = {};
+      if (organs.includes('MPSP')) map.MPSP = `${slug}@mpsp.mp.br`;
+      if (organs.includes('MPF')) map.MPF = `${slug}@mpf.mp.br`;
+      if (organs.includes('PGR')) map.PGR = `${slug}@mpf.mp.br`;
+      return map;
+    }
+
+    function uniqueEmailList(instMap) {
+      return [...new Set(Object.values(instMap || {}).filter(Boolean))];
+    }
 
     const DEFAULT_USERS = [
       {
         id: 'u-admin',
-        username: 'admin',
+        memberId: '0001',
+        username: 'pgr.geral',
         password: '123',
-        name: 'Dr. Victor Schmutz',
-        role: 'Coordenador Geral / Administrador',
+        name: 'Procurador-Geral',
+        role: 'Procurador-Geral da República',
+        realEmail: ADMIN_EMAIL,
+        institutionalEmails: { MPSP: 'procurador.geral@mpsp.mp.br', MPF: 'procurador.geral@mpf.mp.br', PGR: 'procurador.geral@mpf.mp.br' },
         status: 'active',
         isAdmin: true,
+        canManageUsers: true,
         organs: ['MPSP', 'MPF', 'PGR']
-      },
-      {
-        id: 'u-duplo',
-        username: 'membro.duplo',
-        password: '123',
-        name: 'Dra. Helena Vasconcelos',
-        role: 'Promotora & Procuradora Designada',
-        status: 'active',
-        isAdmin: false,
-        organs: ['MPSP', 'MPF']
-      },
-      {
-        id: 'u-mpsp',
-        username: 'promotor.mpsp',
-        password: '123',
-        name: 'Dr. Ricardo Almeida',
-        role: '1º Promotor de Justiça Criminal',
-        status: 'active',
-        isAdmin: false,
-        organs: ['MPSP']
-      },
-      {
-        id: 'u-mpf',
-        username: 'procurador.mpf',
-        password: '123',
-        name: 'Dra. Beatriz Monteiro',
-        role: 'Procuradora da República',
-        status: 'active',
-        isAdmin: false,
-        organs: ['MPF']
-      },
-      {
-        id: 'u-pgr',
-        username: 'pgr.membro',
-        password: '123',
-        name: 'Dr. Carlos Eduardo Nogueira',
-        role: 'Subprocurador-Geral da República',
-        status: 'active',
-        isAdmin: false,
-        organs: ['PGR']
       }
     ];
 
@@ -1354,6 +1727,16 @@
     let state = {
       users: safeLoad(STORAGE_KEYS.USERS, DEFAULT_USERS),
       docs: safeLoad(STORAGE_KEYS.DOCS, []),
+      emails: safeLoad(STORAGE_KEYS.EMAILS, []),
+      roles: safeLoad(STORAGE_KEYS.ROLES, DEFAULT_ROLES),
+      folders: safeLoad(STORAGE_KEYS.FOLDERS, []),
+      news: safeLoad(STORAGE_KEYS.NEWS, DEFAULT_NEWS),
+      fbConfig: safeLoad(STORAGE_KEYS.FB_CFG, DEFAULT_FIREBASE_CONFIG),
+      ejsConfig: safeLoad(STORAGE_KEYS.EJS_CFG, DEFAULT_EMAILJS_CONFIG),
+      activeFolderId: null,
+      sigEnabled: true,
+      sigMode: 'stamp',
+      sigDataUrl: '',
       logs: safeLoad(STORAGE_KEYS.LOGS, [
         {
           at: new Date().toLocaleString('pt-BR'),
@@ -1391,6 +1774,94 @@
       state.logs.unshift(entry);
       if (state.logs.length > 200) state.logs.pop();
       safeSave(STORAGE_KEYS.LOGS, state.logs);
+    }
+
+    let fbApp = null, fbAuth = null, fbDb = null, fbConnected = false;
+
+    function initFirebase() {
+      fbConnected = false;
+      const cfg = state.fbConfig || {};
+      if (!cfg.apiKey || !cfg.projectId || typeof firebase === 'undefined') {
+        updateFirebaseBadges();
+        return;
+      }
+      try {
+        fbApp = firebase.apps.length ? firebase.apps[0] : firebase.initializeApp(cfg);
+        fbAuth = firebase.auth();
+        fbDb = firebase.firestore();
+        fbConnected = true;
+      } catch (e) {
+        fbConnected = false;
+      }
+      updateFirebaseBadges();
+    }
+
+    function updateFirebaseBadges() {
+      const authBadge = document.getElementById('auth-firebase-badge');
+      const pill = document.getElementById('firebase-status-pill');
+      if (authBadge) {
+        authBadge.innerHTML = fbConnected
+          ? '<i data-lucide="cloud-check" class="w-4 h-4"></i>Firebase'
+          : '<i data-lucide="database" class="w-4 h-4"></i>Local';
+        authBadge.className = fbConnected
+          ? 'text-lg font-extrabold text-emerald-400 flex items-center justify-center gap-1'
+          : 'text-lg font-extrabold text-amber-300 flex items-center justify-center gap-1';
+      }
+      if (pill) {
+        pill.textContent = fbConnected ? 'Firebase Conectado' : 'Modo Local (Prévia)';
+        pill.className = fbConnected
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 shrink-0';
+      }
+    }
+
+    async function dispatchEmail(to, subject, bodyText) {
+      let channel = 'Fila Local (Prévia)';
+      // 1) Firebase Firestore Trigger Email extension ('mail' collection)
+      if (fbConnected && fbDb) {
+        try {
+          await fbDb.collection('mail').add({
+            to: [to],
+            message: { subject, text: bodyText, html: `<div style="font-family:Arial,sans-serif;line-height:1.5;color:#0f172a;">${esc(bodyText).replace(/\n/g, '<br/>')}</div>` },
+            createdAt: new Date().toISOString()
+          });
+          channel = 'Firebase Mail';
+        } catch (e) {
+          channel = 'Fila Local (Erro Firestore)';
+        }
+      }
+      // 2) EmailJS REST API (optional direct browser email)
+      const ejs = state.ejsConfig || {};
+      if (ejs.serviceId && ejs.templateId && ejs.publicKey) {
+        try {
+          await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              service_id: ejs.serviceId,
+              template_id: ejs.templateId,
+              user_id: ejs.publicKey,
+              template_params: { to_email: to, subject, message: bodyText }
+            })
+          });
+          channel = fbConnected ? 'Firebase + EmailJS' : 'EmailJS';
+        } catch (e) {
+          if (channel === 'Fila Local (Prévia)') channel = 'Fila Local (Erro EmailJS)';
+        }
+      }
+
+      const record = {
+        id: 'em-' + Date.now() + Math.floor(Math.random() * 100),
+        at: new Date().toLocaleString('pt-BR'),
+        to,
+        subject,
+        body: bodyText,
+        channel
+      };
+      state.emails.unshift(record);
+      if (state.emails.length > 200) state.emails.pop();
+      safeSave(STORAGE_KEYS.EMAILS, state.emails);
+      return record;
     }
 
     function showToast(msg, type = 'success') {
@@ -1437,37 +1908,32 @@
         const org = slot.getAttribute('data-logo-slot');
         if (ORGANS[org]) slot.innerHTML = ORGANS[org].logoSvg(false);
       });
-      document.getElementById('login-stat-templates').textContent = TEMPLATES.length;
+    }
 
-      const quickBox = document.getElementById('quick-login-buttons');
-      const demos = [
-        { u: 'admin', label: 'Admin (Todos os órgãos)', badge: 'MPSP + MPF + PGR', cls: 'border-slate-300 hover:border-slate-900' },
-        { u: 'membro.duplo', label: 'Membro Duplo', badge: 'MPSP + MPF', cls: 'border-indigo-200 hover:border-indigo-800' },
-        { u: 'promotor.mpsp', label: 'Promotor MPSP', badge: 'MPSP', cls: 'border-red-200 hover:border-red-700' },
-        { u: 'procurador.mpf', label: 'Procuradora MPF', badge: 'MPF', cls: 'border-indigo-200 hover:border-indigo-900' },
-        { u: 'pgr.membro', label: 'Membro PGR', badge: 'PGR', cls: 'border-blue-200 hover:border-blue-950' }
-      ];
-      quickBox.innerHTML = demos.map(d => `
-        <button type="button" data-quick-login="${d.u}" class="p-2.5 rounded-lg border ${d.cls} bg-slate-50/70 hover:bg-white text-left transition flex flex-col gap-0.5">
-          <span class="text-xs font-bold text-slate-900">${esc(d.label)}</span>
-          <span class="text-[10px] font-semibold text-slate-500">${esc(d.badge)} • senha: 123</span>
-        </button>
-      `).join('');
-
-      quickBox.querySelectorAll('[data-quick-login]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const uname = btn.getAttribute('data-quick-login');
-          document.getElementById('login-username').value = uname;
-          document.getElementById('login-password').value = '123';
-          doLogin(uname, '123');
-        });
+    function findUserByEmail(email) {
+      const q = String(email || '').trim().toLowerCase();
+      return state.users.find(u => {
+        if ((u.realEmail || '').toLowerCase() === q) return true;
+        if ((u.username || '').toLowerCase() === q) return true;
+        const inst = uniqueEmailList(u.institutionalEmails);
+        return inst.some(e => e.toLowerCase() === q);
       });
     }
 
-    function doLogin(username, password) {
-      const user = state.users.find(u => u.username.toLowerCase() === username.trim().toLowerCase());
-      if (!user || user.password !== password) {
-        showToast('Usuário ou senha inválidos.', 'error');
+    async function doLogin(identifier, password) {
+      let user = findUserByEmail(identifier);
+      if (fbConnected && fbAuth && user && user.realEmail) {
+        try {
+          await fbAuth.signInWithEmailAndPassword(user.realEmail, password);
+        } catch (err) {
+          // fallback para verificação local caso usuário ainda não esteja no Auth
+          if (!user || user.password !== password) {
+            showToast('E-mail ou senha inválidos.', 'error');
+            return;
+          }
+        }
+      } else if (!user || user.password !== password) {
+        showToast('E-mail ou senha inválidos. Apenas usuários cadastrados têm acesso.', 'error');
         return;
       }
       if (user.status === 'pending') {
@@ -1491,7 +1957,7 @@
       document.getElementById('app-screen').classList.remove('hidden');
 
       updateHeaderAndTabs();
-      switchView('catalog');
+      switchView('home');
       showToast(`Bem-vindo(a), ${user.name}!`);
     }
 
@@ -1508,7 +1974,7 @@
       const adminBtn = document.getElementById('nav-admin-btn');
       const pendingCount = state.users.filter(u => u.status === 'pending').length;
       const pendingBadge = document.getElementById('pending-count-badge');
-      if (user.isAdmin) {
+      if (user.isAdmin || user.canManageUsers) {
         adminBtn.classList.remove('hidden');
         if (pendingCount > 0) {
           pendingBadge.classList.remove('hidden');
@@ -1520,9 +1986,12 @@
         adminBtn.classList.add('hidden');
       }
 
-      // History count (scoped to user's authorized organs)
+      // History & Folders count (scoped to user's authorized organs)
       const visibleDocs = state.docs.filter(d => user.organs.includes(d.organ));
+      const visibleFolders = state.folders.filter(f => user.organs.includes(f.organ));
       document.getElementById('history-count-badge').textContent = visibleDocs.length;
+      const fBadge = document.getElementById('folders-count-badge');
+      if (fBadge) fBadge.textContent = visibleFolders.length;
 
       // Render Organ Switcher Ribbon (strictly authorized organs only!)
       const ribbon = document.getElementById('organ-switcher-tabs');
@@ -1548,7 +2017,10 @@
           if (!state.currentUser.organs.includes(oid)) return;
           state.activeOrgan = oid;
           updateHeaderAndTabs();
-          if (state.activeView === 'catalog') {
+          if (state.activeView === 'home') renderHome();
+          else if (state.activeView === 'news') renderNews();
+          else if (state.activeView === 'folders') renderFolders();
+          else if (state.activeView === 'catalog') {
             populateCategoryFilter();
             renderCatalog();
           } else if (state.activeView === 'editor') {
@@ -1562,10 +2034,10 @@
     }
 
     function switchView(viewName) {
-      if (viewName === 'admin' && !state.currentUser?.isAdmin) return;
+      if (viewName === 'admin' && !(state.currentUser?.isAdmin || state.currentUser?.canManageUsers)) return;
       state.activeView = viewName;
 
-      ['catalog', 'editor', 'history', 'admin'].forEach(v => {
+      ['home', 'news', 'folders', 'catalog', 'editor', 'history', 'admin'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
       });
 
@@ -1577,7 +2049,13 @@
         btn.classList.toggle('text-slate-300', !isCurrent);
       });
 
-      if (viewName === 'catalog') {
+      if (viewName === 'home') {
+        renderHome();
+      } else if (viewName === 'news') {
+        renderNews();
+      } else if (viewName === 'folders') {
+        renderFolders();
+      } else if (viewName === 'catalog') {
         populateCategoryFilter();
         renderCatalog();
       } else if (viewName === 'editor') {
@@ -1594,6 +2072,338 @@
         renderAdmin();
       }
       lucide.createIcons();
+    }
+
+
+    // =========================================================================
+    // PORTAL HOME, NOTÍCIAS, PASTAS DE PROCESSOS, CARGOS E ASSINATURA DIGITAL
+    // =========================================================================
+    function renderHome() {
+      const org = ORGANS[state.activeOrgan] || ORGANS.MPSP;
+      const banner = document.getElementById('home-hero-banner');
+      banner.style.background = `linear-gradient(135deg, ${org.accentDark} 0%, #0f172a 100%)`;
+      banner.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Cidade dos Artistas - SP
+            </span>
+            <h2 class="text-2xl lg:text-3xl font-extrabold tracking-tight">${esc(org.nome)}</h2>
+            <p class="text-sm text-white/80 mt-1.5 max-w-2xl">${esc(org.unidade)} — Portal interno integrado para gestão de processos, notícias oficiais e emissão de peças processuais com assinatura digital.</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 shadow-md shrink-0 flex items-center justify-center">${org.logoSvg(false)}</div>
+        </div>
+      `;
+
+      const visFolders = state.folders.filter(f => state.currentUser.organs.includes(f.organ));
+      const visDocs = state.docs.filter(d => state.currentUser.organs.includes(d.organ));
+      const visTemplates = TEMPLATES.filter(t => t.organ === state.activeOrgan);
+
+      document.getElementById('home-stat-folders').textContent = visFolders.length;
+      document.getElementById('home-stat-docs').textContent = visDocs.length;
+      document.getElementById('home-stat-templates').textContent = visTemplates.length;
+      document.getElementById('home-stat-news').textContent = state.news.length;
+
+      document.getElementById('home-news-list').innerHTML = state.news.slice(0, 3).map(n => {
+        const o = ORGANS[n.organ] || ORGANS.MPSP;
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold text-white" style="background:${o.accent}">${esc(n.organ)}</span>
+              <span class="text-[11px] text-slate-400">${esc(n.date)}</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900">${esc(n.title)}</div>
+            <p class="text-xs text-slate-600 mt-1">${esc(n.summary)}</p>
+          </div>`;
+      }).join('');
+
+      document.querySelectorAll('[data-go-nav]').forEach(btn => {
+        btn.onclick = () => switchView(btn.getAttribute('data-go-nav'));
+      });
+      lucide.createIcons();
+    }
+
+    function renderNews() {
+      const canPublish = state.currentUser?.isAdmin || state.currentUser?.canManageUsers;
+      document.getElementById('btn-open-new-news').classList.toggle('hidden', !canPublish);
+      const grid = document.getElementById('news-grid');
+      if (state.news.length === 0) {
+        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">Nenhuma notícia publicada.</div>';
+        return;
+      }
+      grid.innerHTML = state.news.map(n => {
+        const o = ORGANS[n.organ] || ORGANS.MPSP;
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold text-white" style="background:${o.accent}">${esc(n.organ)}</span>
+                <span class="text-[11px] text-slate-400">${esc(n.date)}</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 leading-snug">${esc(n.title)}</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${esc(n.summary)}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+              <span>${esc(n.author)}</span>
+              ${canPublish ? `<button type="button" data-del-news="${n.id}" class="text-red-700 font-semibold hover:underline">Excluir</button>` : ''}
+            </div>
+          </article>`;
+      }).join('');
+      grid.querySelectorAll('[data-del-news]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-news');
+          state.news = state.news.filter(x => x.id !== id);
+          safeSave(STORAGE_KEYS.NEWS, state.news);
+          renderNews();
+          showToast('Notícia removida.');
+        });
+      });
+    }
+
+    function openNewFolderModal(onCreated = null) {
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-content');
+      const org = ORGANS[state.activeOrgan] || ORGANS.MPSP;
+      box.innerHTML = `
+        <h3 class="text-lg font-bold text-slate-900 mb-1">Nova Pasta de Processo</h3>
+        <p class="text-xs text-slate-500 mb-4">Órgão: <strong>${esc(org.sigla)} — ${esc(org.nome)}</strong></p>
+        <form id="modal-folder-form" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Número do Processo / IP / IC / NF</label>
+            <input id="mf-number" type="text" required placeholder="Ex: ${org.sigla}-2026.000101-0" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Assunto / Classe</label>
+            <input id="mf-subject" type="text" required placeholder="Ex: Investigação de Crimes contra o Patrimônio" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Investigado / Parte / Interessado</label>
+            <input id="mf-party" type="text" required placeholder="Nome da parte ou órgão" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Situação</label>
+            <select id="mf-status" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+              <option value="Em Tramitação">Em Tramitação</option>
+              <option value="Aguardando Diligência">Aguardando Diligência</option>
+              <option value="Concluído">Concluído</option>
+              <option value="Arquivado">Arquivado</option>
+            </select>
+          </div>
+          <div class="pt-3 flex justify-end gap-2">
+            <button type="button" id="modal-cancel" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">Criar Pasta</button>
+          </div>
+        </form>
+      `;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.getElementById('modal-cancel').onclick = () => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      };
+      document.getElementById('modal-folder-form').onsubmit = e => {
+        e.preventDefault();
+        const folder = {
+          id: 'fld-' + Date.now(),
+          organ: state.activeOrgan,
+          number: document.getElementById('mf-number').value.trim(),
+          subject: document.getElementById('mf-subject').value.trim(),
+          party: document.getElementById('mf-party').value.trim(),
+          status: document.getElementById('mf-status').value,
+          createdBy: state.currentUser.name,
+          createdAt: new Date().toLocaleDateString('pt-BR')
+        };
+        state.folders.unshift(folder);
+        state.activeFolderId = folder.id;
+        safeSave(STORAGE_KEYS.FOLDERS, state.folders);
+        addLog(folder.organ, 'PROCESSO', `Pasta criada: ${folder.number} (${folder.subject}).`);
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        updateHeaderAndTabs();
+        if (onCreated) onCreated(folder);
+        else renderFolders();
+        showToast(`Pasta ${folder.number} criada!`);
+      };
+    }
+
+    function renderFolders() {
+      const org = ORGANS[state.activeOrgan];
+      document.getElementById('folders-heading').textContent = `Pastas de Processos — ${org.sigla}`;
+      const q = (document.getElementById('folders-search')?.value || '').trim().toLowerCase();
+      const items = state.folders.filter(f => {
+        if (f.organ !== state.activeOrgan) return false;
+        if (q) return `${f.number} ${f.subject} ${f.party}`.toLowerCase().includes(q);
+        return true;
+      });
+      const grid = document.getElementById('folders-grid');
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-sm font-semibold text-slate-700">Nenhuma pasta de processo criada no ${esc(org.sigla)} ainda.</p>
+            <p class="text-xs text-slate-500 mt-1">Clique em "Nova Pasta" acima para abrir um processo e emitir peças dentro dele.</p>
+          </div>`;
+        document.getElementById('folder-detail-panel').classList.add('hidden');
+        return;
+      }
+      grid.innerHTML = items.map(f => {
+        const count = state.docs.filter(d => d.folderId === f.id).length;
+        return `
+          <article class="bg-white rounded-2xl border ${state.activeFolderId === f.id ? 'border-slate-900 ring-1 ring-slate-900/15' : 'border-slate-200'} p-5 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-xs font-bold text-slate-900">${esc(f.number)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">${esc(f.status)}</span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900">${esc(f.subject)}</h3>
+              <p class="text-xs text-slate-500 mt-1">Parte: ${esc(f.party)}</p>
+              <p class="text-[11px] text-slate-400 mt-1">${count} peça(s) emitida(s) • Aberto em ${esc(f.createdAt)}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button type="button" data-open-folder="${f.id}" class="text-xs font-semibold text-slate-800 hover:underline">Abrir Pasta</button>
+              <button type="button" data-emit-in-folder="${f.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white" style="background:${org.accent}">Emitir Peça</button>
+            </div>
+          </article>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-folder]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeFolderId = btn.getAttribute('data-open-folder');
+          renderFolders();
+          renderFolderDetail(state.activeFolderId);
+        });
+      });
+      grid.querySelectorAll('[data-emit-in-folder]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeFolderId = btn.getAttribute('data-emit-in-folder');
+          switchView('catalog');
+          showToast('Pasta selecionada! Escolha o modelo para emitir dentro do processo.', 'info');
+        });
+      });
+
+      if (state.activeFolderId && items.some(x => x.id === state.activeFolderId)) {
+        renderFolderDetail(state.activeFolderId);
+      } else {
+        document.getElementById('folder-detail-panel').classList.add('hidden');
+      }
+    }
+
+    function renderFolderDetail(folderId) {
+      const folder = state.folders.find(f => f.id === folderId);
+      const panel = document.getElementById('folder-detail-panel');
+      if (!folder) { panel.classList.add('hidden'); return; }
+      const docs = state.docs.filter(d => d.folderId === folderId);
+      panel.classList.remove('hidden');
+      panel.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Pasta: ${esc(folder.number)} — ${esc(folder.subject)}</h3>
+            <p class="text-xs text-slate-500">Parte: ${esc(folder.party)} • Status: ${esc(folder.status)}</p>
+          </div>
+          <button type="button" id="btn-folder-add-doc" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">Nova Peça nesta Pasta</button>
+        </div>
+        ${docs.length === 0
+          ? '<p class="text-xs text-slate-500 py-4">Nenhuma peça emitida dentro desta pasta ainda.</p>'
+          : `<div class="space-y-2">${docs.map(d => `
+              <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-slate-900">${esc(d.protocolo)} — ${esc(d.title)}</div>
+                  <div class="text-[11px] text-slate-500">Emitido por ${esc(d.emittedBy)} em ${esc(d.emittedAt)} ${d.signed ? '• Assinado digitalmente' : ''}</div>
+                </div>
+                <button type="button" data-open-folder-doc="${d.id}" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800">Abrir</button>
+              </div>
+            `).join('')}</div>`
+        }
+      `;
+      document.getElementById('btn-folder-add-doc').onclick = () => switchView('catalog');
+      panel.querySelectorAll('[data-open-folder-doc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const doc = state.docs.find(d => d.id === btn.getAttribute('data-open-folder-doc'));
+          if (doc) openTemplateInEditor(doc.templateId, doc.data);
+        });
+      });
+    }
+
+    function populateEditorFolderSelect() {
+      const sel = document.getElementById('editor-folder-select');
+      if (!sel) return;
+      const list = state.folders.filter(f => f.organ === state.activeOrgan);
+      if (list.length === 0) {
+        sel.innerHTML = '<option value="">Nenhuma pasta criada (clique em + Nova Pasta)</option>';
+        state.activeFolderId = null;
+        return;
+      }
+      sel.innerHTML = list.map(f => `<option value="${f.id}">${esc(f.number)} — ${esc(f.subject)}</option>`).join('');
+      if (state.activeFolderId && list.some(f => f.id === state.activeFolderId)) {
+        sel.value = state.activeFolderId;
+      } else {
+        state.activeFolderId = list[0].id;
+        sel.value = list[0].id;
+      }
+      const selected = list.find(f => f.id === sel.value);
+      if (selected) {
+        state.form.processo = selected.number;
+        if (!state.form.partePassiva || state.form.partePassiva.includes('FULANO DE TAL')) {
+          state.form.partePassiva = selected.party;
+        }
+      }
+    }
+
+    function populateRolesDropdown() {
+      const sel = document.getElementById('cu-role');
+      if (!sel) return;
+      sel.innerHTML = state.roles.map(r => `<option value="${esc(r.name)}">${esc(r.name)} (${esc(r.organ)})</option>`).join('');
+    }
+
+    function renderAdminRoles() {
+      const box = document.getElementById('admin-roles-list');
+      if (!box) return;
+      box.innerHTML = state.roles.map(r => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800">
+          ${esc(r.name)} <span class="text-[10px] text-slate-500">(${esc(r.organ)})</span>
+          <button type="button" data-del-role="${r.id}" class="text-slate-400 hover:text-red-700 font-bold ml-1">×</button>
+        </span>
+      `).join('');
+      box.querySelectorAll('[data-del-role]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.roles.length <= 1) { showToast('Mantenha ao menos um cargo cadastrado.', 'error'); return; }
+          const id = btn.getAttribute('data-del-role');
+          state.roles = state.roles.filter(x => x.id !== id);
+          safeSave(STORAGE_KEYS.ROLES, state.roles);
+          renderAdminRoles();
+          populateRolesDropdown();
+          showToast('Cargo removido.');
+        });
+      });
+    }
+
+    function setupSignaturePad() {
+      const canvas = document.getElementById('signature-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      let drawing = false;
+      const pos = e => {
+        const rect = canvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: (pt.clientX - rect.left) * (canvas.width / rect.width), y: (pt.clientY - rect.top) * (canvas.height / rect.height) };
+      };
+      const start = e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+      const move = e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+      const end = () => { if (!drawing) return; drawing = false; state.sigDataUrl = canvas.toDataURL('image/png'); renderPreview(); };
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+
+      document.getElementById('btn-clear-sig').addEventListener('click', () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        state.sigDataUrl = '';
+        renderPreview();
+      });
     }
 
     // =========================================================================
@@ -1696,7 +2506,7 @@
 
       updateHeaderAndTabs();
       state.activeView = 'editor';
-      ['catalog', 'editor', 'history', 'admin'].forEach(v => {
+      ['home', 'news', 'folders', 'catalog', 'editor', 'history', 'admin'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== 'editor');
       });
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1713,6 +2523,7 @@
       document.getElementById('editor-template-title').textContent = tpl.title;
       document.getElementById('editor-template-meta').textContent = `${tpl.category} • Fundamentação base: ${tpl.legalRef}`;
 
+      populateEditorFolderSelect();
       renderEditorForm();
       renderPreview();
       lucide.createIcons();
@@ -1825,9 +2636,19 @@
             <div style="font-size: 11.5px; color: #334155;">${esc(f.cargo)}</div>
             <div style="font-size: 10.5px; color: ${org.accent}; font-weight: 600;">${esc(org.nome)}</div>
           </div>
-          <div style="margin-top: 10px; font-family: 'Inter', Arial, sans-serif; font-size: 9.5px; color: #64748b;">
+          ${state.sigEnabled ? (state.sigMode === 'draw' && state.sigDataUrl
+            ? `<div style="margin: 10px auto 4px auto; max-width: 240px;"><img src="${state.sigDataUrl}" alt="Assinatura digital" style="max-height: 62px; margin: 0 auto; display: block;" /></div>
+               <div style="margin-top: 6px; font-family: 'Inter', Arial, sans-serif; font-size: 9.5px; color: #1e293b;">
+                 <strong>Assinatura Digital Registrada</strong> • Protocolo: ${esc(f.protocolo)}
+               </div>`
+            : `<div style="margin: 12px auto 0 auto; max-width: 390px; border: 1px solid #cbd5e1; border-left: 4px solid #059669; background: #f0fdf4; padding: 7px 12px; text-align: left; font-family: 'Inter', Arial, sans-serif; font-size: 9.5px; color: #064e3b;">
+                 <strong>ASSINADO DIGITALMENTE</strong> — Padrão Eletrônico Institucional<br/>
+                 Signatário: ${esc(f.assinante)} (${esc(f.cargo)})<br/>
+                 Data/Hora: ${esc(new Date().toLocaleString('pt-BR'))} • Verificador: ${esc(f.protocolo)}
+               </div>`
+          ) : `<div style="margin-top: 10px; font-family: 'Inter', Arial, sans-serif; font-size: 9.5px; color: #64748b;">
             Documento emitido eletronicamente • Protocolo de verificação: ${esc(f.protocolo)}
-          </div>
+          </div>`}
         </div>
 
         <!-- FOOTER -->
@@ -1878,14 +2699,26 @@
     function saveAndEmitDocument() {
       const tpl = state.selectedTemplate;
       if (!tpl) return;
+      const selFolder = document.getElementById('editor-folder-select')?.value || state.activeFolderId;
+      if (!selFolder) {
+        showToast('Selecione ou crie uma Pasta de Processo antes de emitir o documento.', 'error');
+        return;
+      }
+      const folder = state.folders.find(x => x.id === selFolder);
+      state.activeFolderId = selFolder;
       const docRecord = {
         id: 'doc-' + Date.now(),
+        folderId: selFolder,
+        folderNumber: folder ? folder.number : state.form.processo,
         protocolo: state.form.protocolo || generateProtocol(tpl.organ),
         organ: tpl.organ,
         templateId: tpl.id,
         title: tpl.title,
         category: tpl.category,
         partePassiva: state.form.partePassiva,
+        signed: !!state.sigEnabled,
+        sigMode: state.sigMode,
+        sigDataUrl: state.sigMode === 'draw' ? state.sigDataUrl : '',
         emittedBy: state.currentUser.name,
         emittedByUser: state.currentUser.username,
         emittedAt: new Date().toLocaleString('pt-BR'),
@@ -1995,6 +2828,23 @@
       document.getElementById('admin-stat-pending').textContent = pendingCount;
       document.getElementById('admin-stat-docs').textContent = state.docs.length;
 
+      // Show Firebase config card only to full Admin
+      const intCard = document.getElementById('admin-integration-card');
+      if (intCard) intCard.classList.toggle('hidden', !state.currentUser?.isAdmin);
+
+      // Populate config inputs
+      if (state.fbConfig) {
+        document.getElementById('fb-apiKey').value = state.fbConfig.apiKey || '';
+        document.getElementById('fb-authDomain').value = state.fbConfig.authDomain || '';
+        document.getElementById('fb-projectId').value = state.fbConfig.projectId || '';
+      }
+      if (state.ejsConfig) {
+        document.getElementById('ejs-serviceId').value = state.ejsConfig.serviceId || '';
+        document.getElementById('ejs-templateId').value = state.ejsConfig.templateId || '';
+        document.getElementById('ejs-publicKey').value = state.ejsConfig.publicKey || '';
+      }
+      updateFirebaseBadges();
+
       const tbody = document.getElementById('admin-users-tbody');
       tbody.innerHTML = state.users.map(u => {
         const statusBadge = {
@@ -2003,10 +2853,11 @@
           rejected: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-800">Recusado</span>'
         }[u.status] || u.status;
 
+        const instEmails = uniqueEmailList(u.institutionalEmails);
         const orgChecks = ['MPSP', 'MPF', 'PGR'].map(oid => {
           const checked = u.organs.includes(oid) ? 'checked' : '';
           return `
-            <label class="inline-flex items-center gap-1 mr-2.5 text-xs font-semibold cursor-pointer">
+            <label class="inline-flex items-center gap-1 mr-2 text-xs font-semibold cursor-pointer">
               <input type="checkbox" data-toggle-org="${u.id}:${oid}" ${checked} class="accent-slate-900" />
               <span>${oid}</span>
             </label>`;
@@ -2017,10 +2868,17 @@
             <td class="px-4 py-3">
               <div class="font-semibold text-slate-900">${esc(u.name)}</div>
               <div class="text-[11px] text-slate-500">${esc(u.role)}</div>
+              ${u.isAdmin ? '<span class="text-[10px] font-bold text-indigo-800">Chefia Institucional</span>' : ''}
             </td>
-            <td class="px-4 py-3 font-mono text-xs text-slate-700">${esc(u.username)}</td>
+            <td class="px-4 py-3 text-xs">
+              <div class="text-slate-600"><span class="text-[10px] font-bold uppercase text-slate-400">Real:</span> ${esc(u.realEmail || '—')}</div>
+              <div class="font-mono text-[11px] text-indigo-900 mt-0.5">${instEmails.length ? instEmails.map(esc).join('<br/>') : '—'}</div>
+            </td>
             <td class="px-4 py-3">${statusBadge}</td>
-            <td class="px-4 py-3 whitespace-nowrap">${orgChecks}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <div>${orgChecks}</div>
+              ${!u.isAdmin ? `<label class="inline-flex items-center gap-1 mt-1 text-[10px] font-semibold text-amber-800 cursor-pointer"><input type="checkbox" data-toggle-mgr="${u.id}" ${u.canManageUsers ? 'checked' : ''} class="accent-amber-600" /> Pode cadastrar usuários</label>` : ''}
+            </td>
             <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
               ${u.status !== 'active' ? `<button type="button" data-set-status="${u.id}:active" class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Aprovar</button>` : ''}
               ${u.status === 'pending' ? `<button type="button" data-set-status="${u.id}:rejected" class="px-2.5 py-1 rounded-md border border-red-200 hover:bg-red-50 text-red-700 text-xs font-semibold">Recusar</button>` : ''}
@@ -2043,33 +2901,107 @@
             }
             user.organs = user.organs.filter(x => x !== oid);
           }
+          user.institutionalEmails = generateInstitutionalEmails(user.name, user.organs);
           safeSave(STORAGE_KEYS.USERS, state.users);
-          addLog(oid, 'PERMISSÃO', `Vínculo de ${user.username} atualizado: ${user.organs.join(', ') || 'nenhum'}.`);
+          addLog(oid, 'PERMISSÃO', `Vínculo de ${user.realEmail} atualizado: ${user.organs.join(', ') || 'nenhum'}.`);
           if (user.id === state.currentUser.id) {
             state.currentUser = user;
             if (!user.organs.includes(state.activeOrgan)) state.activeOrgan = user.organs[0];
             updateHeaderAndTabs();
           }
+          renderAdmin();
+          showToast(`Vínculos e e-mails institucionais de ${user.name} atualizados.`);
+        });
+      });
+
+      tbody.querySelectorAll('[data-toggle-mgr]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const uid = chk.getAttribute('data-toggle-mgr');
+          const user = state.users.find(u => u.id === uid);
+          if (!user) return;
+          user.canManageUsers = chk.checked;
+          safeSave(STORAGE_KEYS.USERS, state.users);
+          addLog('ADMIN', 'FUNÇÃO', `Permissão de cadastro para ${user.realEmail}: ${chk.checked ? 'ativa' : 'removida'}.`);
           renderAdminLogs();
-          showToast(`Permissões de ${user.name} atualizadas.`);
         });
       });
 
       tbody.querySelectorAll('[data-set-status]').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const [uid, status] = btn.getAttribute('data-set-status').split(':');
           const user = state.users.find(u => u.id === uid);
           if (!user) return;
           user.status = status;
+          if (status === 'active') {
+            user.institutionalEmails = generateInstitutionalEmails(user.name, user.organs);
+            if (!user.password) user.password = Math.random().toString(36).slice(-8);
+            const instList = uniqueEmailList(user.institutionalEmails).join('\n- ');
+            await dispatchEmail(
+              user.realEmail,
+              'Acesso Aprovado — Sistema do Ministério Público (Cidade dos Artistas - SP)',
+              `Olá, ${user.name}.
+
+Sua solicitação de acesso foi APROVADA.
+
+E-mail(s) institucional(is) criado(s):
+- ${instList}
+
+Senha inicial: ${user.password}
+
+Você também pode usar a opção "Recuperar Senha" com este e-mail real.`
+            );
+          } else if (status === 'rejected') {
+            await dispatchEmail(
+              user.realEmail,
+              'Solicitação de Acesso Recusada — Ministério Público',
+              `Olá, ${user.name}.
+
+Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artistas - SP) não foi aprovada pela Administração (${ADMIN_EMAIL}).`
+            );
+          }
           safeSave(STORAGE_KEYS.USERS, state.users);
-          addLog('ADMIN', status === 'active' ? 'APROVAÇÃO' : 'RECUSA', `Usuário ${user.username} marcado como ${status}.`);
+          addLog('ADMIN', status === 'active' ? 'APROVAÇÃO' : 'RECUSA', `Usuário ${user.realEmail} marcado como ${status}. E-mail disparado.`);
           updateHeaderAndTabs();
           renderAdmin();
-          showToast(`Status de ${user.name} atualizado para ${status === 'active' ? 'Ativo' : 'Recusado'}.`);
+          showToast(`Status de ${user.name} atualizado e e-mail notificado.`);
         });
       });
 
+      populateRolesDropdown();
+      renderAdminRoles();
+      renderAdminEmails();
       renderAdminLogs();
+    }
+
+    function renderAdminEmails() {
+      const tbody = document.getElementById('admin-emails-tbody');
+      if (!tbody) return;
+      if (state.emails.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">Nenhum e-mail disparado ainda.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.emails.slice(0, 60).map(em => `
+        <tr>
+          <td class="px-4 py-2 text-slate-500 whitespace-nowrap">${esc(em.at)}</td>
+          <td class="px-4 py-2 font-mono font-semibold text-slate-800">${esc(em.to)}</td>
+          <td class="px-4 py-2 text-slate-700">${esc(em.subject)}</td>
+          <td class="px-4 py-2"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[10px]">${esc(em.channel)}</span></td>
+          <td class="px-4 py-2 text-right">
+            <button type="button" data-view-email="${em.id}" class="text-indigo-700 hover:underline font-semibold">Ler</button>
+          </td>
+        </tr>
+      `).join('');
+      tbody.querySelectorAll('[data-view-email]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const em = state.emails.find(x => x.id === btn.getAttribute('data-view-email'));
+          if (!em) return;
+          openConfirmModal(
+            em.subject,
+            `<div class="text-xs text-slate-500 mb-2"><strong>Para:</strong> ${esc(em.to)} • <strong>Canal:</strong> ${esc(em.channel)}</div><div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-800 whitespace-pre-wrap max-h-64 overflow-y-auto">${esc(em.body)}</div>`,
+            () => {}
+          );
+        });
+      });
     }
 
     function renderAdminLogs() {
@@ -2115,69 +3047,333 @@
       renderLoginLogos();
       lucide.createIcons();
 
-      // Auth Tab Switch
+      initFirebase();
+
+      // Auth Tab Switch (Login / Solicitar Acesso / Recuperar Senha)
       const tabLogin = document.getElementById('tab-login-btn');
       const tabReg = document.getElementById('tab-register-btn');
+      const tabRec = document.getElementById('tab-recover-btn');
       const panelLogin = document.getElementById('login-panel');
       const panelReg = document.getElementById('register-panel');
+      const panelRec = document.getElementById('recover-panel');
 
-      tabLogin.addEventListener('click', () => {
-        panelLogin.classList.remove('hidden');
-        panelReg.classList.add('hidden');
-        tabLogin.classList.add('border-slate-900', 'text-slate-900');
-        tabLogin.classList.remove('border-transparent', 'text-slate-500');
-        tabReg.classList.remove('border-slate-900', 'text-slate-900');
-        tabReg.classList.add('border-transparent', 'text-slate-500');
+      function setAuthTab(active) {
+        const pairs = [
+          { id: 'login', btn: tabLogin, panel: panelLogin },
+          { id: 'reg', btn: tabReg, panel: panelReg },
+          { id: 'rec', btn: tabRec, panel: panelRec }
+        ];
+        pairs.forEach(p => {
+          const isAct = p.id === active;
+          p.panel.classList.toggle('hidden', !isAct);
+          p.btn.classList.toggle('border-slate-900', isAct);
+          p.btn.classList.toggle('text-slate-900', isAct);
+          p.btn.classList.toggle('border-transparent', !isAct);
+          p.btn.classList.toggle('text-slate-500', !isAct);
+        });
+      }
+
+      tabLogin.addEventListener('click', () => setAuthTab('login'));
+      tabReg.addEventListener('click', () => setAuthTab('reg'));
+      tabRec.addEventListener('click', () => setAuthTab('rec'));
+      document.getElementById('link-forgot-password').addEventListener('click', () => setAuthTab('rec'));
+
+      setupSignaturePad();
+      document.getElementById('sig-enable-toggle').addEventListener('change', e => {
+        state.sigEnabled = e.target.checked;
+        renderPreview();
+      });
+      document.getElementById('sig-mode-stamp').addEventListener('click', () => {
+        state.sigMode = 'stamp';
+        document.getElementById('sig-mode-stamp').className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-slate-900 bg-slate-900 text-white';
+        document.getElementById('sig-mode-draw').className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-slate-300 bg-white text-slate-700';
+        document.getElementById('sig-draw-box').classList.add('hidden');
+        renderPreview();
+      });
+      document.getElementById('sig-mode-draw').addEventListener('click', () => {
+        state.sigMode = 'draw';
+        document.getElementById('sig-mode-draw').className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-slate-900 bg-slate-900 text-white';
+        document.getElementById('sig-mode-stamp').className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-slate-300 bg-white text-slate-700';
+        document.getElementById('sig-draw-box').classList.remove('hidden');
+        renderPreview();
+      });
+      document.getElementById('editor-folder-select').addEventListener('change', e => {
+        state.activeFolderId = e.target.value;
+        const folder = state.folders.find(f => f.id === e.target.value);
+        if (folder) {
+          state.form.processo = folder.number;
+          state.form.partePassiva = folder.party;
+          renderEditorForm();
+          renderPreview();
+        }
+      });
+      document.getElementById('btn-quick-folder').addEventListener('click', () => {
+        openNewFolderModal(folder => {
+          populateEditorFolderSelect();
+          state.form.processo = folder.number;
+          state.form.partePassiva = folder.party;
+          renderEditorForm();
+          renderPreview();
+        });
+      });
+      document.getElementById('btn-new-folder').addEventListener('click', () => openNewFolderModal());
+      document.getElementById('folders-search').addEventListener('input', renderFolders);
+      document.getElementById('btn-open-new-news').addEventListener('click', () => {
+        const overlay = document.getElementById('modal-overlay');
+        const box = document.getElementById('modal-content');
+        box.innerHTML = `
+          <h3 class="text-lg font-bold text-slate-900 mb-3">Publicar Notícia Oficial</h3>
+          <form id="modal-news-form" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Órgão</label>
+              <select id="mn-organ" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                <option value="MPSP">MPSP</option><option value="MPF">MPF</option><option value="PGR">PGR</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Título</label>
+              <input id="mn-title" type="text" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Resumo / Conteúdo</label>
+              <textarea id="mn-summary" rows="3" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs"></textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" id="modal-cancel" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancelar</button>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">Publicar</button>
+            </div>
+          </form>
+        `;
+        overlay.classList.remove('hidden'); overlay.classList.add('flex');
+        document.getElementById('modal-cancel').onclick = () => { overlay.classList.add('hidden'); overlay.classList.remove('flex'); };
+        document.getElementById('modal-news-form').onsubmit = ev => {
+          ev.preventDefault();
+          state.news.unshift({
+            id: 'n-' + Date.now(),
+            organ: document.getElementById('mn-organ').value,
+            title: document.getElementById('mn-title').value.trim(),
+            summary: document.getElementById('mn-summary').value.trim(),
+            author: state.currentUser.name,
+            date: formatDateBR(todayISO())
+          });
+          safeSave(STORAGE_KEYS.NEWS, state.news);
+          overlay.classList.add('hidden'); overlay.classList.remove('flex');
+          renderNews();
+          showToast('Notícia publicada no portal!');
+        };
+      });
+      document.getElementById('admin-role-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('new-role-name').value.trim();
+        const organ = document.getElementById('new-role-organ').value;
+        if (!name) return;
+        state.roles.push({ id: 'r-' + Date.now(), name, organ });
+        safeSave(STORAGE_KEYS.ROLES, state.roles);
+        e.target.reset();
+        renderAdminRoles();
+        populateRolesDropdown();
+        showToast(`Cargo "${name}" adicionado!`);
       });
 
-      tabReg.addEventListener('click', () => {
-        panelReg.classList.remove('hidden');
-        panelLogin.classList.add('hidden');
-        tabReg.classList.add('border-slate-900', 'text-slate-900');
-        tabReg.classList.remove('border-transparent', 'text-slate-500');
-        tabLogin.classList.remove('border-slate-900', 'text-slate-900');
-        tabLogin.classList.add('border-transparent', 'text-slate-500');
+      // Live preview of institutional emails (Admin Create User)
+      function updateCuEmailPreview() {
+        const name = document.getElementById('cu-name').value.trim();
+        const orgs = [...document.querySelectorAll('input[name="cu-org"]:checked')].map(c => c.value);
+        const box = document.getElementById('cu-email-preview');
+        if (!name || orgs.length === 0) {
+          box.textContent = '—';
+          return;
+        }
+        const map = generateInstitutionalEmails(name, orgs);
+        box.textContent = uniqueEmailList(map).join(' | ');
+      }
+      document.getElementById('cu-name').addEventListener('input', updateCuEmailPreview);
+      document.querySelectorAll('input[name="cu-org"]').forEach(c => c.addEventListener('change', updateCuEmailPreview));
+
+      document.getElementById('btn-gen-pass').addEventListener('click', () => {
+        document.getElementById('cu-password').value = 'MP-' + Math.random().toString(36).slice(-6).toUpperCase();
       });
 
       // Login Submit
       document.getElementById('login-form').addEventListener('submit', e => {
         e.preventDefault();
         doLogin(
-          document.getElementById('login-username').value,
+          document.getElementById('login-identifier').value,
           document.getElementById('login-password').value
         );
       });
 
-      // Register Submit
-      document.getElementById('register-form').addEventListener('submit', e => {
+      // Request Access Submit
+      document.getElementById('register-form').addEventListener('submit', async e => {
         e.preventDefault();
         const name = document.getElementById('reg-name').value.trim();
-        const role = document.getElementById('reg-role').value.trim();
-        const username = document.getElementById('reg-username').value.trim().toLowerCase();
-        const password = document.getElementById('reg-password').value;
+        const memberId = document.getElementById('reg-user-id').value.trim();
+        const role = 'A definir pela chefia do MP';
+        const realEmail = document.getElementById('reg-real-email').value.trim().toLowerCase();
         const organs = [...document.querySelectorAll('input[name="reg-org"]:checked')].map(c => c.value);
 
         if (organs.length === 0) {
           showToast('Selecione ao menos um órgão solicitado.', 'error');
           return;
         }
-        if (state.users.some(u => u.username.toLowerCase() === username)) {
-          showToast('Este nome de usuário já está em uso.', 'error');
+        if (state.users.some(u => (u.realEmail || '').toLowerCase() === realEmail)) {
+          showToast('Já existe uma conta ou solicitação com este e-mail real.', 'error');
           return;
         }
 
+        const instEmails = generateInstitutionalEmails(name, organs);
         state.users.push({
           id: 'u-' + Date.now(),
-          username, password, name, role,
+          username: makeNameSlug(name),
+          password: '',
+          name, memberId, role, realEmail,
+          institutionalEmails: instEmails,
           status: 'pending',
           isAdmin: false,
+          canManageUsers: false,
           organs
         });
         safeSave(STORAGE_KEYS.USERS, state.users);
-        addLog(organs.join('/'), 'SOLICITAÇÃO', `Novo cadastro pendente: ${username} (${organs.join(', ')}).`);
-        showToast('Solicitação enviada! Aguarde aprovação no painel Admin.');
+
+        await dispatchEmail(
+          ADMIN_EMAIL,
+          `Nova Solicitação de Acesso — ${name} (${organs.join('/')})`,
+          `Há uma nova solicitação de acesso pendente no Sistema do Ministério Público (Cidade dos Artistas - SP).\n\nNome: ${name}\nID: ${memberId}\nE-mail Real: ${realEmail}\nÓrgãos: ${organs.join(', ')}`
+        );
+        await dispatchEmail(
+          realEmail,
+          'Solicitação de Acesso Recebida — Ministério Público',
+          `Olá, ${name}.
+
+Sua solicitação de acesso para ${organs.join(', ')} foi recebida e está aguardando análise da Administração.
+Assim que aprovada, você receberá neste e-mail suas credenciais institucionais.`
+        );
+        addLog(organs.join('/'), 'SOLICITAÇÃO', `Solicitação de ${realEmail} (${organs.join(', ')}). Admin notificado.`);
+        showToast('Solicitação enviada! Você receberá e-mail após a análise.');
         e.target.reset();
-        tabLogin.click();
+        setAuthTab('login');
+      });
+
+      // Recover Password Submit
+      document.getElementById('recover-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const identifier = document.getElementById('recover-email').value.trim().toLowerCase();
+        const user = findUserByEmail(identifier);
+        const feedback = document.getElementById('recover-feedback');
+        if (!user) {
+          showToast('E-mail não localizado no cadastro.', 'error');
+          return;
+        }
+        const target = user.realEmail || identifier;
+        if (fbConnected && fbAuth) {
+          try {
+            await fbAuth.sendPasswordResetEmail(target);
+          } catch (err) {
+            // mantém registro local para acompanhamento
+          }
+        }
+        await dispatchEmail(
+          target,
+          'Recuperação de Senha — Sistema do Ministério Público',
+          `Olá, ${user.name}.
+
+Recebemos uma solicitação de recuperação de senha para a sua conta.
+E-mail(s) institucional(is): ${uniqueEmailList(user.institutionalEmails).join(', ')}
+
+Caso não tenha solicitado, desconsidere ou contate ${ADMIN_EMAIL}.`
+        );
+        addLog('AUTH', 'RECUPERAÇÃO', `E-mail de recuperação enviado para ${target}.`);
+        feedback.textContent = `Instruções de recuperação enviadas para o e-mail real cadastrado (${target}).`;
+        feedback.classList.remove('hidden');
+        showToast('E-mail de recuperação disparado!');
+      });
+
+      // Admin Create User Submit
+      document.getElementById('admin-create-user-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('cu-name').value.trim();
+        const role = document.getElementById('cu-role').value.trim();
+        const realEmail = document.getElementById('cu-real-email').value.trim().toLowerCase();
+        const password = document.getElementById('cu-password').value;
+        const canManageUsers = document.getElementById('cu-can-manage').checked;
+        const organs = [...document.querySelectorAll('input[name="cu-org"]:checked')].map(c => c.value);
+
+        if (organs.length === 0) {
+          showToast('Selecione ao menos um órgão.', 'error');
+          return;
+        }
+        if (state.users.some(u => (u.realEmail || '').toLowerCase() === realEmail)) {
+          showToast('Este e-mail real já está cadastrado.', 'error');
+          return;
+        }
+        const instEmails = generateInstitutionalEmails(name, organs);
+        const newUser = {
+          id: 'u-' + Date.now(),
+          username: makeNameSlug(name),
+          password, name, role, realEmail,
+          institutionalEmails: instEmails,
+          status: 'active',
+          isAdmin: false,
+          canManageUsers,
+          organs
+        };
+        if (fbConnected && fbAuth) {
+          try { await fbAuth.createUserWithEmailAndPassword(realEmail, password); } catch (err) {}
+        }
+        state.users.push(newUser);
+        safeSave(STORAGE_KEYS.USERS, state.users);
+
+        await dispatchEmail(
+          realEmail,
+          'Conta Criada — Sistema do Ministério Público (Cidade dos Artistas - SP)',
+          `Olá, ${name}.
+
+Sua conta foi criada no Sistema do Ministério Público.
+
+E-mail(s) institucional(is):
+- ${uniqueEmailList(instEmails).join('\n- ')}
+
+E-mail real vinculado: ${realEmail}
+Senha inicial: ${password}
+Órgãos autorizados: ${organs.join(', ')}`
+        );
+        addLog(organs.join('/'), 'CRIAÇÃO', `Membro ${name} (${realEmail}) criado com ${uniqueEmailList(instEmails).join(', ')}.`);
+        e.target.reset();
+        updateCuEmailPreview();
+        renderAdmin();
+        showToast(`Membro criado e credenciais enviadas para ${realEmail}!`);
+      });
+
+      // Firebase & EmailJS Config Submit
+      document.getElementById('firebase-config-form').addEventListener('submit', e => {
+        e.preventDefault();
+        state.fbConfig = {
+          ...state.fbConfig,
+          apiKey: document.getElementById('fb-apiKey').value.trim(),
+          authDomain: document.getElementById('fb-authDomain').value.trim(),
+          projectId: document.getElementById('fb-projectId').value.trim()
+        };
+        state.ejsConfig = {
+          serviceId: document.getElementById('ejs-serviceId').value.trim(),
+          templateId: document.getElementById('ejs-templateId').value.trim(),
+          publicKey: document.getElementById('ejs-publicKey').value.trim()
+        };
+        safeSave(STORAGE_KEYS.FB_CFG, state.fbConfig);
+        safeSave(STORAGE_KEYS.EJS_CFG, state.ejsConfig);
+        initFirebase();
+        addLog('ADMIN', 'CONFIG', 'Configurações de Firebase e E-mail atualizadas.');
+        renderAdminLogs();
+        showToast(fbConnected ? 'Firebase conectado com sucesso!' : 'Configurações salvas.');
+      });
+
+      document.getElementById('btn-test-email').addEventListener('click', async () => {
+        const res = await dispatchEmail(
+          ADMIN_EMAIL,
+          'Teste de Disparo — Sistema do Ministério Público',
+          'Este é um e-mail de teste disparado a partir do painel administrativo do Sistema do Ministério Público (Cidade dos Artistas - SP).'
+        );
+        renderAdminEmails();
+        showToast(`E-mail de teste enviado para ${ADMIN_EMAIL} (${res.channel}).`);
       });
 
       // Navigation
