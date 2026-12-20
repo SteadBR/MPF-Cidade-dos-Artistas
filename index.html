@@ -9267,7 +9267,6 @@ ${cargoLabel} — ${auth.organ.toUpperCase()}`;
           state.units = state.units.filter(x => x.id !== id);
           safeSave(STORAGE_KEYS.UNITS, state.units);
           renderAdminUnits();
-      renderAdminOrganAddresses();
           showToast('Unidade removida.');
         });
       });
@@ -10228,6 +10227,7 @@ Sua solicitação de acesso ao Sistema Integrado de Justiça (Cidade dos Artista
       renderAdminCourts();
       renderAdminAuthorities();
       renderAdminUnits();
+      renderAdminOrganAddresses();
       renderAdminEmails();
       renderAdminLogs();
     }
