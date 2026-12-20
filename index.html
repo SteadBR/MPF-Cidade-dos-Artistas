@@ -6328,6 +6328,486 @@
           fundamentacao: "Cooperativa instrução probatória e execução de medida cautelar.",
           pedidos: "Cumprir e informar nos autos no prazo assinalado."
         }
+      },
+      {
+        id: "adv-recuperacao-judicial", organ: "ADV", category: "Recuperação Judicial e Falência",
+        title: "Petição Inicial de Recuperação Judicial",
+        legalRef: "Arts. 47 a 51 da Lei nº 11.101/2005",
+        summary: "Requerimento de soerguimento empresarial com pedido de stay period e plano de recuperação.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA VARA DE FALÊNCIAS E RECUPERAÇÕES JUDICIAIS",
+          processo: "RJ nº 0000000-00.2026.8.26.0000",
+          autor: "Sociedade Empresária Devedora",
+          partePassiva: "Credores Sujeitos à RJ",
+          assunto: "Pedido de Recuperação Judicial",
+          fatos: "A empresa enfrenta crise econômico-financeira transitória, mas mantém atividade produtiva e função social.",
+          fundamentacao: "Preenchidos os requisitos legais do art. 48 e instruída com a documentação contábil do art. 51 da Lei nº 11.101/2005.",
+          pedidos: "Requer-se o deferimento do processamento da RJ, nomeação de administrador judicial e suspensão das ações por 180 dias (stay period)."
+        }
+      },
+      {
+        id: "adv-habilitacao-credito", organ: "ADV", category: "Recuperação Judicial e Falência",
+        title: "Habilitação / Divergência de Crédito (RJ / Falência)",
+        legalRef: "Arts. 7º e 9º da Lei nº 11.101/2005",
+        summary: "Inclusão ou retificação do valor e classificação de crédito no quadro-geral de credores.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DA VARA DE FALÊNCIAS / ADMINISTRADOR JUDICIAL",
+          processo: "HAB nº 0000000-00.2026.8.26.0000",
+          autor: "Credor(a) Habilitante",
+          partePassiva: "Massa Falida / Recuperanda",
+          assunto: "Habilitação de Crédito",
+          fatos: "O credor possui crédito líquido e exigível não constante ou listado a menor na relação de credores.",
+          fundamentacao: "Nos termos dos arts. 9º e 10 da Lei nº 11.101/2005, junta-se memória de cálculo atualizada e título comprobatório.",
+          pedidos: "Requer-se a inclusão/retificação do crédito na classe correspondente do quadro-geral de credores."
+        }
+      },
+      {
+        id: "adv-pedido-falencia", organ: "ADV", category: "Recuperação Judicial e Falência",
+        title: "Pedido de Falência por Impontualidade Injustificada",
+        legalRef: "Art. 94, I, da Lei nº 11.101/2005",
+        summary: "Ajuizamento de pedido falimentar fundado em título protestado acima de 40 salários-mínimos.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA VARA EMPRESARIAL",
+          processo: "FAL nº 0000000-00.2026.8.26.0000",
+          autor: "Credor(a) Requerente",
+          partePassiva: "Sociedade Empresária Devedora",
+          assunto: "Pedido de Falência",
+          fatos: "A ré deixou de pagar obrigação líquida representada por título executivo protestado para fim falimentar.",
+          fundamentacao: "Presente a hipótese do art. 94, inciso I, da Lei nº 11.101/2005.",
+          pedidos: "Citação da requerida para contestar ou efetuar depósito elisivo, sob pena de decretação da falência."
+        }
+      },
+      {
+        id: "tjsp-decisao-rj", organ: "TJSP", category: "Atos Ordinatórios e Decisórios",
+        title: "Decisão de Deferimento do Processamento da Recuperação Judicial",
+        legalRef: "Art. 52 da Lei nº 11.101/2005",
+        summary: "Decisão judicial deferindo o processamento da RJ, nomeando AJ e determinando suspensão das execuções.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — VARA DE FALÊNCIAS E RECUPERAÇÕES",
+          processo: "RJ nº 0000000-00.2026.8.26.0000",
+          autor: "Recuperanda",
+          partePassiva: "Credores",
+          assunto: "Deferimento de Processamento de RJ",
+          fatos: "Vistos. Analisados os requisitos formais dos arts. 48 e 51 da Lei nº 11.101/2005.",
+          fundamentacao: "Presentes os requisitos legais, impõe-se o processamento sob fiscalização do Administrador Judicial e do MP.",
+          pedidos: "DEFIRO o processamento da RJ, nomeio Administrador Judicial, suspendo as execuções por 180 dias e intimo o MP."
+        }
+      },
+      {
+        id: "mpsp-parecer-rj", organ: "MPSP", category: "Cível e Extrajudicial",
+        title: "Parecer Ministerial em Recuperação Judicial / Falência",
+        legalRef: "Art. 52, V, e Art. 99 da Lei nº 11.101/2005",
+        summary: "Fiscalização ministerial sobre regularidade do plano de recuperação e atuação contra fraudes.",
+        defaultFields: {
+          enderecamento: "JUÍZO DA VARA DE FALÊNCIAS E RECUPERAÇÕES JUDICIAIS",
+          processo: "RJ nº 0000000-00.2026.8.26.0000",
+          autor: "Ministério Público (Fiscal da Ordem)",
+          partePassiva: "Recuperanda / Massa Falida",
+          assunto: "Parecer em RJ / Falência",
+          fatos: "Os autos vieram com vista ao Ministério Público para manifestação sobre o plano/relatório do administrador judicial.",
+          fundamentacao: "Atuação ministerial na defesa da lisura do processo concursal e prevenção de crimes falimentares.",
+          pedidos: "Opina-se pela homologação com ressalvas legais (ou adoção das diligências requeridas)."
+        }
+      },
+      {
+        id: "adv-contrato-social", organ: "ADV", category: "Empresarial e Societário",
+        title: "Contrato Social de Sociedade Limitada (LTDA)",
+        legalRef: "Arts. 997 e 1.052 do Código Civil",
+        summary: "Constituição societária com cláusulas de administração, quotas, distribuição de lucros e foro.",
+        defaultFields: {
+          enderecamento: "INSTRUMENTO PARTICULAR DE CONTRATO SOCIAL",
+          processo: "SOC-LTDA nº 0000/2026",
+          autor: "Sócios Fundadores",
+          partePassiva: "Junta Comercial (JUCESP)",
+          assunto: "Constituição de Sociedade Limitada",
+          fatos: "Os sócios resolvem constituir sociedade empresária limitada regida pelas normas do Código Civil.",
+          fundamentacao: "Capital social subscrito e integralizado conforme cláusulas específicas.",
+          pedidos: "Registra-se o presente ato constitutivo na Junta Comercial competente."
+        }
+      },
+      {
+        id: "adv-acordo-socios", organ: "ADV", category: "Empresarial e Societário",
+        title: "Acordo de Sócios / Acionistas",
+        legalRef: "Art. 118 da Lei nº 6.404/1976",
+        summary: "Regras de governança, direito de preferência, tag along, drag along e resolução de impasses.",
+        defaultFields: {
+          enderecamento: "INSTRUMENTO PARTICULAR DE ACORDO DE SÓCIOS",
+          processo: "AC-SOC nº 0000/2026",
+          autor: "Sócios Signatários",
+          partePassiva: "Sociedade Interveniente",
+          assunto: "Acordo de Sócios / Governança",
+          fatos: "As partes celebram acordo parassocial para disciplinar voto, transferência de quotas e sucessão.",
+          fundamentacao: "Obrigação de execução específica nos termos do art. 118 da Lei das S.A. e CPC.",
+          pedidos: "Arquive-se na sede da sociedade para eficácia vinculante entre signatários."
+        }
+      },
+      {
+        id: "adv-dissolucao-societaria", organ: "ADV", category: "Empresarial e Societário",
+        title: "Ação de Dissolução Parcial de Sociedade c/c Apuração de Haveres",
+        legalRef: "Arts. 599 a 609 do CPC",
+        summary: "Retirada de sócio ou exclusão por falta grave com apuração contábil das quotas.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA VARA EMPRESARIAL",
+          processo: "DISS nº 0000000-00.2026.8.26.0000",
+          autor: "Sócio(a) Retirante",
+          partePassiva: "Sociedade e Demais Sócios",
+          assunto: "Dissolução Parcial de Sociedade",
+          fatos: "Quebra da affectio societatis impossibilitando a permanência do autor no quadro societário.",
+          fundamentacao: "Procedimento especial previsto nos arts. 599 a 609 do CPC.",
+          pedidos: "Decretação da dissolução parcial na data-base indicada e perícia contábil para apuração de haveres."
+        }
+      },
+      {
+        id: "adv-nda-parceria", organ: "ADV", category: "Empresarial e Societário",
+        title: "Termo de Confidencialidade (NDA) e Não Concorrência",
+        legalRef: "Arts. 421 e 422 do Código Civil",
+        summary: "Proteção de segredos de negócio, propriedade intelectual e informações estratégicas.",
+        defaultFields: {
+          enderecamento: "TERMO DE CONFIDENCIALIDADE E SIGILO (NDA)",
+          processo: "NDA nº 0000/2026",
+          autor: "Parte Reveladora",
+          partePassiva: "Parte Receptora",
+          assunto: "Acordo de Confidencialidade (NDA)",
+          fatos: "As partes compartilharão informações técnicas e comerciais estritamente sigilosas.",
+          fundamentacao: "Dever legal de boa-fé objetiva e vedação à concorrência desleal.",
+          pedidos: "O descumprimento sujeita a parte infratora à multa contratual e perdas e danos."
+        }
+      },
+      {
+        id: "adv-notificacao-arbitragem", organ: "ADV", category: "Empresarial e Societário",
+        title: "Requerimento de Instauração de Arbitragem",
+        legalRef: "Lei nº 9.307/1996 (Lei de Arbitragem)",
+        summary: "Abertura de procedimento arbitral fundado em cláusula compromissória empresarial.",
+        defaultFields: {
+          enderecamento: "CÂMARA DE MEDIAÇÃO E ARBITRAGEM EMPRESARIAL",
+          processo: "ARB nº 0000/2026",
+          autor: "Requerente",
+          partePassiva: "Requerida",
+          assunto: "Requerimento de Arbitragem",
+          fatos: "Contrato empresarial firmado com cláusula compromissória expressa apresenta litígio patrimonial disponível.",
+          fundamentacao: "Competência exclusiva do juízo arbitral nos termos da Lei nº 9.307/1996.",
+          pedidos: "Requer-se a notificação da requerida e instituição do Tribunal Arbitral."
+        }
+      },
+      {
+        id: "adv-impugnacao-edital", organ: "ADV", category: "Licitações e Contratos",
+        title: "Impugnação Administrativa a Edital de Licitação",
+        legalRef: "Art. 164 da Lei nº 14.133/2021",
+        summary: "Questionamento de cláusula restritiva ou ilegal em edital de pregão/concorrência pública.",
+        defaultFields: {
+          enderecamento: "ILUSTRÍSSIMO(A) SENHOR(A) AGENTE DE CONTRATAÇÃO / PREGOEIRO(A)",
+          processo: "LIC nº 0000/2026",
+          autor: "Licitante Impugnante",
+          partePassiva: "Órgão Público Licitante",
+          assunto: "Impugnação de Edital",
+          fatos: "O edital apresenta exigência que restringe indevidamente a competitividade do certame.",
+          fundamentacao: "A teor do art. 164 da Nova Lei de Licitações (Lei nº 14.133/2021), qualquer pessoa pode impugnar o edital até 3 dias úteis antes da abertura.",
+          pedidos: "Requer-se a retificação da cláusula impugnada e republicação do edital."
+        }
+      },
+      {
+        id: "adv-recurso-licitacao", organ: "ADV", category: "Licitações e Contratos",
+        title: "Recurso Administrativo em Licitação",
+        legalRef: "Art. 165 da Lei nº 14.133/2021",
+        summary: "Contestação de habilitação, inabilitação ou julgamento de proposta em certame público.",
+        defaultFields: {
+          enderecamento: "AUTORIDADE SUPERIOR DO ÓRGÃO LICITANTE",
+          processo: "PREGÃO nº 0000/2026",
+          autor: "Licitante Recorrente",
+          partePassiva: "Licitante Recorrida",
+          assunto: "Recurso Administrativo Licitatório",
+          fatos: "A decisão de habilitação/classificação contraria as regras objetivas do instrumento convocatório.",
+          fundamentacao: "Princípios da vinculação ao edital, isonomia e julgamento objetivo (art. 5º da Lei 14.133/2021).",
+          pedidos: "Provimento do recurso com efeito suspensivo automático (art. 168)."
+        }
+      },
+      {
+        id: "mpsp-recomendacao-licitacao", organ: "MPSP", category: "Tutela Coletiva",
+        title: "Recomendação Ministerial — Irregularidade em Licitação",
+        legalRef: "Lei nº 14.133/2021 • Art. 129, II, CF",
+        summary: "Recomendação preventiva para sustar ou corrigir contratação pública suspeita de sobrepreço ou direcionamento.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR PREFEITO / SECRETÁRIO MUNICIPAL",
+          processo: "IC-LIC nº 0000/2026",
+          autor: "Ministério Público do Estado de São Paulo",
+          partePassiva: "Administração Pública Municipal",
+          assunto: "Recomendação — Licitação Pública",
+          fatos: "Apurou-se em inquérito civil indício de restrição competitiva ou sobrepreço no certame.",
+          fundamentacao: "Princípios da moralidade, economicidade e eficiência administrativa (art. 37 da CF).",
+          pedidos: "Recomenda-se a suspensão cautelar do certame e revisão integral do termo de referência."
+        }
+      },
+      {
+        id: "mpf-acp-licitacao", organ: "MPF", category: "Tutela Coletiva",
+        title: "Ação Civil Pública — Fraude em Licitação Federal",
+        legalRef: "Lei nº 8.429/1992 • Lei nº 14.133/2021",
+        summary: "Responsabilização por improbidade administrativa e ressarcimento de recursos federais desviados.",
+        defaultFields: {
+          enderecamento: "JUÍZO FEDERAL DA ___ VARA FEDERAL",
+          processo: "ACP-IMPROB nº 0000000-00.2026.4.03.0000",
+          autor: "Ministério Público Federal",
+          partePassiva: "Agentes Públicos e Contratada",
+          assunto: "ACP por Improbidade — Licitação",
+          fatos: "Inquérito civil apurou direcionamento doloso de verbas federais repassadas mediante convênio.",
+          fundamentacao: "Configurado ato de improbidade administrativa nos moldes da Lei nº 8.429/1992 (alterada pela Lei nº 14.230/2021).",
+          pedidos: "Ressarcimento integral ao erário, perda da função pública e multa civil."
+        }
+      },
+      {
+        id: "tjsp-ms-licitacao", organ: "TJSP", category: "Atos Ordinatórios e Decisórios",
+        title: "Decisão Liminar em Mandado de Segurança — Licitação",
+        legalRef: "Lei nº 12.016/2009 • Lei nº 14.133/2021",
+        summary: "Suspensão liminar de certame ou anulação de inabilitação ilegal.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — VARA DA FAZENDA PÚBLICA",
+          processo: "MS-LIC nº 0000000-00.2026.8.26.0000",
+          autor: "Licitante Impetrante",
+          partePassiva: "Autoridade Licitante",
+          assunto: "Liminar em MS Licitatório",
+          fatos: "Vistos. Trata-se de mandado de segurança impetrado contra ato de inabilitação em pregão eletrônico.",
+          fundamentacao: "Evidenciado fumus boni juris diante do rigor excessivo contrário à jurisprudência.",
+          pedidos: "DEFIRO a liminar para suspender o certame até ulterior deliberação."
+        }
+      },
+      {
+        id: "adv-notificacao-lgpd", organ: "ADV", category: "Direito Digital e LGPD",
+        title: "Notificação / Requerimento de Titular de Dados (LGPD)",
+        legalRef: "Art. 18 da Lei nº 13.709/2018 (LGPD)",
+        summary: "Solicitação formal de acesso, correção, portabilidade ou eliminação de dados pessoais.",
+        defaultFields: {
+          enderecamento: "ENCARREGADO PELO TRATAMENTO DE DADOS (DPO)",
+          processo: "LGPD nº 0000/2026",
+          autor: "Titular dos Dados",
+          partePassiva: "Controlador(a)",
+          assunto: "Requerimento de Titular — LGPD",
+          fatos: "O titular solicita confirmação da existência de tratamento e eliminação dos dados tratados sem base legal.",
+          fundamentacao: "Direitos assegurados pelo art. 18 da Lei Geral de Proteção de Dados (Lei nº 13.709/2018).",
+          pedidos: "Atendimento no prazo legal de 15 dias (art. 19, II, LGPD), sob pena de representação à ANPD."
+        }
+      },
+      {
+        id: "adv-politica-privacidade", organ: "ADV", category: "Direito Digital e LGPD",
+        title: "Política de Privacidade e Termos de Uso (LGPD)",
+        legalRef: "Arts. 6º e 9º da Lei nº 13.709/2018",
+        summary: "Documento regulatório de transparência para sites, aplicativos e sistemas digitais.",
+        defaultFields: {
+          enderecamento: "DOCUMENTO PÚBLICO — POLÍTICA DE PRIVACIDADE",
+          processo: "PRIV nº 0000/2026",
+          autor: "Empresa Controladora",
+          partePassiva: "Usuários / Titulares",
+          assunto: "Política de Privacidade (LGPD)",
+          fatos: "Estabelece as finalidades, bases legais, prazo de retenção e medidas de segurança da informação.",
+          fundamentacao: "Conformidade integral com a LGPD e Marco Civil da Internet (Lei nº 12.965/2014).",
+          pedidos: "Disponibilização clara e acessível em plataforma digital."
+        }
+      },
+      {
+        id: "adv-quebra-remocao-conteudo", organ: "ADV", category: "Direito Digital e LGPD",
+        title: "Ação de Obrigação de Fazer — Remoção de Conteúdo / Desindexação",
+        legalRef: "Art. 19 da Lei nº 12.965/2014 (Marco Civil)",
+        summary: "Pedido judicial de retirada urgente de conteúdo ilícito ou falso em redes sociais e provedores.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL",
+          processo: "DIG nº 0000000-00.2026.8.26.0000",
+          autor: "Autor(a) Ofendido(a)",
+          partePassiva: "Provedor de Aplicação",
+          assunto: "Remoção de Conteúdo Digital",
+          fatos: "Foram identificadas publicações ilícitas nas URLs especificadas violando honra e privacidade.",
+          fundamentacao: "Conforme art. 19 do Marco Civil da Internet, indica-se de forma clara e específica as URLs infringentes.",
+          pedidos: "Tutela de urgência para remoção em 24 horas e fornecimento de registros de conexão/acesso (IP e porta)."
+        }
+      },
+      {
+        id: "mpsp-inquerito-lgpd", organ: "MPSP", category: "Tutela Coletiva",
+        title: "Portaria de Instauração de IC — Vazamento de Dados (LGPD)",
+        legalRef: "Lei nº 13.709/2018 • Resolução CNMP nº 23/2007",
+        summary: "Investigação coletiva de incidente grave de segurança e exposição massiva de dados pessoais.",
+        defaultFields: {
+          enderecamento: "PROMOTORIA DE JUSTIÇA DO CONSUMIDOR / DIREITOS DIGITAIS",
+          processo: "IC-LGPD nº 0000/2026",
+          autor: "Ministério Público do Estado de São Paulo",
+          partePassiva: "Empresa Controladora",
+          assunto: "Instauração de IC — Incidente LGPD",
+          fatos: "Chegou ao conhecimento ministerial notícia de vazamento de dados pessoais de consumidores.",
+          fundamentacao: "Proteção coletiva da autodeterminação informativa e dever de segurança (art. 46 da LGPD).",
+          pedidos: "Instaura-se Inquérito Civil com requisição de relatório de impacto (RIPD) e comunicação à ANPD."
+        }
+      },
+      {
+        id: "prodecon-autuacao-lgpd", organ: "PRODECON", category: "Processo Administrativo",
+        title: "Notificação Fiscalizatória — Privacidade e Dados do Consumidor",
+        legalRef: "CDC • Lei nº 13.709/2018",
+        summary: "Abertura de fiscalização consumerista sobre compartilhamento abusivo de dados de clientes.",
+        defaultFields: {
+          enderecamento: "AUTO / NOTIFICAÇÃO FISCALIZATÓRIA — PRODECON",
+          processo: "FISC-DIG nº 0000/2026",
+          autor: "PRODECON",
+          partePassiva: "Fornecedor(a)",
+          assunto: "Fiscalização — Proteção de Dados",
+          fatos: "Identificada coleta excessiva ou compartilhamento não autorizado de dados cadastrais de consumidores.",
+          fundamentacao: "Atuação harmônica entre CDC e LGPD (art. 45 da Lei nº 13.709/2018).",
+          pedidos: "Notifica-se o fornecedor para esclarecimentos e adequação imediata em 10 dias."
+        }
+      },
+      {
+        id: "adv-acao-aerea", organ: "ADV", category: "Marítimo, Aeronáutico e Agrário",
+        title: "Ação Indenizatória — Transporte Aéreo (Atraso / Extravio)",
+        legalRef: "Código Brasileiro de Aeronáutica • CDC",
+        summary: "Indenização por cancelamento de voo, atraso excessivo, overbooking ou extravio de bagagem.",
+        defaultFields: {
+          enderecamento: "JUIZADO ESPECIAL CÍVEL / VARA CÍVEL",
+          processo: "AER nº 0000000-00.2026.8.26.0000",
+          autor: "Passageiro(a)",
+          partePassiva: "Companhia Aérea",
+          assunto: "Indenização — Transporte Aéreo",
+          fatos: "O passageiro sofreu atraso superior a 4 horas/extravio de bagagem sem assistência material adequada.",
+          fundamentacao: "Aplicação do CDC e Resolução ANAC nº 400/2016 (responsabilidade objetiva).",
+          pedidos: "Condenação em danos materiais e danos morais."
+        }
+      },
+      {
+        id: "adv-arrendamento-rural", organ: "ADV", category: "Marítimo, Aeronáutico e Agrário",
+        title: "Contrato de Arrendamento / Parceria Rural",
+        legalRef: "Estatuto da Terra (Lei nº 4.504/1964) • Decreto nº 59.566/1966",
+        summary: "Instrumento regulando exploração agrícola/pecuária, prazos mínimos, direito de preferência e benfeitorias.",
+        defaultFields: {
+          enderecamento: "CONTRATO DE ARRENDAMENTO RURAL",
+          processo: "RURAL nº 0000/2026",
+          autor: "Arrendador(a)",
+          partePassiva: "Arrendatário(a)",
+          assunto: "Arrendamento Rural",
+          fatos: "O proprietário cede o uso e gozo do imóvel rural descrito para exploração agropastoril.",
+          fundamentacao: "Observância obrigatória dos prazos mínimos e normas cogentes do Estatuto da Terra.",
+          pedidos: "Averbação junto ao cadastro do imóvel rural (CCIR/INCRA) quando aplicável."
+        }
+      },
+      {
+        id: "adv-execucao-cpr", organ: "ADV", category: "Marítimo, Aeronáutico e Agrário",
+        title: "Execução de Cédula de Produto Rural (CPR)",
+        legalRef: "Lei nº 8.929/1994",
+        summary: "Cobrança judicial de CPR física ou financeira garantida por safra ou penhor rural.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL",
+          processo: "CPR nº 0000000-00.2026.8.26.0000",
+          autor: "Credor(a) Agrícola",
+          partePassiva: "Produtor(a) Rural",
+          assunto: "Execução de CPR",
+          fatos: "Vencida a Cédula de Produto Rural registrada, não houve entrega do produto ou quitação financeira.",
+          fundamentacao: "Título líquido, certo e exigível nos termos da Lei nº 8.929/1994.",
+          pedidos: "Citação para cumprimento da obrigação e eventual excussão da garantia pignoratícia."
+        }
+      },
+      {
+        id: "mpf-agrario-indigena", organ: "MPF", category: "Tutela Coletiva",
+        title: "Ação Civil Pública — Conflito Fundiário / Terras Indígenas e Quilombolas",
+        legalRef: "Art. 231 da CF • ADCT Art. 68",
+        summary: "Proteção constitucional de terras tradicionalmente ocupadas contra esbulho ou grilagem.",
+        defaultFields: {
+          enderecamento: "JUÍZO FEDERAL",
+          processo: "ACP-FUN nº 0000000-00.2026.4.03.0000",
+          autor: "Ministério Público Federal",
+          partePassiva: "Invasores / União / FUNAI",
+          assunto: "ACP — Direitos Territoriais",
+          fatos: "Constatada ocupação irregular e ameaça a comunidade tradicional em território protegido.",
+          fundamentacao: "Tutela originária dos direitos territoriais pelo art. 231 da Constituição Federal.",
+          pedidos: "Desintrusão liminar da área e proteção contínua da comunidade."
+        }
+      },
+      {
+        id: "trf3-maritimo-aduaneiro", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Acórdão em Matéria Marítima / Aduaneira (Porto de Santos)",
+        legalRef: "Decreto-Lei nº 37/1966 • CPC",
+        summary: "Julgamento sobre sobre-estadia de contêiner (demurrage), perdimento ou liberação aduaneira.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — ___ TURMA",
+          processo: "APEL-ADU nº 0000000-00.2026.4.03.0000",
+          autor: "Importador / Armador",
+          partePassiva: "União / Fazenda Nacional",
+          assunto: "Acórdão — Direito Marítimo / Aduaneiro",
+          fatos: "Controvérsia envolvendo retenção de carga em recinto alfandegado ou cobrança de taxa portuária.",
+          fundamentacao: "Aferição da legalidade do despacho aduaneiro e jurisprudência do STJ.",
+          pedidos: "ACORDA a Turma nos termos do voto do Relator."
+        }
+      },
+      {
+        id: "adv-usucapiao-extrajudicial", organ: "ADV", category: "Notarial e Registral",
+        title: "Requerimento de Usucapião Extrajudicial (Cartório de Imóveis)",
+        legalRef: "Art. 216-A da Lei nº 6.015/1973 • Provimento CNJ nº 149/2023",
+        summary: "Pedido administrativo de reconhecimento de propriedade diretamente no Cartório de Registro de Imóveis.",
+        defaultFields: {
+          enderecamento: "ILUSTRÍSSIMO(A) SENHOR(A) OFICIAL DO CARTÓRIO DE REGISTRO DE IMÓVEIS",
+          processo: "UE nº 0000/2026",
+          autor: "Requerente (Assistido por Advogado)",
+          partePassiva: "Cartório de Registro de Imóveis",
+          assunto: "Usucapião Extrajudicial",
+          fatos: "Acompanhado de ata notarial, planta, memorial descritivo e ART/RRT comprobatórios da posse prolongada.",
+          fundamentacao: "Previsão legal expressa do art. 216-A da Lei de Registros Públicos.",
+          pedidos: "Requer-se o processamento, notificação dos confrontantes/fazendas e registro da propriedade."
+        }
+      },
+      {
+        id: "adv-inventario-extrajudicial", organ: "ADV", category: "Notarial e Registral",
+        title: "Minuta de Escritura de Inventário e Partilha Extrajudicial",
+        legalRef: "Art. 610, § 1º, CPC • Resolução CNJ nº 35/2007",
+        summary: "Partilha consensual em Tabelionato de Notas com assistência obrigatória de advogado.",
+        defaultFields: {
+          enderecamento: "TABELIONATO DE NOTAS DE CIDADE DOS ARTISTAS - SP",
+          processo: "ESCR-INV nº 0000/2026",
+          autor: "Herdeiros Maiores e Capazes",
+          partePassiva: "Espólio",
+          assunto: "Escritura de Inventário Extrajudicial",
+          fatos: "Todos os herdeiros são maiores, capazes e concordes quanto à partilha amigável dos bens.",
+          fundamentacao: "Comprovada a quitação do ITCMD e inexistência de testamento (ou autorização judicial).",
+          pedidos: "Lavratura da escritura pública com eficácia de título hábil ao registro imobiliário."
+        }
+      },
+      {
+        id: "adv-divorcio-extrajudicial", organ: "ADV", category: "Notarial e Registral",
+        title: "Minuta de Escritura de Divórcio Consensual Extrajudicial",
+        legalRef: "Art. 733 do CPC • Resolução CNJ nº 35/2007",
+        summary: "Dissolução consensual de casamento em cartório com definição de partilha e nome.",
+        defaultFields: {
+          enderecamento: "TABELIONATO DE NOTAS DE CIDADE DOS ARTISTAS - SP",
+          processo: "ESCR-DIV nº 0000/2026",
+          autor: "Divorciandos",
+          partePassiva: "Tabelionato de Notas",
+          assunto: "Escritura de Divórcio Extrajudicial",
+          fatos: "Cônjuges manifestam vontade consensual de dissolver o matrimônio.",
+          fundamentacao: "Assistência obrigatória de advogado e observância da Resolução CNJ nº 35/2007.",
+          pedidos: "Lavratura da escritura para averbação no Registro Civil."
+        }
+      },
+      {
+        id: "adv-retificacao-registro", organ: "ADV", category: "Notarial e Registral",
+        title: "Pedido de Retificação de Registro Civil / Imobiliário",
+        legalRef: "Arts. 109 e 213 da Lei nº 6.015/1973",
+        summary: "Correção de erro material ou área/divisas em certidão de nascimento, casamento ou matrícula.",
+        defaultFields: {
+          enderecamento: "OFICIAL DE REGISTRO CIVIL / IMÓVEIS (OU JUÍZO CORREGEDOR)",
+          processo: "RET nº 0000/2026",
+          autor: "Interessado(a)",
+          partePassiva: "Cartório de Registro",
+          assunto: "Retificação Registral",
+          fatos: "Constatou-se inexatidão cadastral/erro material no assento registral indicado.",
+          fundamentacao: "Procedimento previsto nos arts. 109, 110 e 213 da Lei de Registros Públicos.",
+          pedidos: "Deferimento da averbação retificadora e emissão de nova certidão."
+        }
+      },
+      {
+        id: "tjsp-duvida-registral", organ: "TJSP", category: "Sentenças e Acórdãos",
+        title: "Sentença em Procedimento de Dúvida Registral",
+        legalRef: "Art. 198 da Lei nº 6.015/1973",
+        summary: "Decisão do Juiz Corregedor Permanente julgando exigência de Cartório de Registro de Imóveis.",
+        defaultFields: {
+          enderecamento: "VARA DE REGISTROS PÚBLICOS — TJSP",
+          processo: "DUV nº 0000000-00.2026.8.26.0000",
+          autor: "Oficial Registrador (Suscitante)",
+          partePassiva: "Apresentante do Título (Suscitado)",
+          assunto: "Sentença em Dúvida Registral",
+          fatos: "Vistos. Suscitada dúvida pelo Oficial acerca de nota de devolução de título apresentado a registro.",
+          fundamentacao: "Análise dos princípios da continuidade, especialidade objetiva e legalidade registral.",
+          pedidos: "JULGO (procedente/improcedente) a dúvida registral. P.R.I."
+        }
       }
     ];
 
