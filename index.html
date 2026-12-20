@@ -429,6 +429,10 @@
                   <input type="checkbox" name="reg-org" value="PGR" class="accent-blue-950" />
                   <span>PGR</span>
                 </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold">
+                  <input type="checkbox" name="reg-org" value="PRODECON" class="accent-emerald-700" />
+                  <span>PRODECON</span>
+                </label>
               </div>
             </div>
             <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
@@ -912,6 +916,7 @@
               <option value="MPSP">MPSP</option>
               <option value="MPF">MPF</option>
               <option value="PGR">PGR</option>
+              <option value="PRODECON">PRODECON</option>
             </select>
             <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap">Adicionar Cargo</button>
           </form>
@@ -958,6 +963,7 @@
                 <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="MPSP" class="accent-red-700" checked /> MPSP</label>
                 <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="MPF" class="accent-indigo-900" /> MPF</label>
                 <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="PGR" class="accent-blue-950" /> PGR</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="PRODECON" class="accent-emerald-700" /> PRODECON</label>
                 <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer ml-3 text-amber-800"><input type="checkbox" id="cu-can-manage" class="accent-amber-600" /> Pode gerenciar membros e cargos</label>
               </div>
             </div>
@@ -978,8 +984,11 @@
           <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 class="text-base font-bold text-slate-900">Gestão de Membros, E-mails Institucionais e Vínculos</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Aprove solicitações, gerencie permissões de cadastro e marque um ou mais órgãos (MPSP, MPF, PGR).</p>
+              <p class="text-xs text-slate-500 mt-0.5">Aprove solicitações, gerencie permissões de cadastro e marque um ou mais órgãos (MPSP, MPF, PGR, PRODECON).</p>
             </div>
+            <button type="button" id="btn-sync-users" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 shrink-0">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sincronizar Solicitações
+            </button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
@@ -1172,11 +1181,44 @@
                <text x="95" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11.2" letter-spacing="0.4" fill="#111827">PROCURADORIA GERAL</text>
                <text x="95" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11.2" letter-spacing="0.4" fill="#111827">DA REPÚBLICA</text>
              </svg>`
+      },
+      PRODECON: {
+        id: 'PRODECON',
+        sigla: 'PRODECON',
+        nome: 'Programa de Defesa do Consumidor',
+        unidade: 'PRODECON — Promotoria e Proteção ao Consumidor de Cidade dos Artistas - SP',
+        local: 'Cidade dos Artistas - SP',
+        endereco: 'Rua da Cidadania, nº 320, Centro — Cidade dos Artistas - SP • CEP 01020-000',
+        contato: 'Tel.: (11) 3000-0400 • E-mail: prodecon@cidadedosartistas.mp.br',
+        accent: '#047857',
+        accentDark: '#064e3b',
+        badgeBg: 'bg-emerald-700',
+        borderClass: 'border-emerald-700',
+        softBg: 'bg-emerald-50',
+        softText: 'text-emerald-900',
+        cargoPadrao: 'Promotor(a) de Defesa do Consumidor',
+        juizoPadrao: 'ILUSTRÍSSIMO(A) SENHOR(A) REPRESENTANTE LEGAL / EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DE DIREITO DA COMARCA DE CIDADE DOS ARTISTAS - SP',
+        logoSvg: (compact = false) => compact
+          ? `<svg viewBox="0 0 215 48" class="h-7 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="PRODECON">
+               <rect x="0" y="6" width="36" height="36" rx="8" fill="#047857"/>
+               <path d="M18 13 L29 17.5 V25.5 C29 31.5 24 35.5 18 37.5 C12 35.5 7 31.5 7 25.5 V17.5 Z" fill="#ffffff" fill-opacity="0.18"/>
+               <path d="M18 16 L26 19.3 V25 C26 29.6 22.4 32.7 18 34.2 C13.6 32.7 10 29.6 10 25 V19.3 Z" fill="none" stroke="#ffffff" stroke-width="2"/>
+               <path d="M14.5 24.5 L17 27 L22 21.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+               <text x="44" y="25" font-family="Arial Black, Inter, Arial, sans-serif" font-weight="900" font-size="18" letter-spacing="-0.5" fill="#064e3b">PRODECON</text>
+               <text x="45" y="37" font-family="Arial, sans-serif" font-weight="700" font-size="8.2" fill="#047857">DEFESA DO CONSUMIDOR</text>
+             </svg>`
+          : `<svg viewBox="0 0 265 66" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="PRODECON - Defesa do Consumidor">
+               <rect x="2" y="10" width="46" height="46" rx="11" fill="#047857"/>
+               <path d="M25 18 L39 23.6 V33.5 C39 41.2 32.8 46.2 25 48.8 C17.2 46.2 11 41.2 11 33.5 V23.6 Z" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+               <path d="M19.5 32.8 L23.5 36.8 L31 28.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+               <text x="58" y="36" font-family="Arial Black, Inter, Arial, sans-serif" font-weight="900" font-size="28" letter-spacing="-0.8" fill="#064e3b">PRODECON</text>
+               <text x="59" y="51" font-family="Arial, sans-serif" font-weight="700" font-size="10.2" letter-spacing="0.3" fill="#047857">PROGRAMA DE DEFESA DO CONSUMIDOR</text>
+             </svg>`
       }
     };
 
     // =========================================================================
-    // 2. COMPLETE CATALOG OF 46 PROCEDURAL DOCUMENT TEMPLATES
+    // 2. COMPLETE CATALOG OF 107 PROCEDURAL DOCUMENT TEMPLATES (MPSP, MPF, PGR, PRODECON)
     // =========================================================================
     const TEMPLATES = [
       // ----------------- MPSP: CRIMINAL -----------------
@@ -1867,6 +1909,986 @@
           fundamentacao: 'A intervenção federal é medida extrema, legitimada exclusivamente pelo Procurador-Geral da República nos termos do art. 36, inciso III, da Constituição Federal.',
           pedidos: 'Requer-se o provimento da representação para requisição de intervenção federal no ente federativo nos estritos limites constitucionais.'
         }
+      },
+      // === NOVOS MODELOS COMPLETOS — MPSP ===
+      {
+        id: 'mpsp-busca-apreensao', organ: 'MPSP', category: 'Criminal',
+        title: 'Pedido de Busca e Apreensão Criminal',
+        legalRef: 'Art. 240 e seguintes do CPP',
+        summary: 'Requerimento de mandado de busca domiciliar para apreensão de objetos, armas, drogas ou documentos.',
+        defaultFields: {
+          enderecamento: ORGANS.MPSP.juizoPadrao,
+          processo: 'IP nº 0000000-00.2026.8.26.0000',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'A ser cumprido no endereço indicado',
+          assunto: 'Pedido de Mandado de Busca e Apreensão Domiciliar',
+          fatos: 'As investigações apontam fundadas razões de que no endereço mencionado se encontram instrumentos, produtos do crime e elementos essenciais à elucidação dos fatos.',
+          fundamentacao: 'A medida encontra amparo no art. 240, §1º, do Código de Processo Penal e no art. 5º, XI, da Constituição Federal, sendo indispensável à efetividade da persecução penal.',
+          pedidos: 'Requer-se a expedição de mandado de busca e apreensão domiciliar no local indicado, com autorização de reforço policial se necessário.'
+        }
+      },
+      {
+        id: 'mpsp-quebra-sigilo', organ: 'MPSP', category: 'Criminal',
+        title: 'Quebra de Sigilo Telefônico, Telemático e Bancário',
+        legalRef: 'Lei 9.296/96 • LC 105/2001 • Marco Civil (Lei 12.965/2014)',
+        summary: 'Pedido judicial de afastamento de sigilo de dados cadastrais, registros telefônicos ou movimentação bancária.',
+        defaultFields: {
+          enderecamento: ORGANS.MPSP.juizoPadrao,
+          processo: 'PIC / IP nº 0000/2026',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Investigado(a)',
+          assunto: 'Afastamento de Sigilo Telefônico / Telemático / Bancário',
+          fatos: 'Os elementos já colhidos indicam envolvimento do investigado em prática ilícita cuja completa apuração exige acesso aos registros financeiros e de comunicação.',
+          fundamentacao: 'Nenhum direito fundamental é absoluto. O interesse público na apuração de infração penal autoriza o afastamento excepcional dos sigilos mediante ordem judicial fundamentada.',
+          pedidos: 'Requer-se a decretação da quebra de sigilo pelo período especificado, oficiando-se às operadoras e instituições financeiras.'
+        }
+      },
+      {
+        id: 'mpsp-interceptacao', organ: 'MPSP', category: 'Criminal',
+        title: 'Pedido de Interceptação Telefônica',
+        legalRef: 'Art. 5º, XII, CF • Lei 9.296/1996',
+        summary: 'Requerimento sigiloso de interceptação das comunicações telefônicas ou telemáticas para investigação penal.',
+        defaultFields: {
+          enderecamento: ORGANS.MPSP.juizoPadrao,
+          processo: 'Autos Sigilosos nº 0000/2026',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Alvo(s) Investigado(s)',
+          assunto: 'Interceptação de Comunicações Telefônicas',
+          fatos: 'Trata-se de crime punido com reclusão com indícios razoáveis de autoria, não havendo outro meio disponível para obtenção da prova pretendida.',
+          fundamentacao: 'Preenchidos os requisitos cumulativos do art. 2º da Lei nº 9.296/1996, a interceptação mostra-se proporcional, necessária e adequada.',
+          pedidos: 'Requer-se o deferimento da interceptação pelo prazo de 15 dias, sob absoluto sigilo, oficiando-se às operadoras competentes.'
+        }
+      },
+      {
+        id: 'mpsp-razoes-apelacao', organ: 'MPSP', category: 'Criminal',
+        title: 'Razões de Apelação Criminal (TJSP)',
+        legalRef: 'Art. 593 do CPP',
+        summary: 'Recurso ministerial buscando reforma de sentença absolutória ou majoração de pena.',
+        defaultFields: {
+          enderecamento: 'EGRÉGIO TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO — COLENDA CÂMARA CRIMINAL',
+          processo: 'Apelação Criminal nº 0000/2026',
+          autor: 'Ministério Público do Estado de São Paulo (Apelante)',
+          partePassiva: 'Réu (Apelado)',
+          assunto: 'Razões de Apelação Criminal',
+          fatos: 'A r. sentença de primeiro grau deixou de valorar adequadamente a prova oral e documental produzida sob o crivo do contraditório.',
+          fundamentacao: 'Nos termos do art. 593 do CPP, impõe-se a reforma do julgado para adequação da condenação e da dosimetria da pena aos parâmetros legais.',
+          pedidos: 'Requer-se o conhecimento e integral provimento do apelo ministerial.'
+        }
+      },
+      {
+        id: 'mpsp-embargos-declaracao', organ: 'MPSP', category: 'Criminal',
+        title: 'Embargos de Declaração Criminal',
+        legalRef: 'Arts. 382 e 619 do CPP',
+        summary: 'Oposição para sanar omissão, contradição, obscuridade ou ambiguidade em decisão ou sentença.',
+        defaultFields: {
+          enderecamento: ORGANS.MPSP.juizoPadrao,
+          processo: 'Processo nº 0000/2026',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Réu / Parte',
+          assunto: 'Embargos de Declaração',
+          fatos: 'A decisão proferida incorreu em omissão/contradição quanto a ponto relevante devidamente suscitado nos autos.',
+          fundamentacao: 'Os arts. 382 e 619 do Código de Processo Penal admitem embargos de declaração para aperfeiçoamento da prestação jurisdicional.',
+          pedidos: 'Requer-se o acolhimento dos embargos para sanar o vício apontado, integrando-se a decisão.'
+        }
+      },
+      {
+        id: 'mpsp-agravo-execucao', organ: 'MPSP', category: 'Criminal',
+        title: 'Agravo em Execução Penal',
+        legalRef: 'Art. 197 da LEP (Lei 7.210/1984)',
+        summary: 'Recurso contra decisões do juízo da execução (progressão, livramento condicional, falta grave).',
+        defaultFields: {
+          enderecamento: 'EGRÉGIO TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO',
+          processo: 'Execução Penal nº 0000/2026',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Sentenciado(a)',
+          assunto: 'Agravo em Execução Penal',
+          fatos: 'O juízo das execuções concedeu benefício sem o integral preenchimento dos requisitos objetivos e subjetivos exigidos pela legislação.',
+          fundamentacao: 'Conforme o art. 197 da Lei de Execução Penal e art. 112 da LEP, a reforma da decisão é medida de rigor.',
+          pedidos: 'Requer-se o provimento do agravo para cassar/reformar a decisão agravada.'
+        }
+      },
+      {
+        id: 'mpsp-liberdade-provisoria', organ: 'MPSP', category: 'Criminal',
+        title: 'Manifestação em Liberdade Provisória / Revogação',
+        legalRef: 'Arts. 310, 316 e 321 do CPP',
+        summary: 'Parecer ministerial opinando sobre pedido defensivo de soltura ou substituição por cautelares.',
+        defaultFields: {
+          enderecamento: ORGANS.MPSP.juizoPadrao,
+          processo: 'Processo nº 0000/2026',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Requerente / Custodiado(a)',
+          assunto: 'Manifestação sobre Pedido de Liberdade Provisória',
+          fatos: 'A defesa pleiteia a revogação da prisão preventiva ou concessão de liberdade provisória mediante medidas cautelares diversas.',
+          fundamentacao: 'Analisa-se a permanência dos requisitos do art. 312 do CPP, sopesando a gravidade concreta dos fatos e o risco à instrução processual.',
+          pedidos: 'O Ministério Público manifesta-se pelo indeferimento do pedido (ou deferimento com cautelares do art. 319 do CPP).'
+        }
+      },
+      {
+        id: 'mpsp-maria-da-penha', organ: 'MPSP', category: 'Criminal',
+        title: 'Pedido de Medidas Protetivas de Urgência (Lei Maria da Penha)',
+        legalRef: 'Lei 11.340/2006',
+        summary: 'Requerimento de afastamento do lar, proibição de contato e aproximação para proteção da vítima.',
+        defaultFields: {
+          enderecamento: ORGANS.MPSP.juizoPadrao,
+          processo: 'MPU nº 0000/2026',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Agressor(a) / Requerido(a)',
+          assunto: 'Medidas Protetivas de Urgência',
+          fatos: 'A vítima relatou situação de violência doméstica e familiar, demonstrando risco concreto à sua integridade física e psicológica.',
+          fundamentacao: 'Com fulcro nos arts. 18, 19 e 22 da Lei nº 11.340/2006, as medidas protetivas devem ser deferidas com máxima celeridade.',
+          pedidos: 'Requer-se o deferimento do afastamento do lar, proibição de aproximação e de contato por qualquer meio.'
+        }
+      },
+      {
+        id: 'mpsp-plenario-juri', organ: 'MPSP', category: 'Criminal',
+        title: 'Manifestação Prévia / Quesitação — Plenário do Júri',
+        legalRef: 'Arts. 422 e 482 do CPP',
+        summary: 'Especificação de provas, rol de testemunhas e requerimentos para sessão de julgamento no Júri.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) JUIZ(A) PRESIDENTE DO TRIBUNAL DO JÚRI DE CIDADE DOS ARTISTAS - SP',
+          processo: 'Ação Penal nº 0000/2026',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Pronunciado(a)',
+          assunto: 'Diligências e Rol de Testemunhas (Art. 422 CPP)',
+          fatos: 'Com o trânsito em julgado da decisão de pronúncia, os autos foram remetidos para preparação do julgamento em plenário.',
+          fundamentacao: 'Nos termos do art. 422 do CPP, cumpre ao órgão acusatório indicar testemunhas, juntar documentos e requerer diligências necessárias.',
+          pedidos: 'Requer-se a intimação das testemunhas arroladas e designação de data para a sessão do Tribunal do Júri.'
+        }
+      },
+      {
+        id: 'mpsp-improbidade', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Ação de Improbidade Administrativa (MPSP)',
+        legalRef: 'Lei 8.429/1992 (atualizada pela Lei 14.230/2021)',
+        summary: 'Ação cível contra agentes públicos por enriquecimento ilícito, dano ao erário ou violação dolosa de princípios.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) JUIZ(A) DE DIREITO DA VARA DA FAZENDA PÚBLICA DE CIDADE DOS ARTISTAS - SP',
+          processo: 'IC nº 0000/2026',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Agente Público / Empresa Contratada',
+          assunto: 'Ação de Responsabilização por Ato de Improbidade Administrativa',
+          fatos: 'Constatou-se conduta dolosa que causou prejuízo aos cofres municipais e afronta direta aos princípios da legalidade e moralidade administrativa.',
+          fundamentacao: 'Demonstrado o dolo específico nos termos dos arts. 9º, 10 e 11 da Lei nº 8.429/1992, impõe-se a aplicação das sanções do art. 12.',
+          pedidos: 'Requer-se a condenação ao ressarcimento integral do dano, perda da função pública, suspensão de direitos políticos e multa civil.'
+        }
+      },
+      {
+        id: 'mpsp-interdicao', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Ação de Interdição / Curatela',
+        legalRef: 'Arts. 747 e seguintes do CPC • Lei 13.146/2015',
+        summary: 'Medida protetiva para nomeação de curador a pessoa incapaz de exprimir sua vontade.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) JUIZ(A) DE DIREITO DA VARA DE FAMÍLIA DE CIDADE DOS ARTISTAS - SP',
+          processo: 'Procedimento nº 0000/2026',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Interditando(a)',
+          assunto: 'Ação de Curatela / Interdição',
+          fatos: 'Laudos médicos anexados atestam que a pessoa encontra-se impossibilitada de praticar atos da vida civil patrimonial de forma autônoma.',
+          fundamentacao: 'A medida visa resguardar os direitos e o patrimônio do curatelado nos termos do Estatuto da Pessoa com Deficiência e do CPC.',
+          pedidos: 'Requer-se a nomeação de curador provisório, realização de perícia e decretação da curatela nos limites necessários.'
+        }
+      },
+      {
+        id: 'mpsp-eca-poder-familiar', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Ação de Acolhimento / Destituição do Poder Familiar (ECA)',
+        legalRef: 'Lei 8.069/1990 (ECA)',
+        summary: 'Medida protetiva de urgência para salvaguarda de criança ou adolescente em situação de risco.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) JUIZ(A) DA VARA DA INFÂNCIA E JUVENTUDE DE CIDADE DOS ARTISTAS - SP',
+          processo: 'NF / PA nº 0000/2026',
+          autor: 'Ministério Público do Estado de São Paulo',
+          partePassiva: 'Responsável Legal',
+          assunto: 'Proteção Integral — Infância e Juventude (ECA)',
+          fatos: 'Relatórios do Conselho Tutelar e da rede de assistência evidenciam situação grave de negligência ou violação de direitos fundamentais.',
+          fundamentacao: 'Em observância ao princípio da proteção integral (art. 227 da CF e ECA), impõe-se intervenção judicial imediata.',
+          pedidos: 'Requer-se a aplicação de medida protetiva de urgência e acompanhamento multidisciplinar pela rede municipal.'
+        }
+      },
+      {
+        id: 'mpsp-audiencia-publica', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Edital de Convocação de Audiência Pública',
+        legalRef: 'Resolução CNMP nº 82/2012',
+        summary: 'Convocação oficial da sociedade civil e órgãos públicos para debate de tema coletivo relevante.',
+        defaultFields: {
+          enderecamento: 'À SOCIEDADE CIVIL, ENTIDADES E ÓRGÃOS PÚBLICOS DE CIDADE DOS ARTISTAS - SP',
+          processo: 'PA / IC nº 0000/2026',
+          autor: 'Promotoria de Justiça de Cidade dos Artistas - SP',
+          partePassiva: 'Público em Geral',
+          assunto: 'Edital de Audiência Pública',
+          fatos: 'O Ministério Público convoca audiência pública para colher subsídios técnicos e manifestações da comunidade sobre políticas públicas locais.',
+          fundamentacao: 'Nos termos da Resolução CNMP nº 82/2012, a participação popular qualifica a atuação resolutiva do Ministério Público.',
+          pedidos: 'Ficam convidados os interessados a comparecer na data e local indicados ou enviar contribuições prévias.'
+        }
+      },
+      {
+        id: 'mpsp-termo-oitiva', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Termo de Declarações e Oitiva Ministerial',
+        legalRef: 'Resolução CNMP nº 23/2007',
+        summary: 'Registro formal de depoimento colhido no âmbito de Inquérito Civil, NF ou Procedimento Investigatório.',
+        defaultFields: {
+          enderecamento: 'MINISTÉRIO PÚBLICO DO ESTADO DE SÃO PAULO — PROMOTORIA DE JUSTIÇA',
+          processo: 'IC / PIC nº 0000/2026',
+          autor: 'Promotoria de Justiça de Cidade dos Artistas - SP',
+          partePassiva: 'Declarante / Testemunha',
+          assunto: 'Termo de Oitiva / Declarações',
+          fatos: 'Compareceu a esta unidade ministerial a pessoa qualificada, prestando declarações livres sobre os fatos em apuração.',
+          fundamentacao: 'Lavrado nos termos da legislação institucional vigente, lido e achado conforme pelo(a) declarante.',
+          pedidos: 'Junte-se aos autos do procedimento em epígrafe para apreciação ministerial.'
+        }
+      },
+      {
+        id: 'mpsp-arquivamento-ic', organ: 'MPSP', category: 'Cível e Extrajudicial',
+        title: 'Promoção de Arquivamento de Inquérito Civil (CSMP)',
+        legalRef: 'Art. 9º da Lei 7.347/1985',
+        summary: 'Encerramento fundamentado de Inquérito Civil com remessa ao Conselho Superior do MP para homologação.',
+        defaultFields: {
+          enderecamento: 'EGRÉGIO CONSELHO SUPERIOR DO MINISTÉRIO PÚBLICO DO ESTADO DE SÃO PAULO',
+          processo: 'IC nº 0000/2026',
+          autor: 'Promotoria de Justiça de Cidade dos Artistas - SP',
+          partePassiva: 'Interessado / Representado',
+          assunto: 'Promoção de Arquivamento de Inquérito Civil',
+          fatos: 'Esgotadas todas as diligências cabíveis, não restou comprovada lesão ou ameaça de lesão a direito difuso ou coletivo.',
+          fundamentacao: 'Nos termos do art. 9º da Lei da Ação Civil Pública, cabe o arquivamento fundamentado submetido ao duplo grau de revisão do CSMP.',
+          pedidos: 'Promove-se o arquivamento dos autos, com cientificação dos interessados e remessa ao Conselho Superior do MPSP.'
+        }
+      },
+      // === NOVOS MODELOS COMPLETOS — MPF ===
+      {
+        id: 'mpf-interceptacao', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Pedido de Interceptação Telefônica Federal',
+        legalRef: 'Lei 9.296/1996 • Art. 5º, XII, CF',
+        summary: 'Requerimento sigiloso à Justiça Federal para interceptação de comunicações em crimes federais.',
+        defaultFields: {
+          enderecamento: ORGANS.MPF.juizoPadrao,
+          processo: 'IPL / Autos Sigilosos nº 0000/2026',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'Alvo(s) Investigado(s)',
+          assunto: 'Interceptação Telefônica Federal',
+          fatos: 'Apuram-se crimes de competência da Justiça Federal cujos meios convencionais de investigação mostraram-se insuficientes.',
+          fundamentacao: 'Presentes os requisitos do art. 2º da Lei nº 9.296/1996, a medida é proporcional e indispensável.',
+          pedidos: 'Requer-se o deferimento da medida sob sigilo por 15 dias.'
+        }
+      },
+      {
+        id: 'mpf-quebra-sigilo', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Quebra de Sigilo Bancário e Fiscal Federal',
+        legalRef: 'LC 105/2001 • Art. 198 CTN',
+        summary: 'Afastamento judicial de sigilo junto à Receita Federal, Banco Central e instituições financeiras.',
+        defaultFields: {
+          enderecamento: ORGANS.MPF.juizoPadrao,
+          processo: 'IPL nº 0000/2026',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'Investigado(a)',
+          assunto: 'Afastamento de Sigilo Bancário e Fiscal',
+          fatos: 'Existem indícios consistentes de desvio de recursos federais e lavagem de ativos que demandam rastreamento patrimonial.',
+          fundamentacao: 'Com amparo na LC nº 105/2001, requer-se autorização judicial para compartilhamento das informações fiscais e bancárias.',
+          pedidos: 'Requer-se a expedição de ofícios ao BACEN, COAF e Receita Federal do Brasil.'
+        }
+      },
+      {
+        id: 'mpf-sequestro-bens', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Pedido de Sequestro e Arresto de Bens',
+        legalRef: 'Arts. 125 a 144 do CPP • Decreto-Lei 3.240/1941',
+        summary: 'Constrição cautelar de imóveis, veículos e valores provenientes de infração penal federal.',
+        defaultFields: {
+          enderecamento: ORGANS.MPF.juizoPadrao,
+          processo: 'Processo nº 0000/2026',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'Investigado(a) / Réu',
+          assunto: 'Sequestro / Arresto de Bens e Valores',
+          fatos: 'Identificou-se patrimônio incompatível com os rendimentos lícitos declarados, com risco iminente de dilapidação.',
+          fundamentacao: 'Nos termos dos arts. 125 e seguintes do CPP, impõe-se o bloqueio cautelar para garantir futura reparação do dano.',
+          pedidos: 'Requer-se o bloqueio de ativos via SISBAJUD, restrição RENAJUD e averbação de indisponibilidade.'
+        }
+      },
+      {
+        id: 'mpf-parecer-hc', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Manifestação em Habeas Corpus Federal',
+        legalRef: 'Arts. 647 e seguintes do CPP',
+        summary: 'Parecer da Procuradoria Regional da República ou PRM em ordem de Habeas Corpus.',
+        defaultFields: {
+          enderecamento: 'EGRÉGIO TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO',
+          processo: 'HC nº 0000/2026',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'Paciente / Impetrante',
+          assunto: 'Parecer em Habeas Corpus',
+          fatos: 'O impetrante alega constrangimento ilegal decorrente de prisão preventiva ou trancamento de ação penal federal.',
+          fundamentacao: 'A decisão atacada encontra-se devidamente motivada em dados concretos, inexistindo ilegalidade flagrante.',
+          pedidos: 'O MPF manifesta-se pela denegação da ordem.'
+        }
+      },
+      {
+        id: 'mpf-embargos-declaracao', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Embargos de Declaração Federal',
+        legalRef: 'Art. 1.022 do CPC • Art. 619 do CPP',
+        summary: 'Embargos para sanar omissão, contradição ou prequestionamento de matéria federal/constitucional.',
+        defaultFields: {
+          enderecamento: ORGANS.MPF.juizoPadrao,
+          processo: 'Processo nº 0000/2026',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'Parte Contrária',
+          assunto: 'Embargos de Declaração / Prequestionamento',
+          fatos: 'O julgado deixou de se pronunciar expressamente sobre dispositivo federal invocado tempestivamente.',
+          fundamentacao: 'Os embargos objetivam integrar a decisão e assegurar o prequestionamento exigido pelos Tribunais Superiores.',
+          pedidos: 'Requer-se o acolhimento dos embargos para suprir a omissão apontada.'
+        }
+      },
+      {
+        id: 'mpf-resp-re', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Razões / Contrarrazões de REsp e RE (MPF)',
+        legalRef: 'Arts. 102, III, e 105, III, da CF',
+        summary: 'Interposição ou resposta a Recurso Especial (STJ) e Recurso Extraordinário (STF).',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) DESEMBARGADOR(A) FEDERAL PRESIDENTE DO TRF-3',
+          processo: 'Apelação nº 0000/2026',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'Recorrido(a) / Recorrente',
+          assunto: 'Recurso Especial / Recurso Extraordinário',
+          fatos: 'O acórdão regional contrariou tratado/lei federal e/ou dispositivo constitucional em matéria de repercussão jurídica.',
+          fundamentacao: 'Preenchidos os requisitos de admissibilidade e prequestionamento, impõe-se a revisão pela Corte Superior.',
+          pedidos: 'Requer-se a admissão e remessa do recurso ao STJ/STF.'
+        }
+      },
+      {
+        id: 'mpf-portaria-pic', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Portaria de Instauração de PIC (MPF)',
+        legalRef: 'Resolução CNMP nº 181/2017',
+        summary: 'Abertura formal de Procedimento Investigatório Criminal conduzido diretamente pelo MPF.',
+        defaultFields: {
+          enderecamento: 'PROCURADORIA DA REPÚBLICA NO MUNICÍPIO DE CIDADE DOS ARTISTAS - SP',
+          processo: 'PIC nº 0000/2026',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'A apurar',
+          assunto: 'Portaria de Instauração de PIC',
+          fatos: 'Chegaram ao conhecimento desta Procuradoria notícias de possível ilícito penal federal que exigem apuração preliminar direta.',
+          fundamentacao: 'Nos termos da Resolução CNMP nº 181/2017 e do art. 129 da CF, instaura-se o presente Procedimento Investigatório Criminal.',
+          pedidos: 'Registre-se, autue-se e cumpram-se as diligências iniciais determinadas.'
+        }
+      },
+      {
+        id: 'mpf-despacho-nf', organ: 'MPF', category: 'Tutela Coletiva e Cível',
+        title: 'Despacho em Notícia de Fato / Procedimento Administrativo',
+        legalRef: 'Resolução CNMP nº 174/2017',
+        summary: 'Abertura, prorrogação ou conversão de Notícia de Fato em Procedimento Administrativo.',
+        defaultFields: {
+          enderecamento: 'PROCURADORIA DA REPÚBLICA — CIDADE DOS ARTISTAS - SP',
+          processo: 'NF nº 0000/2026',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'Interessado / Órgão',
+          assunto: 'Despacho em Notícia de Fato',
+          fatos: 'Analisados os documentos iniciais da representação apresentada ao MPF.',
+          fundamentacao: 'Nos termos da Resolução CNMP nº 174/2017, determina-se a instrução complementar ou instauração de PA.',
+          pedidos: 'Expeçam-se as notificações e registre-se no sistema institucional.'
+        }
+      },
+      {
+        id: 'mpf-anpc', organ: 'MPF', category: 'Tutela Coletiva e Cível',
+        title: 'Acordo de Não Persecução Cível (ANPC)',
+        legalRef: 'Art. 17-B da Lei 8.429/1992',
+        summary: 'Instrumento consensual de resolução de ilícitos de improbidade administrativa com ressarcimento.',
+        defaultFields: {
+          enderecamento: ORGANS.MPF.juizoPadrao,
+          processo: 'ACP / IC nº 0000/2026',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'Compromissário(a)',
+          assunto: 'Acordo de Não Persecução Cível (ANPC)',
+          fatos: 'As partes negociaram solução consensual apta a assegurar o integral ressarcimento ao erário e a prevenção de novos ilícitos.',
+          fundamentacao: 'Nos termos do art. 17-B da Lei de Improbidade Administrativa, o acordo atende ao interesse público e à efetividade sancionadora.',
+          pedidos: 'Requer-se a homologação judicial do presente ANPC.'
+        }
+      },
+      {
+        id: 'mpf-execucao-tac', organ: 'MPF', category: 'Tutela Coletiva e Cível',
+        title: 'Execução de Título Extrajudicial (TAC Descumprido)',
+        legalRef: 'Art. 5º, §6º, da Lei 7.347/1985',
+        summary: 'Cobrança judicial forçada de multa e obrigações previstas em Termo de Ajustamento de Conduta.',
+        defaultFields: {
+          enderecamento: ORGANS.MPF.juizoPadrao,
+          processo: 'Execução nº 0000/2026',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'Executado(a)',
+          assunto: 'Execução de Termo de Ajustamento de Conduta',
+          fatos: 'O executado deixou de cumprir as obrigações assumidas no TAC firmado perante o MPF dentro do prazo estipulado.',
+          fundamentacao: 'O TAC possui eficácia de título executivo extrajudicial, autorizando execução imediata das obrigações e multas cominatórias.',
+          pedidos: 'Requer-se a citação para cumprimento da obrigação e pagamento da multa atualizada.'
+        }
+      },
+      {
+        id: 'mpf-acao-popular', organ: 'MPF', category: 'Tutela Coletiva e Cível',
+        title: 'Manifestação em Ação Popular Federal',
+        legalRef: 'Lei 4.717/1965',
+        summary: 'Intervenção do MPF em defesa do patrimônio público, moralidade administrativa ou meio ambiente.',
+        defaultFields: {
+          enderecamento: ORGANS.MPF.juizoPadrao,
+          processo: 'Ação Popular nº 0000/2026',
+          autor: 'Ministério Público Federal (Custos Legis)',
+          partePassiva: 'Autor Popular e Réus',
+          assunto: 'Parecer em Ação Popular',
+          fatos: 'O autor popular pleiteia a anulação de ato lesivo ao patrimônio da União.',
+          fundamentacao: 'Nos termos do art. 6º, §4º, da Lei nº 4.717/1965, o Ministério Público zela pela regularidade processual e defesa do erário.',
+          pedidos: 'Opina-se pelo prosseguimento/julgamento nos termos expostos.'
+        }
+      },
+      {
+        id: 'mpf-arquivamento-ic', organ: 'MPF', category: 'Tutela Coletiva e Cível',
+        title: 'Promoção de Arquivamento de ICF (CCR)',
+        legalRef: 'Art. 62, IV, LC 75/1993',
+        summary: 'Encerramento de Inquérito Civil Federal com remessa à Câmara de Coordenação e Revisão.',
+        defaultFields: {
+          enderecamento: 'CÂMARA DE COORDENAÇÃO E REVISÃO DO MINISTÉRIO PÚBLICO FEDERAL',
+          processo: 'ICF nº 0000/2026',
+          autor: 'Procuradoria da República — Cidade dos Artistas - SP',
+          partePassiva: 'Interessado / Órgão',
+          assunto: 'Arquivamento de Inquérito Civil Federal',
+          fatos: 'Após instrução completa, não foram verificadas irregularidades pendentes de tutela judicial federal.',
+          fundamentacao: 'Submete-se o arquivamento à homologação da Câmara de Coordenação e Revisão competente (LC 75/1993).',
+          pedidos: 'Encaminhem-se os autos à CCR para revisão e homologação.'
+        }
+      },
+      {
+        id: 'mpf-termo-declaracoes', organ: 'MPF', category: 'Tutela Coletiva e Cível',
+        title: 'Termo de Declarações / Oitiva (MPF)',
+        legalRef: 'LC 75/1993 • Art. 8º',
+        summary: 'Registro de depoimento colhido em procedimento investigatório ou civil federal.',
+        defaultFields: {
+          enderecamento: 'PROCURADORIA DA REPÚBLICA NO MUNICÍPIO DE CIDADE DOS ARTISTAS - SP',
+          processo: 'PIC / ICF nº 0000/2026',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'Declarante',
+          assunto: 'Termo de Oitiva / Declarações',
+          fatos: 'Foi realizada a oitiva do declarante qualificado nos autos, registrando-se fielmente seu relato.',
+          fundamentacao: 'Colhido no exercício das atribuições legais do art. 8º da LC nº 75/1993.',
+          pedidos: 'Junte-se ao procedimento para análise.'
+        }
+      },
+      {
+        id: 'mpf-cooperacao-mlat', organ: 'MPF', category: 'Criminal Federal',
+        title: 'Pedido de Cooperação Jurídica Internacional (MLAT)',
+        legalRef: 'Decreto / Tratados Internacionais de Cooperação Penal',
+        summary: 'Solicitação de provas, extradição ou bloqueio de ativos no exterior via DRCI/MPF.',
+        defaultFields: {
+          enderecamento: 'SECRETARIA DE COOPERAÇÃO INTERNACIONAL (SCI/PGR) / AUTORIDADE CENTRAL',
+          processo: 'IPL / PIC nº 0000/2026',
+          autor: 'Ministério Público Federal',
+          partePassiva: 'Investigado(a) / Conta no Exterior',
+          assunto: 'Pedido de Auxílio Jurídico Direto Internacional',
+          fatos: 'As investigações identificaram indícios de movimentação financeira e provas situadas em jurisdição estrangeira.',
+          fundamentacao: 'Com fulcro nos tratados bilaterais e convenções internacionais ratificadas pelo Brasil, requer-se o envio do pedido.',
+          pedidos: 'Solicita-se a tramitação do auxílio jurídico junto ao Estado requerido para obtenção das provas listadas.'
+        }
+      },
+      // === NOVOS MODELOS COMPLETOS — PGR ===
+      {
+        id: 'pgr-tutela-urgencia', organ: 'PGR', category: 'Controle de Constitucionalidade (STF)',
+        title: 'Pedido de Medida Cautelar / Tutela Provisória Originária (STF)',
+        legalRef: 'Art. 10 da Lei 9.868/1999 • Art. 300 CPC',
+        summary: 'Requerimento urgente de suspensão liminar de norma ou ato inconstitucional perante o STF.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'ADI / ADPF nº 0000',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Autoridade / Órgão Requerido',
+          assunto: 'Pedido de Medida Cautelar Originária',
+          fatos: 'A vigência imediata da norma impugnada gera risco de dano irreparável à ordem constitucional e aos direitos fundamentais.',
+          fundamentacao: 'Presentes o fumus boni iuris e o periculum in mora exigidos pela Lei nº 9.868/1999.',
+          pedidos: 'Requer-se a concessão imediata de medida cautelar ad referendum do Plenário.'
+        }
+      },
+      {
+        id: 'pgr-busca-stf', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Pedido de Busca e Apreensão Originária (STF)',
+        legalRef: 'Art. 240 CPP • RISTF',
+        summary: 'Requerimento sigiloso de busca domiciliar ou em gabinete envolvendo autoridade com foro no STF.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'Pet / Inq Sigiloso nº 0000/DF',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Autoridade / Alvo(s) Investigado(s)',
+          assunto: 'Busca e Apreensão em Inquérito Originário',
+          fatos: 'Elementos colhidos no inquérito indicam necessidade urgente de coleta de documentos e mídias digitais.',
+          fundamentacao: 'Atendidos os pressupostos constitucionais e processuais penais sob supervisão judicial da Suprema Corte.',
+          pedidos: 'Requer-se o deferimento da expedição dos mandados com apoio da Polícia Federal.'
+        }
+      },
+      {
+        id: 'pgr-sigilo-stf', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Pedido de Quebra de Sigilo Originária (STF)',
+        legalRef: 'LC 105/2001 • Lei 9.296/1996',
+        summary: 'Afastamento judicial de sigilos bancário, fiscal ou telemático em investigação originária.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'Inq nº 0000/DF',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Investigado(a)',
+          assunto: 'Afastamento de Sigilo em Competência Originária',
+          fatos: 'A apuração de indícios de crime funcional exige acesso aos dados financeiros e de comunicação pertinentes.',
+          fundamentacao: 'Autorização judicial estritamente proporcional nos termos da jurisprudência consolidada do STF.',
+          pedidos: 'Requer-se o deferimento do afastamento dos sigilos indicados.'
+        }
+      },
+      {
+        id: 'pgr-parecer-aco', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Parecer em Ação Cível Originária (ACO)',
+        legalRef: 'Art. 102, I, "f", da CF',
+        summary: 'Manifestação do PGR em conflito federativo entre União e Estados ou entre Estados-membros.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'ACO nº 0000',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Entes Federativos em Litígio',
+          assunto: 'Parecer em Ação Cível Originária',
+          fatos: 'Cuida-se de conflito capaz de comprometer o equilíbrio do pacto federativo.',
+          fundamentacao: 'A análise técnica examina a repartição constitucional de competências e receitas entre os entes envolvidos.',
+          pedidos: 'O Ministério Público Federal opina pela solução do conflito nos termos expostos.'
+        }
+      },
+      {
+        id: 'pgr-parecer-ms', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Parecer em Mandado de Segurança Originário (MS)',
+        legalRef: 'Art. 102, I, "d", da CF • Lei 12.016/2009',
+        summary: 'Manifestação da PGR em Mandado de Segurança contra ato de autoridade sujeita ao STF/STJ.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'MS nº 0000',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Impetrante / Autoridade Coatora',
+          assunto: 'Parecer em Mandado de Segurança Originário',
+          fatos: 'Impetrou-se mandado de segurança alegando ofensa a direito líquido e certo por ato administrativo superior.',
+          fundamentacao: 'Verifica-se a presença ou ausência de prova pré-constituída e de ilegalidade manifesta.',
+          pedidos: 'Opina-se pela concessão/denegação da segurança.'
+        }
+      },
+      {
+        id: 'pgr-parecer-mi', organ: 'PGR', category: 'Controle de Constitucionalidade (STF)',
+        title: 'Parecer em Mandado de Injunção (MI)',
+        legalRef: 'Art. 5º, LXXI, da CF • Lei 13.300/2016',
+        summary: 'Manifestação sobre ausência de norma regulamentadora que inviabilize direito constitucional.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'MI nº 0000',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Órgão Legislativo / Executivo',
+          assunto: 'Parecer em Mandado de Injunção',
+          fatos: 'O impetrante aponta mora legislativa que impede o exercício pleno de garantia prevista na Constituição.',
+          fundamentacao: 'À luz da Lei nº 13.300/2016, avalia-se a omissão inconstitucional e a solução concretizadora aplicável.',
+          pedidos: 'Opina-se pelo reconhecimento da mora e fixação de prazo razoável.'
+        }
+      },
+      {
+        id: 'pgr-parecer-ar', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Parecer em Ação Rescisória (AR)',
+        legalRef: 'Art. 966 do CPC',
+        summary: 'Manifestação ministerial em pedido de rescisão de acórdão transitado em julgado.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'AR nº 0000',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Autor / Réu da Rescisória',
+          assunto: 'Parecer em Ação Rescisória',
+          fatos: 'A ação busca desconstituir decisão de mérito transitada em julgado com fundamento em violação manifesta de norma jurídica.',
+          fundamentacao: 'Analisa-se a decadência bienal e o efetivo cabimento das hipóteses taxativas do art. 966 do CPC.',
+          pedidos: 'Opina-se pela procedência/improcedência do pedido rescisório.'
+        }
+      },
+      {
+        id: 'pgr-idc', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Incidente de Deslocamento de Competência (IDC)',
+        legalRef: 'Art. 109, §5º, da CF',
+        summary: 'Pedido ao STJ para federalização de investigação ou processo por grave violação de direitos humanos.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) MINISTRO(A) PRESIDENTE DO SUPERIOR TRIBUNAL DE JUSTIÇA',
+          processo: 'IDC nº 0000/SP',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Estado de São Paulo',
+          assunto: 'Incidente de Deslocamento de Competência',
+          fatos: 'Há grave violação de direitos humanos com risco de responsabilização internacional do Estado brasileiro e falha na apuração local.',
+          fundamentacao: 'Nos termos do art. 109, §5º, da CF, compete exclusivamente ao PGR suscitar o IDC perante o STJ.',
+          pedidos: 'Requer-se o deslocamento da competência para a Justiça Federal.'
+        }
+      },
+      {
+        id: 'pgr-psv', organ: 'PGR', category: 'Controle de Constitucionalidade (STF)',
+        title: 'Parecer em Proposta de Súmula Vinculante (PSV)',
+        legalRef: 'Art. 103-A da CF • Lei 11.417/2006',
+        summary: 'Manifestação institucional sobre edição, revisão ou cancelamento de Súmula Vinculante no STF.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'PSV nº 0000',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Proponente',
+          assunto: 'Parecer em Proposta de Súmula Vinculante',
+          fatos: 'Discute-se a consolidação de enunciado vinculante diante de reiteradas decisões sobre matéria constitucional.',
+          fundamentacao: 'Avalia-se o preenchimento dos requisitos do art. 103-A da Constituição Federal e da Lei nº 11.417/2006.',
+          pedidos: 'Opina-se pela aprovação/rejeição ou ajuste redacional da proposta de enunciado.'
+        }
+      },
+      {
+        id: 'pgr-hde', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Parecer em Homologação de Decisão Estrangeira (STJ)',
+        legalRef: 'Art. 105, I, "i", da CF • RISTJ',
+        summary: 'Análise ministerial sobre validade de sentença estrangeira no território nacional.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) MINISTRO(A) PRESIDENTE DO SUPERIOR TRIBUNAL DE JUSTIÇA',
+          processo: 'HDE nº 0000',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Requerente / Requerido(a)',
+          assunto: 'Parecer em Homologação de Sentença Estrangeira',
+          fatos: 'Submete-se decisão judicial estrangeira à verificação de autenticidade, citação válida e ausência de ofensa à ordem pública.',
+          fundamentacao: 'Satisfeitos os requisitos formais do art. 963 do CPC e do RISTJ, é cabível a homologação.',
+          pedidos: 'Opina-se pelo deferimento/indeferimento do pedido.'
+        }
+      },
+      {
+        id: 'pgr-suspeicao', organ: 'PGR', category: 'Penal Originário e Tribunais Superiores',
+        title: 'Arguição de Suspeição / Impedimento (STF / STJ)',
+        legalRef: 'Arts. 144 e 145 do CPC • Arts. 252 e 254 do CPP',
+        summary: 'Incidente processual para garantia de imparcialidade nos Tribunais Superiores.',
+        defaultFields: {
+          enderecamento: ORGANS.PGR.juizoPadrao,
+          processo: 'AS / AI nº 0000',
+          autor: 'Procurador(a)-Geral da República',
+          partePassiva: 'Excepto(a)',
+          assunto: 'Arguição de Suspeição ou Impedimento',
+          fatos: 'Identificaram-se circunstâncias objetivas aptas a comprometer a necessária imparcialidade no julgamento do feito.',
+          fundamentacao: 'A garantia do juiz natural e imparcial é corolário do devido processo legal constitucional.',
+          pedidos: 'Requer-se o reconhecimento do impedimento/suspeição e redistribuição do processo.'
+        }
+      },
+      {
+        id: 'pgr-nota-tecnica', organ: 'PGR', category: 'Controle de Constitucionalidade (STF)',
+        title: 'Nota Técnica Institucional (PGR)',
+        legalRef: 'LC 75/1993 • Atuação Institucional',
+        summary: 'Documento técnico de posicionamento do Ministério Público perante o Congresso ou Poder Executivo.',
+        defaultFields: {
+          enderecamento: 'AO CONGRESSO NACIONAL / AUTORIDADES COMPETENTES',
+          processo: 'NT nº 0000/2026',
+          autor: 'Procuradoria-Geral da República',
+          partePassiva: 'Projeto de Lei / Ato Normativo em Debate',
+          assunto: 'Nota Técnica sobre Projeto Legislativo',
+          fatos: 'Submete-se à apreciação técnica a conformidade constitucional e os impactos institucionais da proposição normativa.',
+          fundamentacao: 'A atuação preventiva do Ministério Público contribui para a segurança jurídica e tutela dos direitos fundamentais.',
+          pedidos: 'Recomenda-se a acolhida das ponderações técnicas apresentadas.'
+        }
+      },
+      // === PRODECON — DEFESA DO CONSUMIDOR (20 MODELOS COMPLETOS) ===
+      {
+        id: 'prodecon-reclamacao', organ: 'PRODECON', category: 'Atendimento e Fiscalização',
+        title: 'Termo de Reclamação / Notícia de Fato do Consumidor',
+        legalRef: 'Lei 8.078/1990 (CDC) • Decreto 2.181/1997',
+        summary: 'Registro inicial de demanda apresentada por consumidor lesado perante o PRODECON.',
+        defaultFields: {
+          enderecamento: ORGANS.PRODECON.unidade,
+          processo: 'REC nº 0000/2026',
+          autor: 'Consumidor(a) Reclamante',
+          partePassiva: 'Fornecedor / Empresa Reclamada',
+          assunto: 'Registro de Reclamação de Consumo',
+          fatos: 'O consumidor relata vício de produto/serviço, cobrança indevida ou descumprimento de oferta pelo fornecedor.',
+          fundamentacao: 'Nos termos dos arts. 6º, 18, 20 e 35 do Código de Defesa do Consumidor, cabe intervenção administrativa para solução do litígio.',
+          pedidos: 'Requer-se a notificação do fornecedor para apresentação de resposta e proposta de solução.'
+        }
+      },
+      {
+        id: 'prodecon-notificacao', organ: 'PRODECON', category: 'Atendimento e Fiscalização',
+        title: 'Notificação ao Fornecedor para Esclarecimentos (10 dias)',
+        legalRef: 'Art. 55, §4º, do CDC • Decreto 2.181/1997',
+        summary: 'Intimação formal para empresa apresentar defesa, documentos e solução em prazo legal.',
+        defaultFields: {
+          enderecamento: 'ILUSTRÍSSIMO(A) REPRESENTANTE LEGAL DA EMPRESA RECLAMADA',
+          processo: 'FA / PA nº 0000/2026',
+          autor: 'PRODECON — Cidade dos Artistas - SP',
+          partePassiva: 'Fornecedor Notificado',
+          assunto: 'Notificação para Prestação de Esclarecimentos',
+          fatos: 'Tramita neste órgão reclamação relatando suposta violação às normas de proteção e defesa do consumidor.',
+          fundamentacao: 'A recusa injustificada ou omissão sujeita o fornecedor às sanções administrativas previstas no CDC e no Decreto nº 2.181/1997.',
+          pedidos: 'Fica V. Sª notificada a apresentar resposta escrita e documentos comprobatórios no prazo de 10 dias úteis.'
+        }
+      },
+      {
+        id: 'prodecon-auto-infracao', organ: 'PRODECON', category: 'Atendimento e Fiscalização',
+        title: 'Auto de Infração Administrativo (CDC)',
+        legalRef: 'Arts. 55 e 56 do CDC • Art. 35 do Decreto 2.181/1997',
+        summary: 'Lavratura formal de infração consumerista constatada em fiscalização ou processo.',
+        defaultFields: {
+          enderecamento: 'PRODECON — FISCALIZAÇÃO E CONTROLE CONSUMERISTA',
+          processo: 'AI nº 0000/2026',
+          autor: 'Agente Fiscal / PRODECON',
+          partePassiva: 'Estabelecimento Autuado',
+          assunto: 'Auto de Infração às Normas do CDC',
+          fatos: 'Durante fiscalização, constatou-se prática infrativa (ausência de preço, produto vencido, publicidade enganosa ou cláusula abusiva).',
+          fundamentacao: 'A conduta viola os dispositivos do Código de Defesa do Consumidor, sujeitando o infrator às penalidades do art. 56.',
+          pedidos: 'Fica concedido o prazo legal de 10 dias para apresentação de impugnação/defesa administrativa.'
+        }
+      },
+      {
+        id: 'prodecon-termo-fiscalizacao', organ: 'PRODECON', category: 'Atendimento e Fiscalização',
+        title: 'Termo de Fiscalização e Constatação In Loco',
+        legalRef: 'Decreto 2.181/1997',
+        summary: 'Relatório oficial de vistoria realizada em estabelecimento comercial de Cidade dos Artistas.',
+        defaultFields: {
+          enderecamento: 'PRODECON — CIDADE DOS ARTISTAS - SP',
+          processo: 'TF nº 0000/2026',
+          autor: 'Equipe de Fiscalização PRODECON',
+          partePassiva: 'Estabelecimento Fiscalizado',
+          assunto: 'Auto de Constatação / Vistoria',
+          fatos: 'Em diligência presencial realizada na data de hoje, foram verificadas as condições de oferta, precificação, validade e atendimento.',
+          fundamentacao: 'Lavrado no exercício do poder de polícia administrativa de proteção ao consumidor.',
+          pedidos: 'Junte-se ao processo para adoção das providências cabíveis.'
+        }
+      },
+      {
+        id: 'prodecon-oficio-laudo', organ: 'PRODECON', category: 'Atendimento e Fiscalização',
+        title: 'Ofício Requisitório de Laudo / Vigilância / Inmetro',
+        legalRef: 'Art. 55 do CDC',
+        summary: 'Solicitação de apoio técnico ou laudo pericial a órgãos sanitários, metrologia ou segurança.',
+        defaultFields: {
+          enderecamento: 'AOS ÓRGÃOS DE VIGILÂNCIA SANITÁRIA / INMETRO / PROCON',
+          processo: 'PA nº 0000/2026',
+          autor: 'PRODECON — Cidade dos Artistas - SP',
+          partePassiva: 'Fornecedor Investigado',
+          assunto: 'Requisição de Vistoria / Laudo Técnico',
+          fatos: 'No curso de apuração de suposto risco à saúde ou segurança do consumidor, faz-se necessária avaliação técnica especializada.',
+          fundamentacao: 'Com fundamento na cooperação institucional prevista no Sistema Nacional de Defesa do Consumidor.',
+          pedidos: 'Solicita-se a realização de exame técnico e envio do respectivo laudo no prazo de 15 dias.'
+        }
+      },
+      {
+        id: 'prodecon-instauracao-pa', organ: 'PRODECON', category: 'Processo Administrativo Sancionador',
+        title: 'Despacho de Instauração de Processo Administrativo',
+        legalRef: 'Art. 33 do Decreto 2.181/1997',
+        summary: 'Abertura formal de processo sancionador após indícios de prática abusiva ou lesão coletiva.',
+        defaultFields: {
+          enderecamento: 'PRODECON — COORDENAÇÃO ADMINISTRATIVA',
+          processo: 'PAS nº 0000/2026',
+          autor: 'PRODECON — Cidade dos Artistas - SP',
+          partePassiva: 'Fornecedor Representado',
+          assunto: 'Instauração de Processo Administrativo Sancionador',
+          fatos: 'Os elementos reunidos na fase preliminar demonstram indícios relevantes de infração à ordem consumerista.',
+          fundamentacao: 'Nos termos do Decreto nº 2.181/1997, instaura-se o PAS assegurando ampla defesa e contraditório.',
+          pedidos: 'Autue-se, notifique-se o fornecedor para defesa e junte-se a certidão de antecedentes.'
+        }
+      },
+      {
+        id: 'prodecon-audiencia-conciliacao', organ: 'PRODECON', category: 'Processo Administrativo Sancionador',
+        title: 'Termo de Audiência de Conciliação / Mediação',
+        legalRef: 'Art. 4º, V, do CDC',
+        summary: 'Ata de tentativa consensual entre consumidor e fornecedor com registro de acordo ou recusa.',
+        defaultFields: {
+          enderecamento: 'PRODECON — SALA DE CONCILIAÇÃO',
+          processo: 'FA / REC nº 0000/2026',
+          autor: 'Consumidor(a)',
+          partePassiva: 'Fornecedor Representado',
+          assunto: 'Ata de Audiência de Conciliação',
+          fatos: 'Compareceram as partes devidamente identificadas para tratativa conciliatória referente à demanda de consumo.',
+          fundamentacao: 'A resolução consensual promove celeridade e efetividade na reparação dos direitos consumeristas.',
+          pedidos: 'Registra-se o resultado da audiência (acordo firmado com prazo de cumprimento / infrutífera, prosseguindo o feito).'
+        }
+      },
+      {
+        id: 'prodecon-tac', organ: 'PRODECON', category: 'Processo Administrativo Sancionador',
+        title: 'Termo de Ajustamento de Conduta (TAC Consumerista)',
+        legalRef: 'Art. 5º, §6º, da Lei 7.347/1985 • CDC',
+        summary: 'Compromisso formal do fornecedor para cessar práticas abusivas e indenizar danos coletivos.',
+        defaultFields: {
+          enderecamento: 'PRODECON / PROMOTORIA DE DEFESA DO CONSUMIDOR',
+          processo: 'TAC nº 0000/2026',
+          autor: 'PRODECON — Cidade dos Artistas - SP',
+          partePassiva: 'Empresa Compromissária',
+          assunto: 'Termo de Ajustamento de Conduta — Consumo',
+          fatos: 'A empresa compromete-se a adequar integralmente seus contratos, publicidade e atendimento às normas do CDC.',
+          fundamentacao: 'Este instrumento constitui título executivo extrajudicial nos termos da legislação vigente.',
+          pedidos: 'Homologa-se o compromisso sob pena de multa diária em caso de descumprimento.'
+        }
+      },
+      {
+        id: 'prodecon-recomendacao', organ: 'PRODECON', category: 'Processo Administrativo Sancionador',
+        title: 'Recomendação Técnica ao Setor / Fornecedor',
+        legalRef: 'Resolução CNMP nº 164/2017 • CDC',
+        summary: 'Orientação preventiva visando cessar conduta abusiva antes de sanção ou ação judicial.',
+        defaultFields: {
+          enderecamento: 'AOS FORNECEDORES DO SETOR ECONÔMICO EM CIDADE DOS ARTISTAS - SP',
+          processo: 'REC-TEC nº 0000/2026',
+          autor: 'PRODECON — Cidade dos Artistas - SP',
+          partePassiva: 'Fornecedor / Associação Comercial',
+          assunto: 'Recomendação Administrativa Preventiva',
+          fatos: 'Foram identificadas reclamações recorrentes sobre cláusulas ou práticas comerciais incompatíveis com o CDC.',
+          fundamentacao: 'A recomendação busca promover conformidade voluntária e evitar medidas judiciais sancionadoras.',
+          pedidos: 'Recomenda-se a adequação imediata das práticas comerciais e envio de comprovante em 15 dias.'
+        }
+      },
+      {
+        id: 'prodecon-decisao-multa', organ: 'PRODECON', category: 'Processo Administrativo Sancionador',
+        title: 'Decisão Administrativa de Aplicação de Multa',
+        legalRef: 'Art. 57 do CDC • Arts. 24 a 28 do Decreto 2.181/1997',
+        summary: 'Julgamento administrativo impondo multa proporcional à gravidade, vantagem auferida e porte econômico.',
+        defaultFields: {
+          enderecamento: 'PRODECON — GABINETE DA COORDENAÇÃO',
+          processo: 'PAS nº 0000/2026',
+          autor: 'PRODECON — Cidade dos Artistas - SP',
+          partePassiva: 'Fornecedor Infrator',
+          assunto: 'Decisão Administrativa — Aplicação de Penalidade',
+          fatos: 'Restou comprovada a prática infrativa descrita no Auto de Infração, sem justificativa apta a afastar a responsabilidade objetiva.',
+          fundamentacao: 'A dosimetria da multa observa os critérios do art. 57 do CDC: gravidade da infração, vantagem auferida e condição econômica.',
+          pedidos: 'Aplica-se multa administrativa, intimando-se o infrator para pagamento ou interposição de recurso em 10 dias.'
+        }
+      },
+      {
+        id: 'prodecon-recurso-adm', organ: 'PRODECON', category: 'Processo Administrativo Sancionador',
+        title: 'Decisão / Contrarrazões em Recurso Administrativo',
+        legalRef: 'Decreto 2.181/1997 • Lei do Processo Administrativo',
+        summary: 'Análise de recurso administrativo interposto por empresa autuada pelo PRODECON.',
+        defaultFields: {
+          enderecamento: 'PRODECON — INSTÂNCIA RECURSAL',
+          processo: 'PAS nº 0000/2026',
+          autor: 'PRODECON — Cidade dos Artistas - SP',
+          partePassiva: 'Empresa Recorrente',
+          assunto: 'Julgamento de Recurso Administrativo',
+          fatos: 'A empresa recorre da multa administrativa alegando nulidade formal ou excesso na dosimetria.',
+          fundamentacao: 'Todos os atos observaram o devido processo legal e a proporcionalidade prevista no art. 57 do CDC.',
+          pedidos: 'Mantém-se/reforma-se a decisão recorrida nos termos fundamentados.'
+        }
+      },
+      {
+        id: 'prodecon-parecer-abusividade', organ: 'PRODECON', category: 'Processo Administrativo Sancionador',
+        title: 'Parecer Técnico de Abusividade Contratual',
+        legalRef: 'Art. 51 do CDC',
+        summary: 'Nota técnica declarando nulidade de pleno direito de cláusulas abusivas em contratos de adesão.',
+        defaultFields: {
+          enderecamento: 'PRODECON — ASSESSORIA JURÍDICA DE CONSUMO',
+          processo: 'PA nº 0000/2026',
+          autor: 'PRODECON — Cidade dos Artistas - SP',
+          partePassiva: 'Fornecedor Investigado',
+          assunto: 'Parecer sobre Cláusulas Contratuais Abusivas',
+          fatos: 'Foram examinados os contratos de adesão utilizados pelo fornecedor em Cidade dos Artistas - SP.',
+          fundamentacao: 'Identificaram-se cláusulas que colocam o consumidor em desvantagem exagerada, nulas de pleno direito (art. 51, IV, CDC).',
+          pedidos: 'Recomenda-se a revisão contratual imediata e instauração das medidas coletivas cabíveis.'
+        }
+      },
+      {
+        id: 'prodecon-alerta-recall', organ: 'PRODECON', category: 'Atendimento e Fiscalização',
+        title: 'Nota Pública / Alerta de Recall ou Risco à Saúde',
+        legalRef: 'Art. 10 do CDC • Portaria MJ nº 618/2019',
+        summary: 'Comunicado público urgente alertando consumidores sobre produto ou serviço perigoso.',
+        defaultFields: {
+          enderecamento: 'COMUNICADO PÚBLICO — CONSUMIDORES DE CIDADE DOS ARTISTAS - SP',
+          processo: 'ALERTA nº 0000/2026',
+          autor: 'PRODECON — Cidade dos Artistas - SP',
+          partePassiva: 'Fabricante / Fornecedor',
+          assunto: 'Alerta Público de Segurança / Recall',
+          fatos: 'Identificou-se potencial risco à saúde ou segurança dos consumidores na utilização do produto/serviço especificado.',
+          fundamentacao: 'Conforme o art. 10 do CDC, é direito básico a proteção da vida, saúde e segurança contra riscos nocivos.',
+          pedidos: 'Orienta-se a suspensão imediata do uso e contato com os canais oficiais do fornecedor para reparo ou substituição.'
+        }
+      },
+      {
+        id: 'prodecon-arquivamento', organ: 'PRODECON', category: 'Processo Administrativo Sancionador',
+        title: 'Despacho de Arquivamento Fundamentado (PRODECON)',
+        legalRef: 'Decreto 2.181/1997',
+        summary: 'Encerramento de reclamação resolvida ou sem indícios de infração ao Código de Defesa do Consumidor.',
+        defaultFields: {
+          enderecamento: 'PRODECON — CIDADE DOS ARTISTAS - SP',
+          processo: 'FA / PAS nº 0000/2026',
+          autor: 'PRODECON — Cidade dos Artistas - SP',
+          partePassiva: 'Reclamante / Fornecedor',
+          assunto: 'Arquivamento de Procedimento',
+          fatos: 'Verificou-se o integral atendimento da demanda consumerista ou a inexistência de infração comprovada.',
+          fundamentacao: 'Esgotada a finalidade administrativa do procedimento, impõe-se o arquivamento.',
+          pedidos: 'Cientifiquem-se as partes e arquivem-se os autos.'
+        }
+      },
+      {
+        id: 'prodecon-acp', organ: 'PRODECON', category: 'Atuação Judicial Coletiva',
+        title: 'Ação Civil Pública de Defesa do Consumidor (ACP)',
+        legalRef: 'Lei 7.347/1985 • Arts. 81 e 82 do CDC',
+        summary: 'Ação judicial para reparação de danos coletivos e cessação de práticas abusivas em massa.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) JUIZ(A) DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP',
+          processo: 'ACP nº 0000/2026',
+          autor: 'Ministério Público / PRODECON',
+          partePassiva: 'Empresa Ré',
+          assunto: 'Ação Civil Pública — Defesa do Consumidor',
+          fatos: 'Prática reiterada da empresa ré vem lesando centenas de consumidores locais em desacordo com o CDC.',
+          fundamentacao: 'Os interesses difusos e coletivos dos consumidores legitimam a tutela coletiva prevista nos arts. 81 e seguintes do CDC.',
+          pedidos: 'Requer-se a condenação à obrigação de fazer/não fazer, dano moral coletivo e restituição em dobro dos valores cobrados indevidamente.'
+        }
+      },
+      {
+        id: 'prodecon-coletiva-homogeneos', organ: 'PRODECON', category: 'Atuação Judicial Coletiva',
+        title: 'Ação Coletiva — Direitos Individuais Homogêneos',
+        legalRef: 'Arts. 91 a 100 do CDC',
+        summary: 'Ação voltada à reparação de prejuízos decorrentes de origem comum a múltiplos consumidores.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) JUIZ(A) DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP',
+          processo: 'Ação Coletiva nº 0000/2026',
+          autor: 'Ministério Público / PRODECON',
+          partePassiva: 'Fornecedor / Concessionária',
+          assunto: 'Tutela de Interesses Individuais Homogêneos',
+          fatos: 'Um grupo determinável de consumidores sofreu prejuízos idênticos causados por falha sistêmica do fornecedor.',
+          fundamentacao: 'A sentença genérica prevista no art. 95 do CDC permite a reparação integral sem pulverização de litígios.',
+          pedidos: 'Requer-se a condenação genérica ao ressarcimento individual de cada consumidor lesado.'
+        }
+      },
+      {
+        id: 'prodecon-tutela-cobranca', organ: 'PRODECON', category: 'Atuação Judicial Coletiva',
+        title: 'Tutela de Urgência — Suspensão de Cobrança Abusiva',
+        legalRef: 'Art. 300 do CPC • Art. 84, §3º, do CDC',
+        summary: 'Pedido liminar para suspender cobranças, cortes de serviço ou negativações indevidas em massa.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) JUIZ(A) DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP',
+          processo: 'ACP / Tutela nº 0000/2026',
+          autor: 'Ministério Público / PRODECON',
+          partePassiva: 'Empresa / Concessionária',
+          assunto: 'Tutela de Urgência para Suspensão de Cobrança',
+          fatos: 'Consumidores estão sofrendo ameaça iminente de negativação ou corte de serviço essencial por cobrança manifestamente indevida.',
+          fundamentacao: 'Presentes a probabilidade do direito e o perigo de dano irreparável (art. 84, §3º, CDC).',
+          pedidos: 'Requer-se liminar inaudita altera parte para imediata suspensão das cobranças e retirada de restrições cadastrais.'
+        }
+      },
+      {
+        id: 'prodecon-retirada-produto', organ: 'PRODECON', category: 'Atuação Judicial Coletiva',
+        title: 'Medida Cautelar de Retirada de Produto Impróprio',
+        legalRef: 'Arts. 18, §6º, e 84 do CDC',
+        summary: 'Ordem judicial de recolhimento imediato de produto impróprio ou perigoso ao consumo.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) JUIZ(A) DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP',
+          processo: 'Cautelar nº 0000/2026',
+          autor: 'Ministério Público / PRODECON',
+          partePassiva: 'Fabricante / Distribuidor',
+          assunto: 'Retirada Imediata de Produto do Mercado',
+          fatos: 'Laudos técnicos apontam que o lote comercializado apresenta riscos graves à saúde dos consumidores.',
+          fundamentacao: 'Impõe-se a imediata interrupção da comercialização para resguardar a incolumidade pública.',
+          pedidos: 'Requer-se ordem de recolhimento integral do lote sob pena de multa diária.'
+        }
+      },
+      {
+        id: 'prodecon-divida-ativa', organ: 'PRODECON', category: 'Processo Administrativo Sancionador',
+        title: 'Encaminhamento para Inscrição em Dívida Ativa',
+        legalRef: 'Lei 6.830/1980 • Decreto 2.181/1997',
+        summary: 'Remessa de multa administrativa definitiva e não paga à Fazenda Pública para execução fiscal.',
+        defaultFields: {
+          enderecamento: 'PROCURADORIA DA FAZENDA PÚBLICA DE CIDADE DOS ARTISTAS - SP',
+          processo: 'PAS nº 0000/2026',
+          autor: 'PRODECON — Cidade dos Artistas - SP',
+          partePassiva: 'Devedor / Empresa Autuada',
+          assunto: 'Inscrição em Dívida Ativa (Multa CDC)',
+          fatos: 'Decorrido o prazo legal após trânsito em julgado administrativo sem pagamento da multa aplicada.',
+          fundamentacao: 'A multa administrativa definitiva constitui crédito público apto à inscrição e cobrança pela Lei de Execuções Fiscais.',
+          pedidos: 'Encaminha-se o expediente para inscrição em Dívida Ativa e cobrança judicial.'
+        }
+      },
+      {
+        id: 'prodecon-transito-julgado', organ: 'PRODECON', category: 'Processo Administrativo Sancionador',
+        title: 'Certidão de Trânsito em Julgado Administrativo',
+        legalRef: 'Decreto 2.181/1997',
+        summary: 'Certificação formal de esgotamento dos prazos recursais em processo sancionador.',
+        defaultFields: {
+          enderecamento: 'PRODECON — SECRETARIA ADMINISTRATIVA',
+          processo: 'PAS nº 0000/2026',
+          autor: 'Secretaria do PRODECON',
+          partePassiva: 'Empresa Autuada',
+          assunto: 'Certidão de Trânsito em Julgado',
+          fatos: 'Certifica-se que a decisão administrativa transitou em julgado por ausência de recurso tempestivo ou decisão final irrecorrível.',
+          fundamentacao: 'Expedida nos termos do procedimento administrativo consumerista vigente.',
+          pedidos: 'Encaminhem-se os autos para cumprimento da penalidade ou inscrição em dívida ativa.'
+        }
       }
     ];
 
@@ -1907,6 +2929,9 @@
     };
 
     const DEFAULT_ROLES = [
+      { id: 'r-prodecon-prom', name: 'Promotor(a) de Defesa do Consumidor', organ: 'PRODECON' },
+      { id: 'r-prodecon-coord', name: 'Coordenador(a) do PRODECON', organ: 'PRODECON' },
+      { id: 'r-prodecon-ass', name: 'Assessor(a) Jurídico do Consumidor', organ: 'PRODECON' },
       { id: 'r-pgj', name: 'Procurador-Geral de Justiça', organ: 'MPSP' },
       { id: 'r-pgr', name: 'Procurador-Geral da República', organ: 'PGR' },
       { id: 'r-subpgr', name: 'Subprocurador-Geral da República', organ: 'PGR' },
@@ -2011,6 +3036,7 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       if (organs.includes('MPSP')) map.MPSP = `${slug}@mpsp.mp.br`;
       if (organs.includes('MPF')) map.MPF = `${slug}@mpf.mp.br`;
       if (organs.includes('PGR')) map.PGR = `${slug}@mpf.mp.br`;
+      if (organs.includes('PRODECON')) map.PRODECON = `${slug}@prodecon.mp.br`;
       return map;
     }
 
@@ -2027,11 +3053,11 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
         name: 'Procurador-Geral',
         role: 'Procurador-Geral da República',
         realEmail: ADMIN_EMAIL,
-        institutionalEmails: { MPSP: 'procurador.geral@mpsp.mp.br', MPF: 'procurador.geral@mpf.mp.br', PGR: 'procurador.geral@mpf.mp.br' },
+        institutionalEmails: { MPSP: 'procurador.geral@mpsp.mp.br', MPF: 'procurador.geral@mpf.mp.br', PGR: 'procurador.geral@mpf.mp.br', PRODECON: 'procurador.geral@prodecon.mp.br' },
         status: 'active',
         isAdmin: true,
         canManageUsers: true,
-        organs: ['MPSP', 'MPF', 'PGR']
+        organs: ['MPSP', 'MPF', 'PGR', 'PRODECON']
       }
     ];
 
@@ -2052,7 +3078,17 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
     }
 
     let state = {
-      users: safeLoad(STORAGE_KEYS.USERS, DEFAULT_USERS),
+      users: (() => {
+        const list = safeLoad(STORAGE_KEYS.USERS, DEFAULT_USERS);
+        list.forEach(u => {
+          if (u.isAdmin && Array.isArray(u.organs) && !u.organs.includes('PRODECON')) {
+            u.organs.push('PRODECON');
+            u.institutionalEmails = u.institutionalEmails || {};
+            if (!u.institutionalEmails.PRODECON) u.institutionalEmails.PRODECON = 'procurador.geral@prodecon.mp.br';
+          }
+        });
+        return list;
+      })(),
       docs: safeLoad(STORAGE_KEYS.DOCS, []),
       emails: safeLoad(STORAGE_KEYS.EMAILS, []),
       roles: safeLoad(STORAGE_KEYS.ROLES, DEFAULT_ROLES),
@@ -2275,11 +3311,11 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
               name: cred.user.displayName || resolvedEmail.split('@')[0],
               role: resolvedEmail === ADMIN_EMAIL ? 'Procurador-Geral da República' : 'Promotor de Justiça',
               realEmail: resolvedEmail,
-              institutionalEmails: generateInstitutionalEmails(resolvedEmail.split('@')[0], resolvedEmail === ADMIN_EMAIL ? ['MPSP', 'MPF', 'PGR'] : ['MPSP']),
+              institutionalEmails: generateInstitutionalEmails(resolvedEmail.split('@')[0], resolvedEmail === ADMIN_EMAIL ? ['MPSP', 'MPF', 'PGR', 'PRODECON'] : ['MPSP']),
               status: 'active',
               isAdmin: resolvedEmail === ADMIN_EMAIL,
               canManageUsers: resolvedEmail === ADMIN_EMAIL,
-              organs: resolvedEmail === ADMIN_EMAIL ? ['MPSP', 'MPF', 'PGR'] : ['MPSP']
+              organs: resolvedEmail === ADMIN_EMAIL ? ['MPSP', 'MPF', 'PGR', 'PRODECON'] : ['MPSP']
             };
             state.users.push(user);
             safeSave(STORAGE_KEYS.USERS, state.users);
@@ -2795,6 +3831,7 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
                 <option value="MPSP" ${existingItem?.organ === 'MPSP' ? 'selected' : ''}>MPSP</option>
                 <option value="MPF" ${existingItem?.organ === 'MPF' ? 'selected' : ''}>MPF</option>
                 <option value="PGR" ${existingItem?.organ === 'PGR' ? 'selected' : ''}>PGR</option>
+                <option value="PRODECON" ${existingItem?.organ === 'PRODECON' ? 'selected' : ''}>PRODECON</option>
               </select>
             </div>
             <div>
@@ -3831,13 +4868,19 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
     // 8. ADMIN PANEL (APPROVAL + MULTI-ORGAN ACCESS + LOGS)
     // =========================================================================
     let _syncingRequests = false;
-    async function syncPendingRequestsFromFirestore(rerender = true) {
-      if (!fbConnected || !fbDb || _syncingRequests) return;
+    async function syncPendingRequestsFromFirestore(rerender = true, verbose = false) {
+      if (!fbConnected || !fbDb) {
+        if (verbose) showToast('Firebase não está conectado nesta sessão.', 'error');
+        return;
+      }
+      if (_syncingRequests) return;
       _syncingRequests = true;
       try {
         const snap = await fbDb.collection('solicitacoes_acesso').get();
         let changed = false;
+        let total = 0;
         snap.forEach(doc => {
+          total++;
           const data = doc.data() || {};
           const email = String(data.realEmail || doc.id || '').trim().toLowerCase();
           if (!email) return;
@@ -3868,8 +4911,11 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
           updateHeaderAndTabs();
           if (rerender && state.activeView === 'admin') renderAdmin(true);
         }
+        if (verbose) {
+          showToast(total > 0 ? `Sincronizado: ${total} solicitação(ões) no Firestore.` : 'Nenhuma solicitação encontrada no Firestore.', total > 0 ? 'success' : 'info');
+        }
       } catch (err) {
-        // Silencioso caso regras do Firestore ainda não liberem leitura de solicitacoes_acesso
+        if (verbose) showToast('Erro ao ler solicitacoes_acesso: ' + (err.code || err.message || 'verifique as Regras do Firestore'), 'error');
       } finally {
         _syncingRequests = false;
       }
@@ -3898,7 +4944,7 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
         }[u.status] || u.status;
 
         const instEmails = uniqueEmailList(u.institutionalEmails);
-        const orgChecks = ['MPSP', 'MPF', 'PGR'].map(oid => {
+        const orgChecks = ['MPSP', 'MPF', 'PGR', 'PRODECON'].map(oid => {
           const checked = u.organs.includes(oid) ? 'checked' : '';
           return `
             <label class="inline-flex items-center gap-1 mr-2 text-xs font-semibold cursor-pointer">
@@ -3927,6 +4973,7 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
               <button type="button" data-edit-user="${u.id}" class="px-2.5 py-1 rounded-md border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold">Editar</button>
               ${u.status !== 'active' ? `<button type="button" data-set-status="${u.id}:active" class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Aprovar</button>` : ''}
               ${u.status === 'pending' ? `<button type="button" data-set-status="${u.id}:rejected" class="px-2.5 py-1 rounded-md border border-red-200 hover:bg-red-50 text-red-700 text-xs font-semibold">Recusar</button>` : ''}
+              ${!u.isAdmin ? `<button type="button" data-del-user="${u.id}" class="px-2.5 py-1 rounded-md border border-red-200 hover:bg-red-50 text-red-700 text-xs font-semibold" title="Excluir registro">Excluir</button>` : ''}
             </td>
           </tr>`;
       }).join('');
@@ -4044,6 +5091,34 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
           if (user) openEditUserModal(user);
         });
       });
+      tbody.querySelectorAll('[data-del-user]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const uid = btn.getAttribute('data-del-user');
+          const target = state.users.find(u => u.id === uid);
+          if (!target || target.isAdmin) return;
+          state.users = state.users.filter(u => u.id !== uid);
+          safeSave(STORAGE_KEYS.USERS, state.users);
+          for (const instEmail of uniqueEmailList(target.institutionalEmails)) {
+            if (state.loginLookup[instEmail] === target.realEmail) delete state.loginLookup[instEmail];
+            delete state.preCadastros[instEmail];
+            if (fbConnected && fbDb) {
+              try {
+                await fbDb.collection('pre_cadastros').doc(instEmail).delete();
+                await fbDb.collection('login_lookup').doc(instEmail).delete();
+              } catch (err) {}
+            }
+          }
+          if (fbConnected && fbDb && target.realEmail) {
+            try { await fbDb.collection('solicitacoes_acesso').doc(target.realEmail.toLowerCase()).delete(); } catch (err) {}
+          }
+          safeSave(STORAGE_KEYS.PRECAD, state.preCadastros);
+          safeSave(STORAGE_KEYS.LOOKUP, state.loginLookup);
+          addLog('ADMIN', 'EXCLUSÃO', `Registro de ${target.name} (${target.realEmail}) removido.`);
+          updateHeaderAndTabs();
+          renderAdmin(true);
+          showToast(`Registro de ${target.name} excluído.`);
+        });
+      });
 
       populateRolesDropdown();
       renderAdminRoles();
@@ -4100,7 +5175,7 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1.5">Órgãos Autorizados</label>
             <div class="flex items-center gap-4">
-              ${['MPSP', 'MPF', 'PGR'].map(oid => `
+              ${['MPSP', 'MPF', 'PGR', 'PRODECON'].map(oid => `
                 <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
                   <input type="checkbox" name="eu-org" value="${oid}" ${user.organs.includes(oid) ? 'checked' : ''} class="accent-slate-900" />
                   <span>${oid}</span>
@@ -4113,13 +5188,13 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
               <button type="button" id="btn-eu-gen-inst" class="text-[11px] font-semibold text-indigo-700 hover:underline">Gerar automático</button>
             </div>
             <div class="space-y-2">
-              ${['MPSP', 'MPF', 'PGR'].map(oid => {
+              ${['MPSP', 'MPF', 'PGR', 'PRODECON'].map(oid => {
                 const currentVal = (user.institutionalEmails && user.institutionalEmails[oid]) || '';
                 const hiddenCls = user.organs.includes(oid) ? '' : 'hidden';
                 return `
                 <div id="eu-inst-row-${oid}" class="flex items-center gap-2 ${hiddenCls}">
                   <span class="w-12 text-[11px] font-bold text-slate-600 shrink-0">${oid}</span>
-                  <input id="eu-inst-${oid}" type="email" value="${esc(currentVal)}" placeholder="${oid === 'MPSP' ? 'nome.sobrenome@mpsp.mp.br' : 'nome.sobrenome@mpf.mp.br'}" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
+                  <input id="eu-inst-${oid}" type="email" value="${esc(currentVal)}" placeholder="${oid === 'MPSP' ? 'nome.sobrenome@mpsp.mp.br' : oid === 'PRODECON' ? 'nome.sobrenome@prodecon.mp.br' : 'nome.sobrenome@mpf.mp.br'}" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
                 </div>`;
               }).join('')}
             </div>
@@ -4148,8 +5223,8 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
       document.getElementById('modal-close-eu').onclick = closeModal;
 
       const syncInstRows = () => {
-        const autoMap = generateInstitutionalEmails(document.getElementById('eu-name').value.trim() || user.name, ['MPSP', 'MPF', 'PGR']);
-        ['MPSP', 'MPF', 'PGR'].forEach(oid => {
+        const autoMap = generateInstitutionalEmails(document.getElementById('eu-name').value.trim() || user.name, ['MPSP', 'MPF', 'PGR', 'PRODECON']);
+        ['MPSP', 'MPF', 'PGR', 'PRODECON'].forEach(oid => {
           const checked = box.querySelector(`input[name="eu-org"][value="${oid}"]`)?.checked;
           const row = document.getElementById(`eu-inst-row-${oid}`);
           const input = document.getElementById(`eu-inst-${oid}`);
@@ -4490,6 +5565,7 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
       document.getElementById('news-search').addEventListener('input', renderNews);
       document.getElementById('news-category-filter').addEventListener('change', renderNews);
       document.getElementById('btn-open-profile').addEventListener('click', openProfileModal);
+      document.getElementById('btn-sync-users')?.addEventListener('click', () => syncPendingRequestsFromFirestore(true, true));
       document.getElementById('sidebar-toggle-btn').addEventListener('click', toggleSidebar);
       document.getElementById('sidebar-collapse-btn').addEventListener('click', toggleSidebar);
       document.getElementById('sidebar-brand-trigger').addEventListener('click', () => {
@@ -4560,14 +5636,15 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
           showToast('Selecione ao menos um órgão solicitado.', 'error');
           return;
         }
-        if (state.users.some(u => (u.realEmail || '').toLowerCase() === realEmail)) {
-          showToast('Já existe uma conta ou solicitação com este e-mail real.', 'error');
+        const existingReq = state.users.find(u => (u.realEmail || '').toLowerCase() === realEmail);
+        if (existingReq && existingReq.status === 'active') {
+          showToast('Já existe uma conta ativa com este e-mail real. Use "Recuperar Senha".', 'error');
           return;
         }
 
         const instEmails = generateInstitutionalEmails(name, organs);
         const newRequest = {
-          id: 'u-' + Date.now(),
+          id: existingReq?.id || ('u-' + Date.now()),
           username: makeNameSlug(name),
           password: '',
           name, memberId, role, realEmail,
@@ -4578,13 +5655,21 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
           organs,
           createdAt: new Date().toISOString()
         };
-        state.users.push(newRequest);
+        if (existingReq) {
+          Object.assign(existingReq, newRequest);
+        } else {
+          state.users.push(newRequest);
+        }
         safeSave(STORAGE_KEYS.USERS, state.users);
+        let cloudSaved = false;
         if (fbConnected && fbDb) {
           try {
             const { password: _omit, ...publicReq } = newRequest;
             await fbDb.collection('solicitacoes_acesso').doc(realEmail).set(publicReq, { merge: true });
-          } catch (err) {}
+            cloudSaved = true;
+          } catch (err) {
+            showToast('Salvo localmente, mas o Firestore recusou a gravação (' + (err.code || 'verifique as Regras') + ').', 'error');
+          }
         }
 
         await dispatchEmail(
@@ -4648,13 +5733,14 @@ Assim que aprovada, você receberá neste e-mail suas credenciais institucionais
           showToast('Selecione ao menos um órgão.', 'error');
           return;
         }
-        if (state.users.some(u => (u.realEmail || '').toLowerCase() === realEmail)) {
-          showToast('Este e-mail real já está cadastrado.', 'error');
+        const existingUser = state.users.find(u => (u.realEmail || '').toLowerCase() === realEmail);
+        if (existingUser && existingUser.status === 'active') {
+          showToast('Este e-mail real já possui conta ativa. Use o botão "Editar" na lista.', 'error');
           return;
         }
         const instEmails = generateInstitutionalEmails(name, organs);
         const newUser = {
-          id: 'u-' + Date.now(),
+          id: existingUser?.id || ('u-' + Date.now()),
           username: makeNameSlug(name),
           password, name, role, realEmail,
           institutionalEmails: instEmails,
@@ -4664,9 +5750,22 @@ Assim que aprovada, você receberá neste e-mail suas credenciais institucionais
           organs
         };
         if (fbConnected && fbAuth) {
-          try { await fbAuth.createUserWithEmailAndPassword(realEmail, password); } catch (err) {}
+          try {
+            await fbAuth.createUserWithEmailAndPassword(realEmail, password);
+          } catch (err) {
+            if (err && err.code !== 'auth/email-already-in-use') {
+              showToast('Aviso Firebase Auth: ' + (err.code || err.message), 'info');
+            }
+          }
         }
-        state.users.push(newUser);
+        if (existingUser) {
+          Object.assign(existingUser, newUser);
+        } else {
+          state.users.push(newUser);
+        }
+        if (fbConnected && fbDb) {
+          try { await fbDb.collection('solicitacoes_acesso').doc(realEmail).set({ status: 'active' }, { merge: true }); } catch (err) {}
+        }
         safeSave(STORAGE_KEYS.USERS, state.users);
 
         for (const instEmail of uniqueEmailList(instEmails)) {
