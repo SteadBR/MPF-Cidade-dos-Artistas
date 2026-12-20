@@ -70,6 +70,49 @@
     .custom-scroll::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
+    @media (min-width: 1024px) {
+      #app-sidebar.sidebar-collapsed { width: 5rem; }
+      #app-sidebar.sidebar-collapsed .sidebar-label,
+      #app-sidebar.sidebar-collapsed .sidebar-section-title,
+      #app-sidebar.sidebar-collapsed .sidebar-brand-text,
+      #app-sidebar.sidebar-collapsed .sidebar-footer-info { display: none !important; }
+      #app-sidebar.sidebar-collapsed .nav-btn { justify-content: center; padding-left: 0; padding-right: 0; }
+      #app-sidebar.sidebar-collapsed .nav-btn .sidebar-badge { position: absolute; top: 4px; right: 6px; margin-left: 0; }
+      #app-sidebar.sidebar-collapsed .sidebar-header { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
+    }
+    .news-article-body p {
+      color: #334155;
+      font-size: 0.96rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .news-article-body h3 {
+      color: #0f172a;
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+    .news-article-body ul {
+      list-style: disc;
+      padding-left: 1.4rem;
+      margin-bottom: 1rem;
+      color: #334155;
+    }
+    .news-article-body li {
+      margin-bottom: 0.35rem;
+      line-height: 1.65;
+    }
+    .news-article-body a {
+      color: #1d4ed8;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-word;
+    }
+    .news-article-body a:hover {
+      color: #1e3a8a;
+    }
     .toast-enter {
       animation: slideUp 0.22s ease-out forwards;
     }
@@ -310,83 +353,114 @@
   <!-- =========================================================
        MAIN APPLICATION SHELL
   ========================================================== -->
-  <div id="app-screen" class="hidden min-h-screen flex flex-col">
-    <!-- Top Bar -->
-    <header class="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-sm">
-      <div class="max-w-[1600px] mx-auto px-4 h-16 flex items-center justify-between gap-3">
-        <!-- Brand & Current Organ -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="bg-white rounded-lg px-2 py-1 h-9 flex items-center justify-center shrink-0" id="header-organ-logo"></div>
-          <div class="min-w-0 hidden sm:block">
-            <div class="text-sm font-bold leading-tight truncate" id="header-organ-title">Ministério Público</div>
-            <div class="text-[11px] text-slate-400 truncate">Cidade dos Artistas - SP</div>
+  <div id="app-screen" class="hidden min-h-screen flex bg-slate-100">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-[1px] hidden lg:hidden"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-slate-100 border-r border-slate-800 flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-all duration-200">
+      <!-- Sidebar Brand -->
+      <div class="sidebar-header h-16 px-4 flex items-center justify-between gap-2 border-b border-slate-800 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="bg-white rounded-lg px-1.5 py-1 h-9 flex items-center justify-center shrink-0" id="header-organ-logo"></div>
+          <div class="sidebar-brand-text min-w-0">
+            <div class="text-xs font-extrabold leading-tight truncate text-white" id="header-organ-title">Ministério Público</div>
+            <div class="text-[10px] text-slate-400 truncate">Cidade dos Artistas - SP</div>
           </div>
         </div>
-
-        <!-- Center Navigation -->
-        <nav class="flex items-center gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700/60 overflow-x-auto max-w-full">
-          <button type="button" data-nav="home" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition bg-white text-slate-900 shadow-xs">
-            <i data-lucide="home" class="w-3.5 h-3.5"></i>
-            Home
-          </button>
-          <button type="button" data-nav="news" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-300 hover:text-white">
-            <i data-lucide="newspaper" class="w-3.5 h-3.5"></i>
-            Notícias
-          </button>
-          <button type="button" data-nav="folders" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-300 hover:text-white">
-            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
-            Processos
-            <span id="folders-count-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-slate-700 text-slate-200">0</span>
-          </button>
-          <button type="button" data-nav="catalog" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-300 hover:text-white">
-            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-            Modelos
-          </button>
-          <button type="button" data-nav="editor" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-300 hover:text-white">
-            <i data-lucide="file-pen-line" class="w-3.5 h-3.5"></i>
-            Emissor
-          </button>
-          <button type="button" data-nav="history" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-300 hover:text-white">
-            <i data-lucide="archive" class="w-3.5 h-3.5"></i>
-            Emitidos
-            <span id="history-count-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-slate-700 text-slate-200">0</span>
-          </button>
-          <button type="button" data-nav="admin" id="nav-admin-btn" class="nav-btn hidden px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-amber-300 hover:text-amber-200">
-            <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
-            Gestão MP
-            <span id="pending-count-badge" class="hidden ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500 text-slate-950 font-bold">0</span>
-          </button>
-        </nav>
-
-        <!-- Right User & Organ Switcher -->
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="hidden md:flex flex-col items-end">
-            <span class="text-xs font-semibold text-white leading-tight" id="current-user-name">Usuário</span>
-            <span class="text-[10px] text-slate-400" id="current-user-orgs">MPSP</span>
-          </div>
-          <button type="button" id="logout-btn" title="Sair do Sistema" class="p-2 rounded-lg bg-slate-800 hover:bg-red-600/80 text-slate-300 hover:text-white transition">
-            <i data-lucide="log-out" class="w-4 h-4"></i>
-          </button>
-        </div>
+        <button type="button" id="sidebar-mobile-close" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" title="Fechar menu">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
 
-      <!-- Organ Selector Ribbon (shows ONLY authorized organs) -->
-      <div class="bg-slate-950/90 border-t border-slate-800/80">
-        <div class="max-w-[1600px] mx-auto px-4 py-2 flex items-center justify-between gap-3 flex-wrap">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Órgão Ativo:</span>
-            <div id="organ-switcher-tabs" class="flex items-center gap-1.5 flex-wrap"></div>
-          </div>
-          <div class="text-[11px] text-slate-400 hidden sm:flex items-center gap-1.5">
-            <i data-lucide="map-pin" class="w-3 h-3 text-slate-500"></i>
-            Comarca / Subseção: <strong class="text-slate-200">Cidade dos Artistas - SP</strong>
+      <!-- Sidebar Navigation Groups -->
+      <nav class="flex-1 overflow-y-auto custom-scroll p-3 space-y-5">
+        <div>
+          <div class="sidebar-section-title px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Portal</div>
+          <div class="space-y-1">
+            <button type="button" data-nav="home" title="Home" class="nav-btn relative w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition bg-white text-slate-900 shadow-xs">
+              <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate">Home</span>
+            </button>
+            <button type="button" data-nav="news" title="Notícias" class="nav-btn relative w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-slate-800/80">
+              <i data-lucide="newspaper" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate">Notícias</span>
+            </button>
           </div>
         </div>
-      </div>
-    </header>
 
-    <!-- Main View Container -->
-    <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 lg:p-6">
+        <div>
+          <div class="sidebar-section-title px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Atuação</div>
+          <div class="space-y-1">
+            <button type="button" data-nav="folders" title="Processos" class="nav-btn relative w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-slate-800/80">
+              <i data-lucide="folder-open" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate flex-1 text-left">Processos</span>
+              <span id="folders-count-badge" class="sidebar-badge ml-auto px-1.5 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-200 font-bold">0</span>
+            </button>
+            <button type="button" data-nav="catalog" title="Modelos" class="nav-btn relative w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-slate-800/80">
+              <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate">Modelos</span>
+            </button>
+            <button type="button" data-nav="editor" title="Emissor" class="nav-btn relative w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-slate-800/80">
+              <i data-lucide="file-pen-line" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate">Emissor</span>
+            </button>
+            <button type="button" data-nav="history" title="Emitidos" class="nav-btn relative w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-slate-800/80">
+              <i data-lucide="archive" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate flex-1 text-left">Emitidos</span>
+              <span id="history-count-badge" class="sidebar-badge ml-auto px-1.5 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-200 font-bold">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sidebar-institucional-group" class="hidden">
+          <div class="sidebar-section-title px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Institucional</div>
+          <div class="space-y-1">
+            <button type="button" data-nav="admin" id="nav-admin-btn" title="Gestão MP" class="nav-btn relative hidden w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-amber-300 hover:text-amber-200 hover:bg-slate-800/80">
+              <i data-lucide="landmark" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate flex-1 text-left">Gestão MP</span>
+              <span id="pending-count-badge" class="sidebar-badge hidden ml-auto px-1.5 py-0.5 rounded-full text-[10px] bg-amber-500 text-slate-950 font-bold">0</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer-info p-3 border-t border-slate-800 text-[10px] text-slate-400 flex items-center gap-2 shrink-0">
+        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+        <span class="truncate">Comarca: <strong class="text-slate-200">Cidade dos Artistas - SP</strong></span>
+      </div>
+    </aside>
+
+    <!-- Right Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Compact Top Bar -->
+      <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-xs">
+        <div class="px-4 h-16 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" id="sidebar-toggle-btn" title="Alternar menu lateral" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 transition shrink-0">
+              <i data-lucide="panel-left" class="w-4 h-4"></i>
+            </button>
+            <div class="flex items-center gap-2 flex-wrap min-w-0">
+              <span class="hidden sm:inline text-[11px] font-bold uppercase tracking-wider text-slate-400">Órgão:</span>
+              <div id="organ-switcher-tabs" class="flex items-center gap-1.5 flex-wrap"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="hidden md:flex flex-col items-end">
+              <span class="text-xs font-bold text-slate-900 leading-tight" id="current-user-name">Usuário</span>
+              <span class="text-[10px] text-slate-500" id="current-user-orgs">MPSP</span>
+            </div>
+            <button type="button" id="logout-btn" title="Sair do Sistema" class="p-2 rounded-lg border border-slate-200 bg-white hover:bg-red-50 hover:border-red-200 text-slate-600 hover:text-red-700 transition">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main View Container -->
+      <main class="flex-1 max-w-[1440px] w-full mx-auto p-4 lg:p-6">
 
       <!-- VIEW 0A: HOME PORTAL (ESTILO SITE OFICIAL DO MP) -->
       <section id="view-home" class="space-y-6">
@@ -448,19 +522,43 @@
         </div>
       </section>
 
-      <!-- VIEW 0B: NOTÍCIAS E COMUNICADOS -->
+      <!-- VIEW 0B: PORTAL DE NOTÍCIAS E COMUNICADOS -->
       <section id="view-news" class="hidden space-y-5">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-xl font-bold text-slate-900">Notícias e Comunicados Oficiais</h2>
-            <p class="text-sm text-slate-500 mt-0.5">Informes institucionais, operações e notas públicas — Cidade dos Artistas - SP.</p>
+        <!-- Lista de Notícias -->
+        <div id="news-list-view" class="space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Notícias e Comunicados Oficiais</h2>
+              <p class="text-sm text-slate-500 mt-0.5">Informes institucionais, operações, diretrizes e notas públicas — Cidade dos Artistas - SP.</p>
+            </div>
+            <button type="button" id="btn-open-new-news" class="hidden px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 shrink-0">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Publicar Notícia
+            </button>
           </div>
-          <button type="button" id="btn-open-new-news" class="hidden px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 shrink-0">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            Publicar Notícia
-          </button>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col md:flex-row gap-3">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="news-search" type="text" placeholder="Buscar por título, assunto ou órgão..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-slate-900/15 outline-none" />
+            </div>
+            <select id="news-category-filter" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-medium text-slate-700">
+              <option value="all">Todas as categorias</option>
+              <option value="Institucional">Institucional</option>
+              <option value="Operação">Operação</option>
+              <option value="Diretriz">Diretriz</option>
+              <option value="Nota Oficial">Nota Oficial</option>
+              <option value="Ação Civil">Ação Civil</option>
+              <option value="Comunicado">Comunicado</option>
+              <option value="Eventos">Eventos</option>
+            </select>
+          </div>
+
+          <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
-        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Leitura Completa da Notícia -->
+        <div id="news-article-view" class="hidden space-y-5"></div>
       </section>
 
       <!-- VIEW 0C: PASTAS DE PROCESSOS -->
@@ -742,48 +840,35 @@
           </div>
         </div>
 
-        <!-- Firebase & Email Integration Config (Admin Only) -->
-        <div id="admin-integration-card" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+        <!-- Integration Status (Read-Only — No Exposed Keys) -->
+        <div id="admin-integration-card" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div>
               <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="cloud" class="w-4 h-4 text-indigo-700"></i>
-                Integração Firebase & Serviço de E-mail
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700"></i>
+                Status da Integração & Segurança
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Padrão <strong>PCESP</strong> (sem EmailJS e sem plano pago): usa <code>pre_cadastros</code>, <code>login_lookup</code> e o envio nativo <code>sendPasswordResetEmail</code> do Firebase Auth. Conta master: <strong>leovitorjipa@gmail.com</strong>.</p>
+              <p class="text-xs text-slate-500 mt-0.5">As credenciais da API permanecem protegidas fora do painel de gestão e não são exibidas nesta interface.</p>
             </div>
             <span id="firebase-status-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 shrink-0">Modo Local (Prévia)</span>
           </div>
-          <form id="firebase-config-form" class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Firebase apiKey</label>
-              <input id="fb-apiKey" type="text" placeholder="AIza..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Autenticação</div>
+              <div class="font-semibold text-slate-900 mt-0.5">Firebase Auth + Primeiro Acesso</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Validação via <code>pre_cadastros</code> e <code>login_lookup</code></div>
             </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Firebase authDomain</label>
-              <input id="fb-authDomain" type="text" placeholder="seu-projeto.firebaseapp.com" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Recuperação de Senha</div>
+              <div class="font-semibold text-slate-900 mt-0.5">Envio nativo com e-mail mascarado</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Padrão seguro sem exposição do endereço completo</div>
             </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Firebase projectId</label>
-              <input id="fb-projectId" type="text" placeholder="seu-projeto" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Chefia Institucional</div>
+              <div class="font-semibold text-slate-900 mt-0.5">Conta master configurada</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Controle de usuários, cargos e notícias</div>
             </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">EmailJS Service ID (Opcional)</label>
-              <input id="ejs-serviceId" type="text" placeholder="service_xxxxxx" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">EmailJS Template ID (Opcional)</label>
-              <input id="ejs-templateId" type="text" placeholder="template_xxxxxx" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">EmailJS Public Key (Opcional)</label>
-              <input id="ejs-publicKey" type="text" placeholder="public_key..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
-            </div>
-            <div class="md:col-span-3 flex items-center justify-end gap-2 pt-1">
-              <button type="button" id="btn-test-email" class="px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">Testar E-mail para Admin</button>
-              <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-semibold">Salvar Configuração</button>
-            </div>
-          </form>
+          </div>
         </div>
 
         <!-- Email Outbox / Queue -->
@@ -830,7 +915,8 @@
           </div>
         </div>
       </section>
-    </main>
+      </main>
+    </div>
   </div>
 
   <script>
@@ -1678,24 +1764,67 @@
       {
         id: 'n-1',
         organ: 'MPSP',
+        category: 'Institucional',
         title: 'MPSP de Cidade dos Artistas reforça integração com forças de segurança',
+        subtitle: 'Novo fluxo digital padroniza recebimento de inquéritos, peças processuais e assinatura eletrônica nas Promotorias Criminais.',
         summary: 'Promotoria Criminal implanta novo fluxo digital para recebimento de inquéritos e emissão padronizada de peças processuais com assinatura eletrônica.',
+        body: `O **Ministério Público do Estado de São Paulo (MPSP)**, por meio da unidade de Cidade dos Artistas - SP, iniciou nesta semana a operação do novo fluxo integrado de tramitação digital com as forças de segurança locais.
+
+## Principais avanços operacionais
+- Padronização de todas as peças processuais emitidas dentro de **pastas de processo** vinculadas ao número do procedimento.
+- Adoção de **assinatura digital** e selo eletrônico para maior agilidade nas requisições e promoções ministeriais.
+- Comunicação direta entre a Promotoria Criminal e a autoridade policial para cumprimento de diligências.
+
+## Impacto para os membros
+A medida reduz o tempo de análise de inquéritos e garante rastreabilidade integral dos protocolos emitidos. Segundo a coordenação local, os novos modelos oficiais já estão disponíveis no catálogo do sistema para uso imediato.`,
+        coverUrl: '',
+        externalLinks: [
+          { label: 'Portal Oficial do MPSP', url: 'https://www.mpsp.mp.br' }
+        ],
         author: 'Assessoria de Comunicação MPSP',
         date: '19 de dezembro de 2026'
       },
       {
         id: 'n-2',
         organ: 'MPF',
+        category: 'Operação',
         title: 'Procuradoria da República instaura força-tarefa de combate a desvios federais',
+        subtitle: 'Unidade amplia fiscalização sobre repasses públicos e contratos vinculados a programas federais em Cidade dos Artistas.',
         summary: 'Unidade de Cidade dos Artistas - SP amplia fiscalização sobre repasses públicos e contratos vinculados a programas federais.',
+        body: `A **Procuradoria da República** em Cidade dos Artistas - SP formalizou a instalação de uma força-tarefa permanente dedicada à fiscalização da aplicação de recursos federais na região.
+
+## Eixos de atuação
+- Acompanhamento preventivo de licitações e convênios com verbas da União.
+- Compartilhamento técnico de relatórios de auditoria e procedimentos investigatórios.
+- Atuação coordenada com órgãos de controle externo para recuperação de ativos públicos.
+
+As representações e peças encaminhadas no âmbito da força-tarefa serão organizadas por pasta processual, permitindo consulta rápida aos despachos, requisições e ofícios expedidos.`,
+        coverUrl: '',
+        externalLinks: [
+          { label: 'Portal Oficial do MPF', url: 'https://www.mpf.mp.br' }
+        ],
         author: 'Assessoria de Comunicação MPF',
         date: '18 de dezembro de 2026'
       },
       {
         id: 'n-3',
         organ: 'PGR',
+        category: 'Diretriz',
         title: 'PGR consolida diretrizes de atuação constitucional e controle abstrato',
+        subtitle: 'Orientação técnica unifica protocolos de ADI, ADPF e manifestações perante os Tribunais Superiores.',
         summary: 'Orientação técnica padroniza protocolos de ADI, ADPF e manifestações perante os Tribunais Superiores.',
+        body: `A **Procuradoria-Geral da República (PGR)** publicou orientação técnica consolidada com diretrizes voltadas ao controle concentrado de constitucionalidade e à uniformização das manifestações enviadas aos Tribunais Superiores.
+
+## Pontos destacados na diretriz
+- Estrutura padronizada para petições iniciais de *ADI*, *ADPF* e *ADC*.
+- Registro obrigatório dos anexos e notas técnicas na respectiva pasta de processo.
+- Integração institucional entre os órgãos do Ministério Público na troca de subsídios jurídicos.
+
+O material já reflete os modelos oficiais disponíveis no **Emissor** do portal.`,
+        coverUrl: '',
+        externalLinks: [
+          { label: 'Ministério Público Federal / PGR', url: 'https://www.mpf.mp.br/pgr' }
+        ],
         author: 'Comunicação PGR',
         date: '16 de dezembro de 2026'
       }
@@ -2043,10 +2172,12 @@
 
       // Admin nav visibility & pending badge
       const adminBtn = document.getElementById('nav-admin-btn');
+      const instGroup = document.getElementById('sidebar-institucional-group');
       const pendingCount = state.users.filter(u => u.status === 'pending').length;
       const pendingBadge = document.getElementById('pending-count-badge');
       if (user.isAdmin || user.canManageUsers) {
         adminBtn.classList.remove('hidden');
+        if (instGroup) instGroup.classList.remove('hidden');
         if (pendingCount > 0) {
           pendingBadge.classList.remove('hidden');
           pendingBadge.textContent = pendingCount;
@@ -2055,6 +2186,7 @@
         }
       } else {
         adminBtn.classList.add('hidden');
+        if (instGroup) instGroup.classList.add('hidden');
       }
 
       // History & Folders count (scoped to user's authorized organs)
@@ -2071,10 +2203,10 @@
         const active = oid === state.activeOrgan;
         return `
           <button type="button" data-select-organ="${oid}"
-            class="px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 border ${
+            class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 border ${
               active
-                ? 'bg-white text-slate-900 border-white shadow-xs'
-                : 'bg-slate-900 text-slate-300 border-slate-700 hover:text-white hover:border-slate-500'
+                ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                : 'bg-white text-slate-600 border-slate-200 hover:text-slate-900 hover:border-slate-400'
             }">
             <span class="w-2 h-2 rounded-full" style="background:${o.accent}"></span>
             ${o.sigla}
@@ -2114,15 +2246,20 @@
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isCurrent = btn.getAttribute('data-nav') === viewName;
+        const isAdminBtn = btn.getAttribute('data-nav') === 'admin';
         btn.classList.toggle('bg-white', isCurrent);
         btn.classList.toggle('text-slate-900', isCurrent);
         btn.classList.toggle('shadow-xs', isCurrent);
-        btn.classList.toggle('text-slate-300', !isCurrent);
+        btn.classList.toggle('text-slate-300', !isCurrent && !isAdminBtn);
+        btn.classList.toggle('text-amber-300', !isCurrent && isAdminBtn);
+        btn.classList.toggle('hover:bg-slate-800/80', !isCurrent);
       });
+      closeMobileSidebar();
 
       if (viewName === 'home') {
         renderHome();
       } else if (viewName === 'news') {
+        state.selectedNewsId = null;
         renderNews();
       } else if (viewName === 'folders') {
         renderFolders();
@@ -2175,18 +2312,31 @@
       document.getElementById('home-stat-templates').textContent = visTemplates.length;
       document.getElementById('home-stat-news').textContent = state.news.length;
 
-      document.getElementById('home-news-list').innerHTML = state.news.slice(0, 3).map(n => {
+      document.getElementById('home-news-list').innerHTML = state.news.slice(0, 4).map(n => {
         const o = ORGANS[n.organ] || ORGANS.MPSP;
+        const safeCover = sanitizeUrl(n.coverUrl);
         return `
-          <div class="p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold text-white" style="background:${o.accent}">${esc(n.organ)}</span>
-              <span class="text-[11px] text-slate-400">${esc(n.date)}</span>
+          <button type="button" data-open-news="${esc(n.id)}" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition flex items-start gap-3.5 group">
+            ${safeCover
+              ? `<img src="${safeCover}" alt="${esc(n.title)}" class="w-24 h-20 object-cover rounded-lg border border-slate-200 shrink-0 hidden sm:block" />`
+              : `<div class="w-20 h-16 rounded-lg shrink-0 hidden sm:flex items-center justify-center text-white text-xs font-extrabold" style="background: linear-gradient(135deg, ${o.accentDark}, ${o.accent})">${esc(n.organ)}</div>`
+            }
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold text-white" style="background:${o.accent}">${esc(n.organ)}</span>
+                ${n.category ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">${esc(n.category)}</span>` : ''}
+                <span class="text-[11px] text-slate-400">${esc(n.date)}</span>
+              </div>
+              <div class="text-sm font-bold text-slate-900 group-hover:text-indigo-800 transition leading-snug">${esc(n.title)}</div>
+              <p class="text-xs text-slate-600 mt-1 line-clamp-2">${esc(n.subtitle || n.summary)}</p>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 mt-1.5">Ler notícia completa <i data-lucide="arrow-right" class="w-3 h-3"></i></span>
             </div>
-            <div class="text-sm font-bold text-slate-900">${esc(n.title)}</div>
-            <p class="text-xs text-slate-600 mt-1">${esc(n.summary)}</p>
-          </div>`;
+          </button>`;
       }).join('');
+
+      document.querySelectorAll('[data-open-news]').forEach(btn => {
+        btn.addEventListener('click', () => openNewsArticle(btn.getAttribute('data-open-news')));
+      });
 
       document.querySelectorAll('[data-go-nav]').forEach(btn => {
         btn.onclick = () => switchView(btn.getAttribute('data-go-nav'));
@@ -2194,34 +2344,512 @@
       lucide.createIcons();
     }
 
+    function openMobileSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (sb) sb.classList.remove('-translate-x-full');
+      if (bd) bd.classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (sb) sb.classList.add('-translate-x-full');
+      if (bd) bd.classList.add('hidden');
+    }
+
+    function toggleSidebar() {
+      if (window.innerWidth < 1024) {
+        const sb = document.getElementById('app-sidebar');
+        if (sb && sb.classList.contains('-translate-x-full')) openMobileSidebar();
+        else closeMobileSidebar();
+      } else {
+        const sb = document.getElementById('app-sidebar');
+        if (sb) sb.classList.toggle('sidebar-collapsed');
+      }
+    }
+
+    function sanitizeUrl(url) {
+      const raw = String(url || '').trim();
+      if (!raw) return '';
+      if (raw.startsWith('data:image/')) return raw;
+      if (/^https?:\/\//i.test(raw)) return esc(raw);
+      return '';
+    }
+
+    function formatInlineMarkdown(escapedLine) {
+      let s = escapedLine;
+      // [texto](https://...)
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/gi, (_, label, url) => {
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+      });
+      // Bare URLs (not already inside href="...")
+      s = s.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+)/gi, (_, prefix, url) => {
+        return `${prefix}<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+      });
+      // **bold** and *italic*
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      return s;
+    }
+
+    function formatNewsBody(rawText) {
+      const text = String(rawText || '').trim();
+      if (!text) return '<p>Sem conteúdo adicional informado.</p>';
+      const lines = text.split(/\r?\n/);
+      const html = [];
+      let inList = false;
+
+      const closeList = () => {
+        if (inList) {
+          html.push('</ul>');
+          inList = false;
+        }
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          closeList();
+          continue;
+        }
+        if (line.startsWith('## ')) {
+          closeList();
+          html.push(`<h3>${formatInlineMarkdown(esc(line.slice(3)))}</h3>`);
+        } else if (line.startsWith('- ') || line.startsWith('* ')) {
+          if (!inList) {
+            html.push('<ul>');
+            inList = true;
+          }
+          html.push(`<li>${formatInlineMarkdown(esc(line.slice(2)))}</li>`);
+        } else {
+          closeList();
+          html.push(`<p>${formatInlineMarkdown(esc(line))}</p>`);
+        }
+      }
+      closeList();
+      return html.join('');
+    }
+
+    function openNewsArticle(newsId) {
+      const item = state.news.find(n => n.id === newsId);
+      if (!item) return;
+      state.selectedNewsId = newsId;
+      if (state.activeView !== 'news') {
+        state.activeView = 'news';
+        ['home', 'news', 'folders', 'catalog', 'editor', 'history', 'admin'].forEach(v => {
+          document.getElementById(`view-${v}`).classList.toggle('hidden', v !== 'news');
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const isCurrent = btn.getAttribute('data-nav') === 'news';
+          const isAdminBtn = btn.getAttribute('data-nav') === 'admin';
+          btn.classList.toggle('bg-white', isCurrent);
+          btn.classList.toggle('text-slate-900', isCurrent);
+          btn.classList.toggle('shadow-xs', isCurrent);
+          btn.classList.toggle('text-slate-300', !isCurrent && !isAdminBtn);
+          btn.classList.toggle('text-amber-300', !isCurrent && isAdminBtn);
+          btn.classList.toggle('hover:bg-slate-800/80', !isCurrent);
+        });
+        closeMobileSidebar();
+      }
+      renderNews();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function parseExternalLinksInput(raw) {
+      return String(raw || '')
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean)
+        .map(line => {
+          if (line.includes('|')) {
+            const [labelPart, ...urlParts] = line.split('|');
+            const url = urlParts.join('|').trim();
+            if (/^https?:\/\//i.test(url)) return { label: labelPart.trim() || url, url };
+          }
+          if (/^https?:\/\//i.test(line)) return { label: line, url: line };
+          return null;
+        })
+        .filter(Boolean);
+    }
+
+    function openNewsModal(existingItem = null) {
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-content');
+      box.classList.remove('max-w-md');
+      box.classList.add('max-w-2xl');
+
+      let uploadedCoverData = existingItem?.coverUrl || '';
+      const linksText = (existingItem?.externalLinks || []).map(l => `${l.label} | ${l.url}`).join('\n');
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-slate-900">${existingItem ? 'Editar Notícia Oficial' : 'Publicar Notícia Oficial'}</h3>
+          <button type="button" id="modal-close-x" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form id="modal-news-form" class="space-y-3 max-h-[75vh] overflow-y-auto custom-scroll pr-1">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Órgão</label>
+              <select id="mn-organ" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                <option value="MPSP" ${existingItem?.organ === 'MPSP' ? 'selected' : ''}>MPSP</option>
+                <option value="MPF" ${existingItem?.organ === 'MPF' ? 'selected' : ''}>MPF</option>
+                <option value="PGR" ${existingItem?.organ === 'PGR' ? 'selected' : ''}>PGR</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Categoria</label>
+              <select id="mn-category" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                ${['Institucional', 'Operação', 'Diretriz', 'Nota Oficial', 'Ação Civil', 'Comunicado', 'Eventos'].map(cat =>
+                  `<option value="${cat}" ${(existingItem?.category || 'Institucional') === cat ? 'selected' : ''}>${cat}</option>`
+                ).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Título da Notícia</label>
+            <input id="mn-title" type="text" required value="${esc(existingItem?.title || '')}" placeholder="Ex: Promotoria inaugura novo núcleo digital" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Linha Fina / Subtítulo</label>
+            <input id="mn-subtitle" type="text" value="${esc(existingItem?.subtitle || existingItem?.summary || '')}" placeholder="Breve destaque exibido abaixo do título" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+            <label class="block text-xs font-semibold text-slate-700">Imagem de Capa (Opcional)</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="mn-cover-url" type="url" value="${existingItem?.coverUrl && !existingItem.coverUrl.startsWith('data:') ? esc(existingItem.coverUrl) : ''}" placeholder="https://exemplo.com/imagem.jpg" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+              <label class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer flex items-center justify-center gap-1.5">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> Enviar Imagem do PC
+                <input id="mn-cover-file" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div id="mn-cover-preview-wrap" class="${uploadedCoverData ? '' : 'hidden'} relative">
+              <img id="mn-cover-preview" src="${sanitizeUrl(uploadedCoverData)}" alt="Prévia da capa" class="w-full max-h-44 object-cover rounded-lg border border-slate-200" />
+              <button type="button" id="mn-cover-remove" class="absolute top-2 right-2 px-2 py-1 rounded bg-slate-900/80 text-white text-[10px] font-semibold">Remover</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+              <label class="block text-xs font-semibold text-slate-700">Corpo Completo da Notícia</label>
+              <div class="flex items-center gap-1">
+                <button type="button" data-fmt="bold" class="px-2 py-0.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-bold" title="Negrito">B</button>
+                <button type="button" data-fmt="italic" class="px-2 py-0.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[11px] italic" title="Itálico">I</button>
+                <button type="button" data-fmt="h2" class="px-2 py-0.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-semibold" title="Subtítulo">H2</button>
+                <button type="button" data-fmt="list" class="px-2 py-0.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[11px]" title="Lista">• Lista</button>
+                <button type="button" data-fmt="link" class="px-2 py-0.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[11px]" title="Link">🔗 Link</button>
+              </div>
+            </div>
+            <textarea id="mn-body" rows="7" required placeholder="Escreva a notícia completa. Use **negrito**, *itálico*, ## Subtítulo, - lista e [texto](https://...)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs leading-relaxed">${esc(existingItem?.body || existingItem?.summary || '')}</textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Links / Fontes Externas (1 por linha: <code>Título | https://...</code>)</label>
+            <textarea id="mn-links" rows="2" placeholder="Portal Oficial | https://www.mpsp.mp.br" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono">${esc(linksText)}</textarea>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" id="modal-cancel" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">${existingItem ? 'Salvar Alterações' : 'Publicar Notícia'}</button>
+          </div>
+        </form>
+      `;
+
+      const closeModal = () => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        box.classList.remove('max-w-2xl');
+        box.classList.add('max-w-md');
+      };
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.getElementById('modal-cancel').onclick = closeModal;
+      document.getElementById('modal-close-x').onclick = closeModal;
+
+      const coverUrlInput = document.getElementById('mn-cover-url');
+      const coverFileInput = document.getElementById('mn-cover-file');
+      const previewWrap = document.getElementById('mn-cover-preview-wrap');
+      const previewImg = document.getElementById('mn-cover-preview');
+
+      const refreshCoverPreview = () => {
+        if (uploadedCoverData) {
+          previewImg.src = uploadedCoverData;
+          previewWrap.classList.remove('hidden');
+        } else {
+          previewImg.src = '';
+          previewWrap.classList.add('hidden');
+        }
+      };
+      coverUrlInput.addEventListener('input', () => {
+        const val = coverUrlInput.value.trim();
+        if (/^https?:\/\//i.test(val)) {
+          uploadedCoverData = val;
+          refreshCoverPreview();
+        } else if (!val && !coverFileInput.files.length) {
+          uploadedCoverData = '';
+          refreshCoverPreview();
+        }
+      });
+      coverFileInput.addEventListener('change', () => {
+        const file = coverFileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          uploadedCoverData = String(ev.target.result || '');
+          coverUrlInput.value = '';
+          refreshCoverPreview();
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById('mn-cover-remove').onclick = () => {
+        uploadedCoverData = '';
+        coverUrlInput.value = '';
+        coverFileInput.value = '';
+        refreshCoverPreview();
+      };
+
+      const bodyEl = document.getElementById('mn-body');
+      box.querySelectorAll('[data-fmt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-fmt');
+          const start = bodyEl.selectionStart || 0;
+          const end = bodyEl.selectionEnd || 0;
+          const sel = bodyEl.value.slice(start, end);
+          let insert = '';
+          if (type === 'bold') insert = `**${sel || 'texto em negrito'}**`;
+          else if (type === 'italic') insert = `*${sel || 'texto em itálico'}*`;
+          else if (type === 'h2') insert = `\n## ${sel || 'Subtítulo'}\n`;
+          else if (type === 'list') insert = `\n- ${sel || 'Item da lista'}`;
+          else if (type === 'link') insert = `[${sel || 'Texto do link'}](https://www.mpf.mp.br)`;
+          bodyEl.value = bodyEl.value.slice(0, start) + insert + bodyEl.value.slice(end);
+          bodyEl.focus();
+        });
+      });
+
+      document.getElementById('modal-news-form').onsubmit = ev => {
+        ev.preventDefault();
+        const title = document.getElementById('mn-title').value.trim();
+        const subtitle = document.getElementById('mn-subtitle').value.trim();
+        const body = document.getElementById('mn-body').value.trim();
+        const plainSummary = subtitle || body.replace(/[#*_\[\]()]/g, '').slice(0, 170);
+        const record = {
+          id: existingItem?.id || ('n-' + Date.now()),
+          organ: document.getElementById('mn-organ').value,
+          category: document.getElementById('mn-category').value,
+          title,
+          subtitle,
+          summary: plainSummary,
+          body,
+          coverUrl: uploadedCoverData,
+          externalLinks: parseExternalLinksInput(document.getElementById('mn-links').value),
+          author: existingItem?.author || state.currentUser.name,
+          date: existingItem?.date || formatDateBR(todayISO())
+        };
+        if (existingItem) {
+          const idx = state.news.findIndex(x => x.id === existingItem.id);
+          if (idx >= 0) state.news[idx] = record;
+        } else {
+          state.news.unshift(record);
+        }
+        safeSave(STORAGE_KEYS.NEWS, state.news);
+        closeModal();
+        renderNews();
+        showToast(existingItem ? 'Notícia atualizada!' : 'Notícia publicada no portal!');
+      };
+      lucide.createIcons();
+    }
+
     function renderNews() {
       const canPublish = state.currentUser?.isAdmin || state.currentUser?.canManageUsers;
       document.getElementById('btn-open-new-news').classList.toggle('hidden', !canPublish);
+
+      const listView = document.getElementById('news-list-view');
+      const articleView = document.getElementById('news-article-view');
+
+      if (state.selectedNewsId) {
+        const item = state.news.find(n => n.id === state.selectedNewsId);
+        if (item) {
+          listView.classList.add('hidden');
+          articleView.classList.remove('hidden');
+          const o = ORGANS[item.organ] || ORGANS.MPSP;
+          const safeCover = sanitizeUrl(item.coverUrl);
+          const related = state.news.filter(n => n.id !== item.id).slice(0, 3);
+          const links = (item.externalLinks || []).filter(l => /^https?:\/\//i.test(l.url || ''));
+
+          articleView.innerHTML = `
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <button type="button" id="btn-back-news" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Voltar para Notícias
+              </button>
+              <div class="flex items-center gap-2">
+                <button type="button" id="btn-share-news" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                  <i data-lucide="link" class="w-3.5 h-3.5"></i> Copiar Referência
+                </button>
+                ${canPublish ? `
+                  <button type="button" id="btn-edit-news" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Editar
+                  </button>
+                  <button type="button" id="btn-del-current-news" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Excluir
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <article class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden max-w-4xl mx-auto">
+              ${safeCover
+                ? `<div class="w-full max-h-[420px] overflow-hidden bg-slate-100"><img src="${safeCover}" alt="${esc(item.title)}" class="w-full h-full max-h-[420px] object-cover" /></div>`
+                : `<div class="px-6 lg:px-10 py-6 text-white flex items-center justify-between gap-4" style="background: linear-gradient(135deg, ${o.accentDark}, ${o.accent})">
+                    <span class="text-xs font-bold uppercase tracking-widest opacity-90">${esc(o.nome)}</span>
+                    <span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">${esc(item.category || 'Comunicado')}</span>
+                  </div>`
+              }
+              <div class="p-6 lg:p-10 space-y-5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded text-[11px] font-bold text-white" style="background:${o.accent}">${esc(item.organ)}</span>
+                  <span class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700">${esc(item.category || 'Institucional')}</span>
+                  <span class="text-xs text-slate-400">• ${esc(item.date)}</span>
+                </div>
+
+                <div>
+                  <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900 leading-tight tracking-tight">${esc(item.title)}</h1>
+                  ${item.subtitle ? `<p class="text-base text-slate-600 mt-3 leading-relaxed font-medium">${esc(item.subtitle)}</p>` : ''}
+                </div>
+
+                <div class="py-3 border-y border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+                  <i data-lucide="user-check" class="w-4 h-4 text-slate-400"></i>
+                  Publicado por <strong class="text-slate-700">${esc(item.author)}</strong> — Cidade dos Artistas - SP
+                </div>
+
+                <div class="news-article-body">${formatNewsBody(item.body || item.summary)}</div>
+
+                ${links.length ? `
+                  <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+                    <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                      <i data-lucide="external-link" class="w-3.5 h-3.5 text-indigo-700"></i> Links e Fontes Relacionadas
+                    </div>
+                    <ul class="space-y-1.5">
+                      ${links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-700 hover:underline inline-flex items-center gap-1">${esc(l.label)} <i data-lucide="arrow-up-right" class="w-3 h-3"></i></a></li>`).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+              </div>
+            </article>
+
+            ${related.length ? `
+              <div class="max-w-4xl mx-auto space-y-3 pt-2">
+                <h3 class="text-sm font-bold text-slate-900">Outras notícias</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  ${related.map(r => {
+                    const ro = ORGANS[r.organ] || ORGANS.MPSP;
+                    return `
+                      <button type="button" data-open-related="${esc(r.id)}" class="text-left bg-white rounded-xl border border-slate-200 hover:border-slate-400 p-4 shadow-xs transition">
+                        <div class="flex items-center gap-2 mb-1.5">
+                          <span class="px-2 py-0.5 rounded text-[10px] font-bold text-white" style="background:${ro.accent}">${esc(r.organ)}</span>
+                          <span class="text-[10px] text-slate-400">${esc(r.date)}</span>
+                        </div>
+                        <div class="text-xs font-bold text-slate-900 leading-snug">${esc(r.title)}</div>
+                      </button>`;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+          `;
+
+          document.getElementById('btn-back-news').onclick = () => { state.selectedNewsId = null; renderNews(); };
+          document.getElementById('btn-share-news').onclick = () => {
+            const shareText = `${item.title} (${item.organ} — ${item.date})`;
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(shareText).then(() => showToast('Referência da notícia copiada!')).catch(() => copyFallback(shareText));
+            } else {
+              copyFallback(shareText);
+            }
+          };
+          if (canPublish) {
+            document.getElementById('btn-edit-news').onclick = () => openNewsModal(item);
+            document.getElementById('btn-del-current-news').onclick = () => {
+              state.news = state.news.filter(x => x.id !== item.id);
+              state.selectedNewsId = null;
+              safeSave(STORAGE_KEYS.NEWS, state.news);
+              renderNews();
+              showToast('Notícia removida.');
+            };
+          }
+          articleView.querySelectorAll('[data-open-related]').forEach(btn => {
+            btn.addEventListener('click', () => openNewsArticle(btn.getAttribute('data-open-related')));
+          });
+          lucide.createIcons();
+          return;
+        }
+        state.selectedNewsId = null;
+      }
+
+      listView.classList.remove('hidden');
+      articleView.classList.add('hidden');
+
+      const q = (document.getElementById('news-search')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('news-category-filter')?.value || 'all';
+      const filtered = state.news.filter(n => {
+        const matchCat = cat === 'all' || (n.category || 'Institucional') === cat;
+        const matchQ = !q || `${n.title} ${n.subtitle || ''} ${n.summary || ''} ${n.organ} ${n.author}`.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
       const grid = document.getElementById('news-grid');
-      if (state.news.length === 0) {
-        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">Nenhuma notícia publicada.</div>';
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">Nenhuma notícia encontrada.</div>';
         return;
       }
-      grid.innerHTML = state.news.map(n => {
+      grid.innerHTML = filtered.map(n => {
         const o = ORGANS[n.organ] || ORGANS.MPSP;
+        const safeCover = sanitizeUrl(n.coverUrl);
         return `
-          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold text-white" style="background:${o.accent}">${esc(n.organ)}</span>
-                <span class="text-[11px] text-slate-400">${esc(n.date)}</span>
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col justify-between hover:border-slate-400 transition group">
+            <div data-read-news="${esc(n.id)}" class="cursor-pointer flex-1 flex flex-col">
+              ${safeCover
+                ? `<div class="h-44 w-full overflow-hidden bg-slate-100"><img src="${safeCover}" alt="${esc(n.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" /></div>`
+                : `<div class="h-24 w-full px-5 flex items-center justify-between text-white" style="background: linear-gradient(135deg, ${o.accentDark}, ${o.accent})">
+                    <span class="text-sm font-black tracking-wide">${esc(n.organ)}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">${esc(n.category || 'Institucional')}</span>
+                  </div>`
+              }
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex items-center gap-2 flex-wrap mb-2.5">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold text-white" style="background:${o.accent}">${esc(n.organ)}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">${esc(n.category || 'Institucional')}</span>
+                  <span class="text-[11px] text-slate-400">${esc(n.date)}</span>
+                </div>
+                <h3 class="text-base font-bold text-slate-900 group-hover:text-indigo-800 transition leading-snug">${esc(n.title)}</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed line-clamp-3">${esc(n.subtitle || n.summary)}</p>
+                <span class="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-semibold text-indigo-700">Ler matéria completa <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
               </div>
-              <h3 class="text-base font-bold text-slate-900 leading-snug">${esc(n.title)}</h3>
-              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${esc(n.summary)}</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-              <span>${esc(n.author)}</span>
-              ${canPublish ? `<button type="button" data-del-news="${n.id}" class="text-red-700 font-semibold hover:underline">Excluir</button>` : ''}
+            <div class="px-5 py-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 bg-slate-50/50">
+              <span class="truncate">${esc(n.author)}</span>
+              ${canPublish ? `
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-edit-news-card="${esc(n.id)}" class="text-indigo-700 font-semibold hover:underline">Editar</button>
+                  <button type="button" data-del-news="${esc(n.id)}" class="text-red-700 font-semibold hover:underline">Excluir</button>
+                </div>
+              ` : ''}
             </div>
           </article>`;
       }).join('');
+
+      grid.querySelectorAll('[data-read-news]').forEach(el => {
+        el.addEventListener('click', () => openNewsArticle(el.getAttribute('data-read-news')));
+      });
+      grid.querySelectorAll('[data-edit-news-card]').forEach(btn => {
+        btn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const item = state.news.find(x => x.id === btn.getAttribute('data-edit-news-card'));
+          if (item) openNewsModal(item);
+        });
+      });
       grid.querySelectorAll('[data-del-news]').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', ev => {
+          ev.stopPropagation();
           const id = btn.getAttribute('data-del-news');
           state.news = state.news.filter(x => x.id !== id);
           safeSave(STORAGE_KEYS.NEWS, state.news);
@@ -2229,6 +2857,16 @@
           showToast('Notícia removida.');
         });
       });
+      lucide.createIcons();
+    }
+
+    function copyFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Referência da notícia copiada!'); } catch (e) {}
+      document.body.removeChild(ta);
     }
 
     function openNewFolderModal(onCreated = null) {
@@ -2903,17 +3541,6 @@
       const intCard = document.getElementById('admin-integration-card');
       if (intCard) intCard.classList.toggle('hidden', !state.currentUser?.isAdmin);
 
-      // Populate config inputs
-      if (state.fbConfig) {
-        document.getElementById('fb-apiKey').value = state.fbConfig.apiKey || '';
-        document.getElementById('fb-authDomain').value = state.fbConfig.authDomain || '';
-        document.getElementById('fb-projectId').value = state.fbConfig.projectId || '';
-      }
-      if (state.ejsConfig) {
-        document.getElementById('ejs-serviceId').value = state.ejsConfig.serviceId || '';
-        document.getElementById('ejs-templateId').value = state.ejsConfig.templateId || '';
-        document.getElementById('ejs-publicKey').value = state.ejsConfig.publicKey || '';
-      }
       updateFirebaseBadges();
 
       const tbody = document.getElementById('admin-users-tbody');
@@ -2951,6 +3578,7 @@
               ${!u.isAdmin ? `<label class="inline-flex items-center gap-1 mt-1 text-[10px] font-semibold text-amber-800 cursor-pointer"><input type="checkbox" data-toggle-mgr="${u.id}" ${u.canManageUsers ? 'checked' : ''} class="accent-amber-600" /> Pode cadastrar usuários</label>` : ''}
             </td>
             <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+              <button type="button" data-edit-user="${u.id}" class="px-2.5 py-1 rounded-md border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold">Editar</button>
               ${u.status !== 'active' ? `<button type="button" data-set-status="${u.id}:active" class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Aprovar</button>` : ''}
               ${u.status === 'pending' ? `<button type="button" data-set-status="${u.id}:rejected" class="px-2.5 py-1 rounded-md border border-red-200 hover:bg-red-50 text-red-700 text-xs font-semibold">Recusar</button>` : ''}
             </td>
@@ -3038,10 +3666,154 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
         });
       });
 
+      tbody.querySelectorAll('[data-edit-user]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const user = state.users.find(u => u.id === btn.getAttribute('data-edit-user'));
+          if (user) openEditUserModal(user);
+        });
+      });
+
       populateRolesDropdown();
       renderAdminRoles();
       renderAdminEmails();
       renderAdminLogs();
+    }
+
+    function openEditUserModal(user) {
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-content');
+      box.classList.remove('max-w-md');
+      box.classList.add('max-w-lg');
+
+      const roleOptions = [...new Set([...state.roles.map(r => r.name), user.role].filter(Boolean))];
+      box.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Editar Membro do MP</h3>
+            <p class="text-[11px] text-slate-500">Atualize dados, cargo, vínculos e status da conta.</p>
+          </div>
+          <button type="button" id="modal-close-eu" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form id="modal-edit-user-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo</label>
+              <input id="eu-name" type="text" required value="${esc(user.name)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ID</label>
+              <input id="eu-member-id" type="text" value="${esc(user.memberId || '')}" placeholder="Ex: 1042" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail Real</label>
+            <input id="eu-real-email" type="email" required value="${esc(user.realEmail || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Cargo do Ministério Público</label>
+              <select id="eu-role" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                ${roleOptions.map(rn => `<option value="${esc(rn)}" ${rn === user.role ? 'selected' : ''}>${esc(rn)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+              <select id="eu-status" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" ${user.isAdmin ? 'disabled' : ''}>
+                <option value="active" ${user.status === 'active' ? 'selected' : ''}>Ativo</option>
+                <option value="pending" ${user.status === 'pending' ? 'selected' : ''}>Pendente</option>
+                <option value="rejected" ${user.status === 'rejected' ? 'selected' : ''}>Recusado</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Órgãos Autorizados</label>
+            <div class="flex items-center gap-4">
+              ${['MPSP', 'MPF', 'PGR'].map(oid => `
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+                  <input type="checkbox" name="eu-org" value="${oid}" ${user.organs.includes(oid) ? 'checked' : ''} class="accent-slate-900" />
+                  <span>${oid}</span>
+                </label>`).join('')}
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-amber-800 cursor-pointer pt-1">
+            <input id="eu-can-manage" type="checkbox" ${user.canManageUsers || user.isAdmin ? 'checked' : ''} ${user.isAdmin ? 'disabled' : ''} class="accent-amber-600" />
+            Pode cadastrar e gerenciar usuários
+          </label>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" id="modal-cancel-eu" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Salvar Alterações</button>
+          </div>
+        </form>
+      `;
+
+      const closeModal = () => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        box.classList.remove('max-w-lg');
+        box.classList.add('max-w-md');
+      };
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.getElementById('modal-cancel-eu').onclick = closeModal;
+      document.getElementById('modal-close-eu').onclick = closeModal;
+
+      document.getElementById('modal-edit-user-form').onsubmit = async ev => {
+        ev.preventDefault();
+        const name = document.getElementById('eu-name').value.trim();
+        const memberId = document.getElementById('eu-member-id').value.trim();
+        const realEmail = document.getElementById('eu-real-email').value.trim().toLowerCase();
+        const role = document.getElementById('eu-role').value.trim();
+        const status = user.isAdmin ? 'active' : document.getElementById('eu-status').value;
+        const canManageUsers = user.isAdmin ? true : document.getElementById('eu-can-manage').checked;
+        const organs = [...box.querySelectorAll('input[name="eu-org"]:checked')].map(c => c.value);
+
+        if (organs.length === 0) {
+          showToast('Selecione ao menos um órgão autorizado.', 'error');
+          return;
+        }
+        if (state.users.some(u => u.id !== user.id && (u.realEmail || '').toLowerCase() === realEmail)) {
+          showToast('Já existe outro membro cadastrado com este e-mail real.', 'error');
+          return;
+        }
+
+        user.name = name;
+        user.memberId = memberId;
+        user.realEmail = realEmail;
+        user.role = role;
+        user.status = status;
+        user.canManageUsers = canManageUsers;
+        user.organs = organs;
+        user.institutionalEmails = generateInstitutionalEmails(name, organs);
+        safeSave(STORAGE_KEYS.USERS, state.users);
+
+        for (const instEmail of uniqueEmailList(user.institutionalEmails)) {
+          state.loginLookup[instEmail] = realEmail;
+          state.preCadastros[instEmail] = {
+            name, role, realEmail, organs,
+            institutionalEmails: user.institutionalEmails,
+            canManageUsers
+          };
+          if (fbConnected && fbDb) {
+            try {
+              await fbDb.collection('pre_cadastros').doc(instEmail).set(state.preCadastros[instEmail], { merge: true });
+              await fbDb.collection('login_lookup').doc(instEmail).set({ instEmail, realEmail }, { merge: true });
+            } catch (err) {}
+          }
+        }
+        safeSave(STORAGE_KEYS.PRECAD, state.preCadastros);
+        safeSave(STORAGE_KEYS.LOOKUP, state.loginLookup);
+
+        if (state.currentUser && state.currentUser.id === user.id) {
+          state.currentUser = user;
+          if (!user.organs.includes(state.activeOrgan)) state.activeOrgan = user.organs[0];
+          updateHeaderAndTabs();
+        }
+        addLog('ADMIN', 'EDIÇÃO', `Dados de ${name} (${realEmail}) atualizados.`);
+        closeModal();
+        renderAdmin();
+        showToast(`Dados de ${name} atualizados com sucesso!`);
+      };
+      lucide.createIcons();
     }
 
     function renderAdminEmails() {
@@ -3272,50 +4044,12 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
       });
       document.getElementById('btn-new-folder').addEventListener('click', () => openNewFolderModal());
       document.getElementById('folders-search').addEventListener('input', renderFolders);
-      document.getElementById('btn-open-new-news').addEventListener('click', () => {
-        const overlay = document.getElementById('modal-overlay');
-        const box = document.getElementById('modal-content');
-        box.innerHTML = `
-          <h3 class="text-lg font-bold text-slate-900 mb-3">Publicar Notícia Oficial</h3>
-          <form id="modal-news-form" class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Órgão</label>
-              <select id="mn-organ" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
-                <option value="MPSP">MPSP</option><option value="MPF">MPF</option><option value="PGR">PGR</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Título</label>
-              <input id="mn-title" type="text" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Resumo / Conteúdo</label>
-              <textarea id="mn-summary" rows="3" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs"></textarea>
-            </div>
-            <div class="flex justify-end gap-2 pt-2">
-              <button type="button" id="modal-cancel" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancelar</button>
-              <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">Publicar</button>
-            </div>
-          </form>
-        `;
-        overlay.classList.remove('hidden'); overlay.classList.add('flex');
-        document.getElementById('modal-cancel').onclick = () => { overlay.classList.add('hidden'); overlay.classList.remove('flex'); };
-        document.getElementById('modal-news-form').onsubmit = ev => {
-          ev.preventDefault();
-          state.news.unshift({
-            id: 'n-' + Date.now(),
-            organ: document.getElementById('mn-organ').value,
-            title: document.getElementById('mn-title').value.trim(),
-            summary: document.getElementById('mn-summary').value.trim(),
-            author: state.currentUser.name,
-            date: formatDateBR(todayISO())
-          });
-          safeSave(STORAGE_KEYS.NEWS, state.news);
-          overlay.classList.add('hidden'); overlay.classList.remove('flex');
-          renderNews();
-          showToast('Notícia publicada no portal!');
-        };
-      });
+      document.getElementById('btn-open-new-news').addEventListener('click', () => openNewsModal(null));
+      document.getElementById('news-search').addEventListener('input', renderNews);
+      document.getElementById('news-category-filter').addEventListener('change', renderNews);
+      document.getElementById('sidebar-toggle-btn').addEventListener('click', toggleSidebar);
+      document.getElementById('sidebar-mobile-close').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebar-backdrop').addEventListener('click', closeMobileSidebar);
       document.getElementById('admin-role-form').addEventListener('submit', e => {
         e.preventDefault();
         const name = document.getElementById('new-role-name').value.trim();
@@ -3509,37 +4243,7 @@ Senha inicial: ${password}
         showToast(`Membro criado e credenciais enviadas para ${realEmail}!`);
       });
 
-      // Firebase & EmailJS Config Submit
-      document.getElementById('firebase-config-form').addEventListener('submit', e => {
-        e.preventDefault();
-        state.fbConfig = {
-          ...state.fbConfig,
-          apiKey: document.getElementById('fb-apiKey').value.trim(),
-          authDomain: document.getElementById('fb-authDomain').value.trim(),
-          projectId: document.getElementById('fb-projectId').value.trim()
-        };
-        state.ejsConfig = {
-          serviceId: document.getElementById('ejs-serviceId').value.trim(),
-          templateId: document.getElementById('ejs-templateId').value.trim(),
-          publicKey: document.getElementById('ejs-publicKey').value.trim()
-        };
-        safeSave(STORAGE_KEYS.FB_CFG, state.fbConfig);
-        safeSave(STORAGE_KEYS.EJS_CFG, state.ejsConfig);
-        initFirebase();
-        addLog('ADMIN', 'CONFIG', 'Configurações de Firebase e E-mail atualizadas.');
-        renderAdminLogs();
-        showToast(fbConnected ? 'Firebase conectado com sucesso!' : 'Configurações salvas.');
-      });
-
-      document.getElementById('btn-test-email').addEventListener('click', async () => {
-        const res = await dispatchEmail(
-          ADMIN_EMAIL,
-          'Teste de Disparo — Sistema do Ministério Público',
-          'Este é um e-mail de teste disparado a partir do painel administrativo do Sistema do Ministério Público (Cidade dos Artistas - SP).'
-        );
-        renderAdminEmails();
-        showToast(`E-mail de teste enviado para ${ADMIN_EMAIL} (${res.channel}).`);
-      });
+      // Credenciais Firebase mantidas exclusivamente no código (não expostas no painel de gestão).
 
       // Navigation
       document.querySelectorAll('.nav-btn').forEach(btn => {
