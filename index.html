@@ -567,6 +567,10 @@
               <span class="sidebar-label truncate flex-1 text-left">Processos</span>
               <span id="folders-count-badge" class="sidebar-badge ml-auto px-1.5 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-200 font-bold">0</span>
             </button>
+            <button type="button" data-nav="consulta" title="Consulta Processual" class="nav-btn relative w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-slate-800/80">
+              <i data-lucide="search" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate">Consulta</span>
+            </button>
             <button type="button" data-nav="catalog" title="Modelos" class="nav-btn relative w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-slate-800/80">
               <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
               <span class="sidebar-label truncate">Modelos</span>
@@ -755,9 +759,16 @@
             <h2 class="text-xl font-bold text-slate-900" id="folders-heading">Pastas de Processos</h2>
             <p class="text-sm text-slate-500 mt-0.5">Crie uma pasta para cada processo, inquérito ou procedimento antes de emitir as peças processuais.</p>
           </div>
-          <div class="flex items-center gap-2">
-            <input id="folders-search" type="text" placeholder="Buscar processo ou investigado..."
-              class="px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15 w-full sm:w-64" />
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="folders-search" type="text" placeholder="Buscar nº, assunto ou parte..."
+              class="px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15 w-full sm:w-56" />
+            <select id="folders-status-filter" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15">
+              <option value="ALL">Todos os Status</option>
+              <option value="ACTIVE">Ativos / Em Andamento</option>
+              <option value="SUSPENDED">Suspensos / Sobrestados</option>
+              <option value="CONCLUDED">Concluídos</option>
+              <option value="ARCHIVED">Arquivados</option>
+            </select>
             <button type="button" id="btn-new-folder" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
               <i data-lucide="folder-plus" class="w-4 h-4"></i>
               Nova Pasta
@@ -766,6 +777,34 @@
         </div>
         <div id="folders-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         <div id="folder-detail-panel" class="hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"></div>
+      </section>
+
+      <!-- VIEW 0D: CONSULTA PROCESSUAL PELA NUMERAÇÃO -->
+      <section id="view-consulta" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="search" class="w-5 h-5 text-slate-700"></i>
+              Consulta Processual Unificada
+            </h2>
+            <p class="text-sm text-slate-500 mt-0.5">Pesquise processos e protocolos pela numeração completa ou parcial (com ou sem pontos/traços).</p>
+          </div>
+          <form id="consulta-form" class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <i data-lucide="hash" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="consulta-query" type="text" placeholder="Ex: 0001234-55.2026.8.26.0001 ou protocolo MP-2026-..."
+                class="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-slate-900/15" />
+            </div>
+            <select id="consulta-organ" class="px-3 py-2.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+              <option value="ALL">Todos os meus órgãos</option>
+            </select>
+            <button type="submit" class="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="search" class="w-4 h-4"></i>
+              Consultar
+            </button>
+          </form>
+        </div>
+        <div id="consulta-results" class="space-y-4"></div>
       </section>
 
       <!-- VIEW 1: CATALOG OF TEMPLATES -->
@@ -7350,6 +7389,7 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       } else if (state.activeView === 'home') renderHome();
       else if (state.activeView === 'news') renderNews();
       else if (state.activeView === 'folders') renderFolders();
+      else if (state.activeView === 'consulta') renderConsulta();
       else if (state.activeView === 'catalog') {
         populateCategoryFilter();
         renderCatalog();
@@ -7402,8 +7442,8 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       }
 
       // History & Folders count (scoped to user's authorized organs)
-      const visibleDocs = state.docs.filter(d => user.organs.includes(d.organ));
-      const visibleFolders = state.folders.filter(f => user.organs.includes(f.organ));
+      const visibleDocs = state.docs.filter(d => canAccessDoc(d, user));
+      const visibleFolders = state.folders.filter(f => canAccessFolder(f, user));
       document.getElementById('history-count-badge').textContent = visibleDocs.length;
       const fBadge = document.getElementById('folders-count-badge');
       if (fBadge) fBadge.textContent = visibleFolders.length;
@@ -7450,7 +7490,7 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       if (viewName === 'admin' && !canAccessAdmin(state.currentUser)) return;
       state.activeView = viewName;
 
-      ['home', 'news', 'folders', 'catalog', 'editor', 'history', 'admin'].forEach(v => {
+      ['home', 'news', 'folders', 'consulta', 'catalog', 'editor', 'history', 'admin'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
       });
 
@@ -7473,6 +7513,8 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
         renderNews();
       } else if (viewName === 'folders') {
         renderFolders();
+      } else if (viewName === 'consulta') {
+        renderConsulta();
       } else if (viewName === 'catalog') {
         populateCategoryFilter();
         renderCatalog();
@@ -7532,8 +7574,8 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
         </div>
       `;
 
-      const visFolders = state.folders.filter(f => userOrgans.includes(f.organ));
-      const visDocs = state.docs.filter(d => userOrgans.includes(d.organ));
+      const visFolders = state.folders.filter(f => canAccessFolder(f, state.currentUser));
+      const visDocs = state.docs.filter(d => canAccessDoc(d, state.currentUser));
       const visTemplates = TEMPLATES.filter(t => t.organ === state.activeOrgan);
 
       document.getElementById('home-stat-folders').textContent = visFolders.length;
@@ -8392,6 +8434,9 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
           party: document.getElementById('mf-party').value.trim(),
           status: document.getElementById('mf-status').value,
           createdBy: state.currentUser.name,
+          createdById: state.currentUser.id,
+          restricted: false,
+          participants: [state.currentUser.id],
           createdAt: new Date().toLocaleDateString('pt-BR')
         };
         state.folders.unshift(folder);
@@ -8407,40 +8452,341 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       };
     }
 
+
+    function canAccessFolder(folder, user = state.currentUser) {
+      if (!folder || !user) return false;
+      if (user.isAdmin) return true;
+      const inOrgan = Array.isArray(user.organs) && user.organs.includes(folder.organ);
+      if (!folder.restricted) return inOrgan;
+      if (folder.createdById && folder.createdById === user.id) return true;
+      if (folder.createdBy && folder.createdBy === user.name) return true;
+      return Array.isArray(folder.participants) && folder.participants.includes(user.id);
+    }
+
+    function canAccessDoc(doc, user = state.currentUser) {
+      if (!doc || !user) return false;
+      if (user.isAdmin) return true;
+      if (doc.folderId) {
+        const folder = state.folders.find(f => f.id === doc.folderId);
+        if (folder) return canAccessFolder(folder, user);
+      }
+      return Array.isArray(user.organs) && user.organs.includes(doc.organ);
+    }
+
+    function folderRestrictedBadge(f) {
+      if (!f || !f.restricted) return '';
+      const count = Array.isArray(f.participants) ? f.participants.length : 0;
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800" title="Acesso restrito aos participantes cadastrados"><i data-lucide="lock" class="w-2.5 h-2.5"></i>Restrito (${count})</span>`;
+    }
+
+    function getParticipantNames(f) {
+      const ids = Array.isArray(f?.participants) ? f.participants : [];
+      return ids.map(id => {
+        const u = state.users.find(x => x.id === id);
+        return u ? u.name : null;
+      }).filter(Boolean);
+    }
+
+    function folderStatusBadge(status) {
+      const s = (status || 'Em andamento').toLowerCase();
+      if (s.includes('arquiv')) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">Arquivado</span>';
+      if (s.includes('conclu') || s.includes('encerr') || s.includes('julga')) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800">' + esc(status) + '</span>';
+      if (s.includes('suspen') || s.includes('sobrest')) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">' + esc(status) + '</span>';
+      return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">' + esc(status || 'Ativo') + '</span>';
+    }
+
+    function isFolderArchived(f) {
+      return (f?.status || '').toLowerCase().includes('arquiv');
+    }
+
+    function normalizeProcNum(str) {
+      return String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function openConfirmModal({ title, message, confirmText = 'Confirmar', danger = true, onConfirm }) {
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-content');
+      box.classList.remove('max-w-2xl', 'max-w-lg');
+      box.classList.add('max-w-md');
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <h3 class="text-base font-bold text-slate-900">${esc(title)}</h3>
+          <button type="button" id="cm-close" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed mb-5">${esc(message)}</p>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" id="cm-cancel" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancelar</button>
+          <button type="button" id="cm-confirm" class="px-4 py-2 rounded-lg ${danger ? 'bg-red-600 hover:bg-red-700' : 'bg-slate-900 hover:bg-slate-800'} text-white text-xs font-semibold">${esc(confirmText)}</button>
+        </div>`;
+      const close = () => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      };
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.getElementById('cm-close').onclick = close;
+      document.getElementById('cm-cancel').onclick = close;
+      document.getElementById('cm-confirm').onclick = () => {
+        close();
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+      lucide.createIcons();
+    }
+
+    function openEditFolderModal(folder) {
+      if (!folder) return;
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-content');
+      box.classList.remove('max-w-md', 'max-w-2xl');
+      box.classList.add('max-w-lg');
+      const statusOptions = ['Ativo', 'Em andamento', 'Suspenso', 'Sobrestado', 'Concluído', 'Arquivado'];
+      const currentStatus = statusOptions.includes(folder.status) ? folder.status : (folder.status || 'Ativo');
+      box.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Editar Processo</h3>
+            <p class="text-[11px] text-slate-500">Atualize numeração, partes, status, vara ou informações iniciais.</p>
+          </div>
+          <button type="button" id="ef-close" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form id="edit-folder-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Número do Processo / Autos</label>
+              <input id="ef-number" type="text" required value="${esc(folder.number || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+              <select id="ef-status" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+                ${statusOptions.map(s => `<option value="${esc(s)}" ${currentStatus === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Assunto / Título do Processo</label>
+            <input id="ef-subject" type="text" required value="${esc(folder.subject || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Parte(s) / Investigado(a)</label>
+              <input id="ef-party" type="text" value="${esc(folder.party || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Vara / Unidade (Opcional)</label>
+              <input id="ef-court" type="text" value="${esc(folder.court || '')}" placeholder="Ex: 1ª Vara Criminal" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Informações Iniciais / Resumo</label>
+            <textarea id="ef-description" rows="3" placeholder="Síntese inicial do processo, objeto ou histórico..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs resize-y">${esc(folder.description || '')}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Observações / Andamento Interno</label>
+            <textarea id="ef-notes" rows="2" placeholder="Anotações de movimentação, prazos ou providências..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs resize-y">${esc(folder.notes || '')}</textarea>
+          </div>
+          <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-3 space-y-2.5">
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input id="ef-restricted" type="checkbox" ${folder.restricted ? 'checked' : ''} class="mt-0.5 accent-rose-700" />
+              <div>
+                <div class="text-xs font-bold text-slate-900">Restringir acesso apenas aos participantes (Segredo de Justiça)</div>
+                <div class="text-[10px] text-slate-600">Quando ativo, apenas o criador, os participantes selecionados abaixo e o Administrador Geral podem ver este processo e suas peças.</div>
+              </div>
+            </label>
+            <div class="space-y-1.5 pt-1 border-t border-rose-200/70">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-slate-800">Participantes do Processo</span>
+                <input id="ef-part-search" type="text" placeholder="Filtrar membro..." class="px-2 py-1 rounded border border-slate-300 bg-white text-[10px] w-36" />
+              </div>
+              <div id="ef-participants-list" class="max-h-32 overflow-y-auto custom-scroll space-y-1 pr-1">
+                ${(() => {
+                  const selectedSet = new Set(Array.isArray(folder.participants) ? folder.participants : []);
+                  if (folder.createdById) selectedSet.add(folder.createdById);
+                  else if (state.currentUser) selectedSet.add(state.currentUser.id);
+                  return state.users.filter(u => u.status === 'active').map(u => {
+                    const isOwner = (folder.createdById && u.id === folder.createdById) || (!folder.createdById && u.id === state.currentUser?.id);
+                    return `
+                      <label data-part-row="${esc((u.name + ' ' + (u.role || '') + ' ' + (u.organs || []).join(' ')).toLowerCase())}" class="flex items-center gap-2 px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] cursor-pointer hover:bg-slate-50">
+                        <input type="checkbox" name="ef-participant" value="${esc(u.id)}" ${selectedSet.has(u.id) ? 'checked' : ''} ${isOwner ? 'disabled' : ''} class="accent-rose-700" />
+                        <span class="font-semibold text-slate-900 truncate flex-1">${esc(u.name)}${isOwner ? ' (Responsável)' : ''}</span>
+                        <span class="text-[10px] text-slate-500 shrink-0">${esc((u.organs || []).slice(0, 3).join(', '))}</span>
+                      </label>`;
+                  }).join('');
+                })()}
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+            <button type="button" id="ef-delete" class="px-3 py-2 rounded-lg border border-red-200 hover:bg-red-50 text-red-700 text-xs font-semibold">Excluir Processo</button>
+            <div class="flex gap-2">
+              <button type="button" id="ef-cancel" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancelar</button>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Salvar Alterações</button>
+            </div>
+          </div>
+        </form>`;
+      const close = () => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      };
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.getElementById('ef-close').onclick = close;
+      document.getElementById('ef-cancel').onclick = close;
+      document.getElementById('ef-delete').onclick = () => {
+        close();
+        deleteFolderWithConfirm(folder.id);
+      };
+      const partSearch = document.getElementById('ef-part-search');
+      if (partSearch) {
+        partSearch.addEventListener('input', () => {
+          const term = partSearch.value.trim().toLowerCase();
+          box.querySelectorAll('[data-part-row]').forEach(row => {
+            row.classList.toggle('hidden', term && !row.getAttribute('data-part-row').includes(term));
+          });
+        });
+      }
+      document.getElementById('edit-folder-form').onsubmit = e => {
+        e.preventDefault();
+        folder.number = document.getElementById('ef-number').value.trim();
+        folder.status = document.getElementById('ef-status').value;
+        folder.subject = document.getElementById('ef-subject').value.trim();
+        folder.party = document.getElementById('ef-party').value.trim();
+        folder.court = document.getElementById('ef-court').value.trim();
+        folder.description = document.getElementById('ef-description').value.trim();
+        folder.notes = document.getElementById('ef-notes').value.trim();
+        folder.restricted = Boolean(document.getElementById('ef-restricted')?.checked);
+        const ownerId = folder.createdById || state.currentUser?.id;
+        if (!folder.createdById && ownerId) folder.createdById = ownerId;
+        const checkedParts = [...box.querySelectorAll('input[name="ef-participant"]:checked')].map(el => el.value);
+        if (ownerId && !checkedParts.includes(ownerId)) checkedParts.unshift(ownerId);
+        folder.participants = [...new Set(checkedParts)];
+        folder.updatedAt = new Date().toLocaleDateString('pt-BR');
+        if (isFolderArchived(folder)) {
+          folder.archivedAt = folder.archivedAt || new Date().toLocaleDateString('pt-BR');
+        } else {
+          delete folder.archivedAt;
+        }
+        safeSave(STORAGE_KEYS.FOLDERS, state.folders);
+        addLog(folder.organ, 'PROCESSO', `Processo ${folder.number} atualizado (status: ${folder.status}).`);
+        close();
+        populateEditorFolderSelect();
+        renderFolders();
+        if (state.activeView === 'consulta') renderConsulta();
+        showToast('Informações do processo atualizadas!');
+      };
+      lucide.createIcons();
+    }
+
+    function toggleArchiveFolder(folderId) {
+      const folder = state.folders.find(f => f.id === folderId);
+      if (!folder) return;
+      const archiving = !isFolderArchived(folder);
+      folder.status = archiving ? 'Arquivado' : 'Ativo';
+      if (archiving) folder.archivedAt = new Date().toLocaleDateString('pt-BR');
+      else delete folder.archivedAt;
+      folder.updatedAt = new Date().toLocaleDateString('pt-BR');
+      safeSave(STORAGE_KEYS.FOLDERS, state.folders);
+      addLog(folder.organ, archiving ? 'ARQUIVAMENTO' : 'DESARQUIVAMENTO', `Processo ${folder.number} ${archiving ? 'arquivado' : 'desarquivado'}.`);
+      populateEditorFolderSelect();
+      renderFolders();
+      if (state.activeView === 'consulta') renderConsulta();
+      showToast(archiving ? `Processo ${folder.number} arquivado.` : `Processo ${folder.number} desarquivado e reativado.`);
+    }
+
+    function deleteFolderWithConfirm(folderId) {
+      const folder = state.folders.find(f => f.id === folderId);
+      if (!folder) return;
+      const docsCount = state.docs.filter(d => d.folderId === folderId).length;
+      openConfirmModal({
+        title: 'Excluir Processo',
+        message: `Deseja excluir definitivamente o processo ${folder.number} (${folder.subject})? ${docsCount > 0 ? `As ${docsCount} peça(s) vinculada(s) também serão removidas da pasta.` : 'Esta ação não pode ser desfeita.'}`,
+        confirmText: 'Excluir Definitivamente',
+        danger: true,
+        onConfirm: () => {
+          state.folders = state.folders.filter(f => f.id !== folderId);
+          state.docs = state.docs.filter(d => d.folderId !== folderId);
+          if (state.activeFolderId === folderId) state.activeFolderId = null;
+          safeSave(STORAGE_KEYS.FOLDERS, state.folders);
+          safeSave(STORAGE_KEYS.DOCS, state.docs);
+          addLog(folder.organ, 'EXCLUSÃO', `Processo ${folder.number} e ${docsCount} peça(s) excluídos.`);
+          updateHeaderAndTabs();
+          populateEditorFolderSelect();
+          renderFolders();
+          if (state.activeView === 'consulta') renderConsulta();
+          showToast('Processo excluído.');
+        }
+      });
+    }
+
+    function deleteDocWithConfirm(docId) {
+      const doc = state.docs.find(d => d.id === docId);
+      if (!doc) return;
+      openConfirmModal({
+        title: 'Excluir Peça',
+        message: `Deseja excluir a peça "${doc.title}" (protocolo ${doc.protocolo})? Esta ação não pode ser desfeita.`,
+        confirmText: 'Excluir Peça',
+        danger: true,
+        onConfirm: () => {
+          state.docs = state.docs.filter(d => d.id !== docId);
+          safeSave(STORAGE_KEYS.DOCS, state.docs);
+          addLog(doc.organ, 'EXCLUSÃO', `Peça ${doc.protocolo} (${doc.title}) excluída.`);
+          updateHeaderAndTabs();
+          if (state.activeView === 'folders') renderFolders();
+          if (state.activeView === 'consulta') renderConsulta();
+          if (state.activeView === 'history') renderHistory();
+          showToast('Peça excluída do processo.');
+        }
+      });
+    }
+
     function renderFolders() {
       const org = ORGANS[state.activeOrgan];
       document.getElementById('folders-heading').textContent = `Pastas de Processos — ${org.sigla}`;
       const q = (document.getElementById('folders-search')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('folders-status-filter')?.value || 'ALL';
       const items = state.folders.filter(f => {
-        if (f.organ !== state.activeOrgan) return false;
-        if (q) return `${f.number} ${f.subject} ${f.party}`.toLowerCase().includes(q);
+        if (f.organ !== state.activeOrgan || !canAccessFolder(f, state.currentUser)) return false;
+        const st = (f.status || '').toLowerCase();
+        if (statusFilter === 'ARCHIVED' && !st.includes('arquiv')) return false;
+        if (statusFilter === 'ACTIVE' && (st.includes('arquiv') || st.includes('suspen') || st.includes('sobrest') || st.includes('conclu'))) return false;
+        if (statusFilter === 'SUSPENDED' && !(st.includes('suspen') || st.includes('sobrest'))) return false;
+        if (statusFilter === 'CONCLUDED' && !(st.includes('conclu') || st.includes('encerr') || st.includes('julga'))) return false;
+        if (q) {
+          const hay = `${f.number} ${f.subject} ${f.party} ${f.court || ''} ${f.description || ''}`.toLowerCase();
+          return hay.includes(q) || normalizeProcNum(f.number).includes(normalizeProcNum(q));
+        }
         return true;
       });
       const grid = document.getElementById('folders-grid');
       if (items.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
-            <p class="text-sm font-semibold text-slate-700">Nenhuma pasta de processo criada no ${esc(org.sigla)} ainda.</p>
-            <p class="text-xs text-slate-500 mt-1">Clique em "Nova Pasta" acima para abrir um processo e emitir peças dentro dele.</p>
+            <p class="text-sm font-semibold text-slate-700">Nenhum processo encontrado no ${esc(org.sigla)} com os filtros atuais.</p>
+            <p class="text-xs text-slate-500 mt-1">Altere o filtro de status ou clique em "Nova Pasta" para cadastrar um processo.</p>
           </div>`;
         document.getElementById('folder-detail-panel').classList.add('hidden');
         return;
       }
       grid.innerHTML = items.map(f => {
         const count = state.docs.filter(d => d.folderId === f.id).length;
+        const archived = isFolderArchived(f);
         return `
-          <article class="bg-white rounded-2xl border ${state.activeFolderId === f.id ? 'border-slate-900 ring-1 ring-slate-900/15' : 'border-slate-200'} p-5 shadow-xs flex flex-col justify-between">
+          <article class="bg-white rounded-2xl border ${state.activeFolderId === f.id ? 'border-slate-900 ring-1 ring-slate-900/15' : 'border-slate-200'} ${archived ? 'opacity-85 bg-slate-50/70' : ''} p-5 shadow-xs flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="font-mono text-xs font-bold text-slate-900">${esc(f.number)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">${esc(f.status)}</span>
+                <span class="font-mono text-xs font-bold text-slate-900 truncate">${esc(f.number)}</span>
+                ${folderRestrictedBadge(f)} ${folderStatusBadge(f.status)}
               </div>
               <h3 class="text-sm font-bold text-slate-900">${esc(f.subject)}</h3>
-              <p class="text-xs text-slate-500 mt-1">Parte: ${esc(f.party)}</p>
+              <p class="text-xs text-slate-500 mt-1">Parte: ${esc(f.party || '—')}</p>
+              ${f.court ? `<p class="text-[11px] text-slate-500 mt-0.5">Vara: ${esc(f.court)}</p>` : ''}
               <p class="text-[11px] text-slate-400 mt-1">${count} peça(s) emitida(s) • Aberto em ${esc(f.createdAt)}</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <button type="button" data-open-folder="${f.id}" class="text-xs font-semibold text-slate-800 hover:underline">Abrir Pasta</button>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <button type="button" data-open-folder="${f.id}" class="text-xs font-semibold text-slate-800 hover:underline">Abrir</button>
+                <button type="button" data-edit-folder="${f.id}" class="text-xs font-semibold text-indigo-700 hover:underline">Editar</button>
+                <button type="button" data-archive-folder="${f.id}" class="text-xs font-semibold ${archived ? 'text-emerald-700' : 'text-amber-700'} hover:underline">${archived ? 'Desarquivar' : 'Arquivar'}</button>
+              </div>
               <button type="button" data-emit-in-folder="${f.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white" style="background:${org.accent}">Emitir Peça</button>
             </div>
           </article>`;
@@ -8452,6 +8798,15 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
           renderFolders();
           renderFolderDetail(state.activeFolderId);
         });
+      });
+      grid.querySelectorAll('[data-edit-folder]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = state.folders.find(x => x.id === btn.getAttribute('data-edit-folder'));
+          if (f) openEditFolderModal(f);
+        });
+      });
+      grid.querySelectorAll('[data-archive-folder]').forEach(btn => {
+        btn.addEventListener('click', () => toggleArchiveFolder(btn.getAttribute('data-archive-folder')));
       });
       grid.querySelectorAll('[data-emit-in-folder]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -8466,6 +8821,7 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       } else {
         document.getElementById('folder-detail-panel').classList.add('hidden');
       }
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderFolderDetail(folderId) {
@@ -8473,28 +8829,46 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       const panel = document.getElementById('folder-detail-panel');
       if (!folder) { panel.classList.add('hidden'); return; }
       const docs = state.docs.filter(d => d.folderId === folderId);
+      const archived = isFolderArchived(folder);
       panel.classList.remove('hidden');
       panel.innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Pasta: ${esc(folder.number)} — ${esc(folder.subject)}</h3>
-            <p class="text-xs text-slate-500">Parte: ${esc(folder.party)} • Status: ${esc(folder.status)}</p>
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3 pb-4 mb-4 border-b border-slate-200">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-base font-bold text-slate-900">Processo: <span class="font-mono">${esc(folder.number)}</span> — ${esc(folder.subject)}</h3>
+              ${folderRestrictedBadge(folder)} ${folderStatusBadge(folder.status)}
+            </div>
+            <p class="text-xs text-slate-500">Parte: ${esc(folder.party || '—')}${folder.court ? ` • Vara: ${esc(folder.court)}` : ''} • Aberto em ${esc(folder.createdAt)}${folder.updatedAt ? ` • Atualizado em ${esc(folder.updatedAt)}` : ''}</p>
+            ${folder.description ? `<p class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-2.5 mt-2"><strong>Informações iniciais:</strong> ${esc(folder.description)}</p>` : ''}
+            ${folder.notes ? `<p class="text-xs text-slate-600 bg-amber-50/60 border border-amber-200 rounded-lg p-2.5 mt-1.5"><strong>Observações / Andamento:</strong> ${esc(folder.notes)}</p>` : ''}
+            ${folder.restricted ? `<p class="text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-lg p-2 mt-1.5"><strong>Acesso restrito — Participantes:</strong> ${esc(getParticipantNames(folder).join(', ') || folder.createdBy || 'Somente responsável')}</p>` : ''}
           </div>
-          <button type="button" id="btn-folder-add-doc" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">Nova Peça nesta Pasta</button>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="btn-folder-edit" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-800">Editar Dados</button>
+            <button type="button" id="btn-folder-archive" class="px-3 py-1.5 rounded-lg border ${archived ? 'border-emerald-300 text-emerald-800 hover:bg-emerald-50' : 'border-amber-300 text-amber-800 hover:bg-amber-50'} text-xs font-semibold">${archived ? 'Desarquivar' : 'Arquivar'}</button>
+            <button type="button" id="btn-folder-delete" class="px-3 py-1.5 rounded-lg border border-red-200 hover:bg-red-50 text-red-700 text-xs font-semibold">Excluir</button>
+            <button type="button" id="btn-folder-add-doc" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">+ Nova Peça</button>
+          </div>
         </div>
         ${docs.length === 0
           ? '<p class="text-xs text-slate-500 py-4">Nenhuma peça emitida dentro desta pasta ainda.</p>'
           : `<div class="space-y-2">${docs.map(d => `
-              <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
-                <div>
+              <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3 flex-wrap">
+                <div class="min-w-0">
                   <div class="text-xs font-bold text-slate-900">${esc(d.protocolo)} — ${esc(d.title)}</div>
                   <div class="text-[11px] text-slate-500">Emitido por ${esc(d.emittedBy)} em ${esc(d.emittedAt)} ${d.signed ? '• Assinado digitalmente' : ''}</div>
                 </div>
-                <button type="button" data-open-folder-doc="${d.id}" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800">Abrir</button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-open-folder-doc="${d.id}" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800">Abrir</button>
+                  <button type="button" data-del-folder-doc="${d.id}" class="px-3 py-1 rounded-lg border border-red-200 hover:bg-red-50 text-xs font-semibold text-red-700">Excluir</button>
+                </div>
               </div>
             `).join('')}</div>`
         }
       `;
+      document.getElementById('btn-folder-edit').onclick = () => openEditFolderModal(folder);
+      document.getElementById('btn-folder-archive').onclick = () => toggleArchiveFolder(folder.id);
+      document.getElementById('btn-folder-delete').onclick = () => deleteFolderWithConfirm(folder.id);
       document.getElementById('btn-folder-add-doc').onclick = () => switchView('catalog');
       panel.querySelectorAll('[data-open-folder-doc]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -8502,23 +8876,146 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
           if (doc) openTemplateInEditor(doc.templateId, doc.data);
         });
       });
+      panel.querySelectorAll('[data-del-folder-doc]').forEach(btn => {
+        btn.addEventListener('click', () => deleteDocWithConfirm(btn.getAttribute('data-del-folder-doc')));
+      });
+    }
+
+    function renderConsulta() {
+      const selOrg = document.getElementById('consulta-organ');
+      const userOrgs = (state.currentUser && Array.isArray(state.currentUser.organs)) ? state.currentUser.organs : [];
+      if (selOrg) {
+        const prev = selOrg.value || 'ALL';
+        selOrg.innerHTML = `<option value="ALL">Todos os meus órgãos</option>` + userOrgs.map(oid => `<option value="${esc(oid)}">${esc(oid)} — ${esc(ORGANS[oid]?.nome || oid)}</option>`).join('');
+        selOrg.value = (prev === 'ALL' || userOrgs.includes(prev)) ? prev : 'ALL';
+      }
+      const queryRaw = (document.getElementById('consulta-query')?.value || '').trim();
+      const qLower = queryRaw.toLowerCase();
+      const qNorm = normalizeProcNum(queryRaw);
+      const organFilter = selOrg?.value || 'ALL';
+      const box = document.getElementById('consulta-results');
+      if (!box) return;
+
+      const allowedOrg = oid => (state.currentUser?.isAdmin || userOrgs.includes(oid)) && (organFilter === 'ALL' || organFilter === oid);
+
+      const matchingFolders = state.folders.filter(f => {
+        if (!allowedOrg(f.organ) || !canAccessFolder(f, state.currentUser)) return false;
+        if (!queryRaw) return true;
+        return normalizeProcNum(f.number).includes(qNorm)
+          || `${f.number} ${f.subject} ${f.party} ${f.court || ''}`.toLowerCase().includes(qLower);
+      });
+
+      const matchingFolderIds = new Set(matchingFolders.map(f => f.id));
+      const orphanDocs = queryRaw ? state.docs.filter(d => {
+        if (!allowedOrg(d.organ) || !canAccessDoc(d, state.currentUser)) return false;
+        if (d.folderId && matchingFolderIds.has(d.folderId)) return false;
+        return normalizeProcNum(d.protocolo).includes(qNorm)
+          || normalizeProcNum(d.data?.processo || '').includes(qNorm)
+          || `${d.protocolo} ${d.title} ${d.data?.processo || ''}`.toLowerCase().includes(qLower);
+      }) : [];
+
+      if (matchingFolders.length === 0 && orphanDocs.length === 0) {
+        box.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-sm font-semibold text-slate-700">Nenhum processo ou protocolo encontrado para "${esc(queryRaw)}".</p>
+            <p class="text-xs text-slate-500 mt-1">Verifique a numeração digitada ou amplie o filtro de órgão.</p>
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = matchingFolders.map(f => {
+        const o = ORGANS[f.organ] || ORGANS.MPSP;
+        const docs = state.docs.filter(d => d.folderId === f.id);
+        const archived = isFolderArchived(f);
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold text-white" style="background:${o.accent}">${esc(f.organ)}</span>
+                  <span class="font-mono text-sm font-extrabold text-slate-900">${esc(f.number)}</span>
+                  ${folderRestrictedBadge(f)} ${folderStatusBadge(f.status)}
+                </div>
+                <h3 class="text-base font-bold text-slate-900">${esc(f.subject)}</h3>
+                <p class="text-xs text-slate-500">Parte(s): ${esc(f.party || '—')}${f.court ? ` • Vara: ${esc(f.court)}` : ''} • Aberto em ${esc(f.createdAt)}</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 shrink-0">
+                <button type="button" data-c-edit="${f.id}" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-800">Editar</button>
+                <button type="button" data-c-arch="${f.id}" class="px-3 py-1.5 rounded-lg border ${archived ? 'border-emerald-300 text-emerald-800' : 'border-amber-300 text-amber-800'} text-xs font-semibold">${archived ? 'Desarquivar' : 'Arquivar'}</button>
+                <button type="button" data-c-open="${f.id}" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Abrir Pasta</button>
+              </div>
+            </div>
+            ${f.description ? `<div class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong>Informações iniciais:</strong> ${esc(f.description)}</div>` : ''}
+            ${f.notes ? `<div class="text-xs text-slate-600 bg-amber-50/60 border border-amber-200 rounded-lg p-2.5"><strong>Andamento / Observações:</strong> ${esc(f.notes)}</div>` : ''}
+            <div class="pt-2 border-t border-slate-100">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Peças emitidas neste processo (${docs.length})</div>
+              ${docs.length === 0
+                ? '<p class="text-xs text-slate-400">Nenhuma peça registrada ainda.</p>'
+                : `<div class="space-y-1.5">${docs.map(d => `
+                    <div class="p-2.5 rounded-lg border border-slate-200 flex items-center justify-between gap-2 flex-wrap">
+                      <div>
+                        <div class="text-xs font-semibold text-slate-900">${esc(d.protocolo)} — ${esc(d.title)}</div>
+                        <div class="text-[10px] text-slate-500">Por ${esc(d.emittedBy)} em ${esc(d.emittedAt)} ${d.signed ? '• Assinado digitalmente' : ''}</div>
+                      </div>
+                      <div class="flex gap-1.5">
+                        <button type="button" data-c-open-doc="${d.id}" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold">Abrir</button>
+                        <button type="button" data-c-del-doc="${d.id}" class="px-2.5 py-1 rounded border border-red-200 hover:bg-red-50 text-red-700 text-[11px] font-semibold">Excluir</button>
+                      </div>
+                    </div>`).join('')}</div>`
+              }
+            </div>
+          </article>`;
+      }).join('') + (orphanDocs.length ? `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+          <h3 class="text-sm font-bold text-slate-900">Outros Protocolos / Peças Encontradas (${orphanDocs.length})</h3>
+          ${orphanDocs.map(d => `
+            <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <div class="text-xs font-bold text-slate-900">${esc(d.protocolo)} — ${esc(d.title)} <span class="text-[10px] text-slate-500">(${esc(d.organ)})</span></div>
+                <div class="text-[11px] text-slate-500">Autos: ${esc(d.data?.processo || '—')} • Em ${esc(d.emittedAt)}</div>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" data-c-open-doc="${d.id}" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold">Abrir</button>
+                <button type="button" data-c-del-doc="${d.id}" class="px-2.5 py-1 rounded border border-red-200 hover:bg-red-50 text-red-700 text-[11px] font-semibold">Excluir</button>
+              </div>
+            </div>`).join('')}
+        </div>` : '');
+
+      box.querySelectorAll('[data-c-edit]').forEach(btn => btn.addEventListener('click', () => {
+        const f = state.folders.find(x => x.id === btn.getAttribute('data-c-edit'));
+        if (f) openEditFolderModal(f);
+      }));
+      box.querySelectorAll('[data-c-arch]').forEach(btn => btn.addEventListener('click', () => toggleArchiveFolder(btn.getAttribute('data-c-arch'))));
+      box.querySelectorAll('[data-c-open]').forEach(btn => btn.addEventListener('click', () => {
+        const f = state.folders.find(x => x.id === btn.getAttribute('data-c-open'));
+        if (f) {
+          state.activeFolderId = f.id;
+          switchActiveOrgan(f.organ, 'folders');
+        }
+      }));
+      box.querySelectorAll('[data-c-open-doc]').forEach(btn => btn.addEventListener('click', () => {
+        const doc = state.docs.find(d => d.id === btn.getAttribute('data-c-open-doc'));
+        if (doc) openTemplateInEditor(doc.templateId, doc.data);
+      }));
+      box.querySelectorAll('[data-c-del-doc]').forEach(btn => btn.addEventListener('click', () => deleteDocWithConfirm(btn.getAttribute('data-c-del-doc'))));
     }
 
     function populateEditorFolderSelect() {
       const sel = document.getElementById('editor-folder-select');
       if (!sel) return;
-      const list = state.folders.filter(f => f.organ === state.activeOrgan);
+      const list = state.folders.filter(f => f.organ === state.activeOrgan && canAccessFolder(f, state.currentUser));
       if (list.length === 0) {
         sel.innerHTML = '<option value="">Nenhuma pasta criada (clique em + Nova Pasta)</option>';
         state.activeFolderId = null;
         return;
       }
-      sel.innerHTML = list.map(f => `<option value="${f.id}">${esc(f.number)} — ${esc(f.subject)}</option>`).join('');
+      sel.innerHTML = list.map(f => `<option value="${f.id}">${esc(f.number)} — ${esc(f.subject)}${isFolderArchived(f) ? ' [ARQUIVADO]' : ''}</option>`).join('');
       if (state.activeFolderId && list.some(f => f.id === state.activeFolderId)) {
         sel.value = state.activeFolderId;
       } else {
-        state.activeFolderId = list[0].id;
-        sel.value = list[0].id;
+        const firstActive = list.find(f => !isFolderArchived(f)) || list[0];
+        state.activeFolderId = firstActive.id;
+        sel.value = firstActive.id;
       }
       const selected = list.find(f => f.id === sel.value);
       if (selected) {
@@ -9265,7 +9762,7 @@ ${u.type}${u.contact ? ' — ' + u.contact : ''}`;
     function renderHistory() {
       const q = document.getElementById('history-search').value.trim().toLowerCase();
       const visible = state.docs.filter(d => {
-        if (!state.currentUser.organs.includes(d.organ)) return false;
+        if (!canAccessDoc(d, state.currentUser)) return false;
         if (q) {
           const hay = `${d.protocolo} ${d.title} ${d.partePassiva} ${d.organ} ${d.emittedBy}`.toLowerCase();
           return hay.includes(q);
@@ -10100,6 +10597,14 @@ Sua solicitação de acesso ao Sistema Integrado de Justiça (Cidade dos Artista
       });
       document.getElementById('btn-new-folder').addEventListener('click', () => openNewFolderModal());
       document.getElementById('folders-search').addEventListener('input', renderFolders);
+      const statusSel = document.getElementById('folders-status-filter');
+      if (statusSel) statusSel.addEventListener('change', renderFolders);
+      const consultaForm = document.getElementById('consulta-form');
+      if (consultaForm) consultaForm.addEventListener('submit', e => { e.preventDefault(); renderConsulta(); });
+      const consultaOrg = document.getElementById('consulta-organ');
+      if (consultaOrg) consultaOrg.addEventListener('change', renderConsulta);
+      const consultaInput = document.getElementById('consulta-query');
+      if (consultaInput) consultaInput.addEventListener('input', renderConsulta);
       document.getElementById('btn-open-new-news').addEventListener('click', () => openNewsModal(null));
       document.getElementById('news-search').addEventListener('input', renderNews);
       document.getElementById('news-category-filter').addEventListener('change', renderNews);
