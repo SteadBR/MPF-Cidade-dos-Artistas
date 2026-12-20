@@ -1222,6 +1222,18 @@
           </div>
         </div>
 
+        <!-- Endereços e Contatos dos Órgãos -->
+        <div id="admin-organ-addresses-card" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div class="pb-3 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-slate-700"></i>
+              Endereços e Contatos dos Órgãos
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Altere a unidade/subtítulo, o endereço e os contatos usados automaticamente no cabeçalho e no rodapé das peças A4 de cada órgão.</p>
+          </div>
+          <div id="admin-organ-addresses-list" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+        </div>
+
         <!-- Integration Status (Read-Only — No Exposed Keys) -->
         <div id="admin-integration-card" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
@@ -6886,7 +6898,8 @@
       THEME: 'mp_cda_theme_v1',
       COURTS: 'mp_cda_courts_v1',
       AUTHORITIES: 'mp_cda_authorities_v1',
-      UNITS: 'mp_cda_units_v1'
+      UNITS: 'mp_cda_units_v1',
+      ORGAN_OVERRIDES: 'mp_cda_organ_overrides_v1'
     };
 
     const DEFAULT_COURTS = [
@@ -9136,6 +9149,102 @@ ${cargoLabel} — ${auth.organ.toUpperCase()}`;
       });
     }
 
+
+    const DEFAULT_ORGAN_CONTACTS = Object.fromEntries(
+      Object.entries(ORGANS).map(([k, o]) => [k, {
+        unidade: o.unidade || '',
+        endereco: o.endereco || '',
+        contato: o.contato || ''
+      }])
+    );
+
+    function applyOrganOverrides() {
+      const overrides = safeLoad(STORAGE_KEYS.ORGAN_OVERRIDES, {}) || {};
+      Object.entries(overrides).forEach(([oid, vals]) => {
+        if (!ORGANS[oid] || !vals || typeof vals !== 'object') return;
+        if (typeof vals.unidade === 'string') ORGANS[oid].unidade = vals.unidade;
+        if (typeof vals.endereco === 'string') ORGANS[oid].endereco = vals.endereco;
+        if (typeof vals.contato === 'string') ORGANS[oid].contato = vals.contato;
+      });
+    }
+    applyOrganOverrides();
+
+    function renderAdminOrganAddresses() {
+      const box = document.getElementById('admin-organ-addresses-list');
+      if (!box) return;
+      const me = state.currentUser;
+      const globalAdm = isGlobalAdmin(me);
+      const allowedKeys = globalAdm ? ALL_ORGAN_KEYS : getAdminOrgans(me);
+      box.innerHTML = allowedKeys.map(oid => {
+        const o = ORGANS[oid];
+        if (!o) return '';
+        return `
+          <form data-save-organ-addr="${esc(oid)}" class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${o.accent}"></span>
+                <span class="text-xs font-extrabold text-slate-900">${esc(o.sigla)}</span>
+                <span class="text-[10px] text-slate-500 truncate">${esc(o.nome)}</span>
+              </div>
+              <button type="button" data-reset-organ-addr="${esc(oid)}" class="text-[10px] font-semibold text-slate-500 hover:text-slate-900 underline shrink-0">Restaurar padrão</button>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Unidade / Subtítulo (Cabeçalho)</label>
+              <input name="unidade" type="text" value="${esc(o.unidade || '')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Endereço Completo (Rodapé)</label>
+              <input name="endereco" type="text" value="${esc(o.endereco || '')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Contato / Telefone / Site (Rodapé)</label>
+              <input name="contato" type="text" value="${esc(o.contato || '')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold">Salvar Endereço</button>
+            </div>
+          </form>`;
+      }).join('');
+
+      box.querySelectorAll('[data-save-organ-addr]').forEach(form => {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const oid = form.getAttribute('data-save-organ-addr');
+          const unidade = form.querySelector('input[name="unidade"]').value.trim();
+          const endereco = form.querySelector('input[name="endereco"]').value.trim();
+          const contato = form.querySelector('input[name="contato"]').value.trim();
+          const overrides = safeLoad(STORAGE_KEYS.ORGAN_OVERRIDES, {}) || {};
+          overrides[oid] = { unidade, endereco, contato };
+          safeSave(STORAGE_KEYS.ORGAN_OVERRIDES, overrides);
+          ORGANS[oid].unidade = unidade;
+          ORGANS[oid].endereco = endereco;
+          ORGANS[oid].contato = contato;
+          addLog(oid, 'ENDEREÇO', `Endereço/contato do órgão ${oid} atualizado.`);
+          if (state.selectedTemplate && state.selectedTemplate.organ === oid) renderPreview();
+          if (state.activeView === 'home') renderHome();
+          showToast(`Endereço e contatos de ${oid} atualizados!`);
+        });
+      });
+
+      box.querySelectorAll('[data-reset-organ-addr]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const oid = btn.getAttribute('data-reset-organ-addr');
+          const def = DEFAULT_ORGAN_CONTACTS[oid];
+          if (!def) return;
+          const overrides = safeLoad(STORAGE_KEYS.ORGAN_OVERRIDES, {}) || {};
+          delete overrides[oid];
+          safeSave(STORAGE_KEYS.ORGAN_OVERRIDES, overrides);
+          ORGANS[oid].unidade = def.unidade;
+          ORGANS[oid].endereco = def.endereco;
+          ORGANS[oid].contato = def.contato;
+          addLog(oid, 'ENDEREÇO', `Endereço/contato do órgão ${oid} restaurado ao padrão.`);
+          renderAdminOrganAddresses();
+          if (state.selectedTemplate && state.selectedTemplate.organ === oid) renderPreview();
+          showToast(`Endereço padrão de ${oid} restaurado.`);
+        });
+      });
+    }
+
     function renderAdminUnits() {
       const box = document.getElementById('admin-units-list');
       if (!box) return;
@@ -9158,6 +9267,7 @@ ${cargoLabel} — ${auth.organ.toUpperCase()}`;
           state.units = state.units.filter(x => x.id !== id);
           safeSave(STORAGE_KEYS.UNITS, state.units);
           renderAdminUnits();
+      renderAdminOrganAddresses();
           showToast('Unidade removida.');
         });
       });
