@@ -6,6 +6,7 @@
   <title>Sistema Integrado do Ministério Público — Cidade dos Artistas - SP</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <!-- Firebase v10 Compat SDK (para deploy direto no GitHub Pages sem build) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -921,6 +922,89 @@
             <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap">Adicionar Cargo</button>
           </form>
           <div id="admin-roles-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Gestão de Varas Judiciais -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div class="pb-3 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="gavel" class="w-4 h-4 text-slate-700"></i>
+              Varas Judiciais
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Cadastre as varas para seleção rápida do endereçamento no Emissor de Documentos.</p>
+          </div>
+          <form id="admin-court-form" class="grid grid-cols-1 md:grid-cols-4 gap-2">
+            <input id="new-court-name" type="text" required placeholder="Ex: 1ª Vara Criminal de Cidade dos Artistas - SP" class="md:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <select id="new-court-organ" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+              <option value="MPSP">MPSP (Estadual)</option>
+              <option value="MPF">MPF (Federal)</option>
+              <option value="PGR">PGR (Superior / STF)</option>
+              <option value="PRODECON">PRODECON (Consumidor)</option>
+              <option value="GERAL">Geral</option>
+            </select>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Adicionar Vara</button>
+          </form>
+          <div id="admin-courts-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Lista de Contatos: Juízes e Autoridades -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div class="pb-3 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="book-user" class="w-4 h-4 text-slate-700"></i>
+              Contatos de Juízes e Autoridades
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Salve nomes com gênero (M/F) e órgão vinculado para gerar automaticamente o pronome de tratamento correto no Emissor.</p>
+          </div>
+          <form id="admin-authority-form" class="grid grid-cols-1 md:grid-cols-6 gap-2">
+            <input id="new-auth-name" type="text" required placeholder="Nome completo" class="md:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <select id="new-auth-gender" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+              <option value="M">Masculino (Sr. / Dr.)</option>
+              <option value="F">Feminino (Sra. / Dra.)</option>
+            </select>
+            <select id="new-auth-title" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+              <option value="Juiz de Direito">Juiz(a) de Direito</option>
+              <option value="Juiz Federal">Juiz(a) Federal</option>
+              <option value="Desembargador">Desembargador(a)</option>
+              <option value="Ministro">Ministro(a)</option>
+              <option value="Delegado de Polícia">Delegado(a) de Polícia</option>
+              <option value="Corregedor">Corregedor(a)</option>
+              <option value="Comandante">Comandante</option>
+              <option value="Promotor de Justiça">Promotor(a) de Justiça</option>
+              <option value="Procurador">Procurador(a)</option>
+              <option value="Autoridade">Outra Autoridade</option>
+            </select>
+            <input id="new-auth-organ" type="text" required placeholder="Órgão / Vara vinculada" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Salvar Contato</button>
+          </form>
+          <div id="admin-authorities-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Órgãos e Unidades Externas (Estilo SEI) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div class="pb-3 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="building-2" class="w-4 h-4 text-slate-700"></i>
+              Órgãos e Unidades Destinatárias (Estilo SEI)
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Cadastre Corregedoria, Batalhões, Delegacias, Secretarias e demais unidades para endereçamento rápido em ofícios e requisições.</p>
+          </div>
+          <form id="admin-unit-form" class="grid grid-cols-1 md:grid-cols-6 gap-2">
+            <input id="new-unit-sigla" type="text" required placeholder="Sigla (ex: 1º BPM)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono uppercase" />
+            <input id="new-unit-name" type="text" required placeholder="Nome completo da unidade" class="md:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <select id="new-unit-type" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+              <option value="Corregedoria">Corregedoria</option>
+              <option value="Batalhão / PM">Batalhão / PM</option>
+              <option value="Delegacia / PC">Delegacia / PC</option>
+              <option value="Vara / Tribunal">Vara / Tribunal</option>
+              <option value="Secretaria / Prefeitura">Secretaria / Prefeitura</option>
+              <option value="Órgão de Controle">Órgão de Controle</option>
+              <option value="Outro">Outro</option>
+            </select>
+            <input id="new-unit-contact" type="text" placeholder="Responsável / E-mail" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Criar Unidade</button>
+          </form>
+          <div id="admin-units-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
         </div>
 
         <!-- Create New User Card -->
@@ -2925,8 +3009,31 @@
       LOOKUP: 'mp_cda_login_lookup_v1',
       PRECAD: 'mp_cda_pre_cadastros_v1',
       EJS_CFG: 'mp_cda_ejs_cfg_v1',
-      THEME: 'mp_cda_theme_v1'
+      THEME: 'mp_cda_theme_v1',
+      COURTS: 'mp_cda_courts_v1',
+      AUTHORITIES: 'mp_cda_authorities_v1',
+      UNITS: 'mp_cda_units_v1'
     };
+
+    const DEFAULT_COURTS = [
+      { id: 'c-1crim', name: '1ª Vara Criminal da Comarca de Cidade dos Artistas - SP', organ: 'MPSP' },
+      { id: 'c-2crim', name: '2ª Vara Criminal da Comarca de Cidade dos Artistas - SP', organ: 'MPSP' },
+      { id: 'c-faz', name: 'Vara da Fazenda Pública de Cidade dos Artistas - SP', organ: 'MPSP' },
+      { id: 'c-civ', name: '1ª Vara Cível de Cidade dos Artistas - SP', organ: 'PRODECON' },
+      { id: 'c-fed', name: '1ª Vara Federal de Cidade dos Artistas - SJSP', organ: 'MPF' },
+      { id: 'c-stf', name: 'Supremo Tribunal Federal — Plenário (Brasília - DF)', organ: 'PGR' }
+    ];
+
+    const DEFAULT_AUTHORITIES = [
+      { id: 'a-1', name: 'Carlos Eduardo Mendes', gender: 'M', title: 'Juiz de Direito', organ: '1ª Vara Criminal de Cidade dos Artistas - SP' },
+      { id: 'a-2', name: 'Helena Ribeiro Costa', gender: 'F', title: 'Juíza Federal', organ: '1ª Vara Federal de Cidade dos Artistas - SJSP' }
+    ];
+
+    const DEFAULT_UNITS = [
+      { id: 'un-correg', sigla: 'CORREGEDORIA', name: 'Corregedoria-Geral de Polícia e Disciplina', type: 'Corregedoria', contact: 'corregedoria@cidadedosartistas.gov.br' },
+      { id: 'un-1bpm', sigla: '1º BPM', name: '1º Batalhão de Polícia Militar Metropolitano', type: 'Batalhão / PM', contact: 'Comando do 1º BPM' },
+      { id: 'un-deic', sigla: 'DEIC', name: 'Divisão Especializada de Investigações Criminais', type: 'Delegacia / PC', contact: 'Autoridade Policial Titular' }
+    ];
 
     const DEFAULT_ROLES = [
       { id: 'r-prodecon-prom', name: 'Promotor(a) de Defesa do Consumidor', organ: 'PRODECON' },
@@ -3092,6 +3199,9 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       docs: safeLoad(STORAGE_KEYS.DOCS, []),
       emails: safeLoad(STORAGE_KEYS.EMAILS, []),
       roles: safeLoad(STORAGE_KEYS.ROLES, DEFAULT_ROLES),
+      courts: safeLoad(STORAGE_KEYS.COURTS, DEFAULT_COURTS),
+      authorities: safeLoad(STORAGE_KEYS.AUTHORITIES, DEFAULT_AUTHORITIES),
+      units: safeLoad(STORAGE_KEYS.UNITS, DEFAULT_UNITS),
       folders: safeLoad(STORAGE_KEYS.FOLDERS, []),
       news: safeLoad(STORAGE_KEYS.NEWS, DEFAULT_NEWS),
       loginLookup: safeLoad(STORAGE_KEYS.LOOKUP, { "procurador.geral@mpsp.mp.br": ADMIN_EMAIL, "procurador.geral@mpf.mp.br": ADMIN_EMAIL }),
@@ -4400,6 +4510,137 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       sel.innerHTML = state.roles.map(r => `<option value="${esc(r.name)}">${esc(r.name)} (${esc(r.organ)})</option>`).join('');
     }
 
+    function computeDocHash(seed) {
+      let h1 = 0xdeadbeef ^ seed.length;
+      let h2 = 0x41c6ce57 ^ seed.length;
+      for (let i = 0; i < seed.length; i++) {
+        const ch = seed.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      const hex = (h2 >>> 0).toString(16).padStart(8, '0').toUpperCase() + (h1 >>> 0).toString(16).padStart(8, '0').toUpperCase();
+      return `${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
+    }
+
+    function generateQrDataUrl(text) {
+      try {
+        if (typeof qrcode === 'function') {
+          const qr = qrcode(0, 'M');
+          qr.addData(String(text || 'MP-CDA'));
+          qr.make();
+          return qr.createDataURL(3, 2);
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function formatAuthorityAddressee(auth) {
+      if (!auth) return '';
+      const isFem = auth.gender === 'F';
+      const titleMapFem = {
+        'Juiz de Direito': 'JUÍZA DE DIREITO',
+        'Juiz Federal': 'JUÍZA FEDERAL',
+        'Desembargador': 'DESEMBARGADORA',
+        'Ministro': 'MINISTRA',
+        'Delegado de Polícia': 'DELEGADA DE POLÍCIA',
+        'Corregedor': 'CORREGEDORA',
+        'Comandante': 'COMANDANTE',
+        'Promotor de Justiça': 'PROMOTORA DE JUSTIÇA',
+        'Procurador': 'PROCURADORA',
+        'Autoridade': 'AUTORIDADE'
+      };
+      const isJudicial = ['Juiz de Direito', 'Juiz Federal', 'Desembargador', 'Ministro', 'Promotor de Justiça', 'Procurador'].includes(auth.title);
+      const tratamento = isJudicial
+        ? (isFem ? 'EXCELENTÍSSIMA SENHORA DOUTORA' : 'EXCELENTÍSSIMO SENHOR DOUTOR')
+        : (isFem ? 'ILUSTRÍSSIMA SENHORA' : 'ILUSTRÍSSIMO SENHOR');
+      const cargoLabel = isFem ? (titleMapFem[auth.title] || auth.title.toUpperCase()) : auth.title.toUpperCase();
+      return `${tratamento} ${auth.name.toUpperCase()}
+${cargoLabel} — ${auth.organ.toUpperCase()}`;
+    }
+
+    function renderAdminCourts() {
+      const box = document.getElementById('admin-courts-list');
+      if (!box) return;
+      if (state.courts.length === 0) {
+        box.innerHTML = '<div class="col-span-full text-xs text-slate-500">Nenhuma vara cadastrada.</div>';
+        return;
+      }
+      box.innerHTML = state.courts.map(c => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-900 truncate">${esc(c.name)}</div>
+            <div class="text-[10px] font-bold text-slate-500">${esc(c.organ)}</div>
+          </div>
+          <button type="button" data-del-court="${esc(c.id)}" class="text-red-600 hover:underline font-semibold text-[11px] shrink-0">Remover</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-del-court]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-court');
+          state.courts = state.courts.filter(x => x.id !== id);
+          safeSave(STORAGE_KEYS.COURTS, state.courts);
+          renderAdminCourts();
+          showToast('Vara removida.');
+        });
+      });
+    }
+
+    function renderAdminAuthorities() {
+      const box = document.getElementById('admin-authorities-list');
+      if (!box) return;
+      if (state.authorities.length === 0) {
+        box.innerHTML = '<div class="col-span-full text-xs text-slate-500">Nenhum contato cadastrado.</div>';
+        return;
+      }
+      box.innerHTML = state.authorities.map(a => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-900 truncate">${esc(a.name)} <span class="ml-1 px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold">${a.gender === 'F' ? 'F' : 'M'}</span></div>
+            <div class="text-[10px] text-slate-500 truncate">${esc(a.title)} • ${esc(a.organ)}</div>
+          </div>
+          <button type="button" data-del-auth="${esc(a.id)}" class="text-red-600 hover:underline font-semibold text-[11px] shrink-0">Remover</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-del-auth]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-auth');
+          state.authorities = state.authorities.filter(x => x.id !== id);
+          safeSave(STORAGE_KEYS.AUTHORITIES, state.authorities);
+          renderAdminAuthorities();
+          showToast('Contato removido.');
+        });
+      });
+    }
+
+    function renderAdminUnits() {
+      const box = document.getElementById('admin-units-list');
+      if (!box) return;
+      if (state.units.length === 0) {
+        box.innerHTML = '<div class="col-span-full text-xs text-slate-500">Nenhuma unidade cadastrada.</div>';
+        return;
+      }
+      box.innerHTML = state.units.map(u => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-900 truncate"><span class="font-mono text-indigo-700 font-bold mr-1">[${esc(u.sigla)}]</span>${esc(u.name)}</div>
+            <div class="text-[10px] text-slate-500 truncate">${esc(u.type)}${u.contact ? ' • ' + esc(u.contact) : ''}</div>
+          </div>
+          <button type="button" data-del-unit="${esc(u.id)}" class="text-red-600 hover:underline font-semibold text-[11px] shrink-0">Remover</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-del-unit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-unit');
+          state.units = state.units.filter(x => x.id !== id);
+          safeSave(STORAGE_KEYS.UNITS, state.units);
+          renderAdminUnits();
+          showToast('Unidade removida.');
+        });
+      });
+    }
+
     function renderAdminRoles() {
       const box = document.getElementById('admin-roles-list');
       if (!box) return;
@@ -4595,7 +4836,29 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
         { key: 'cargo', label: 'Cargo', type: 'text' }
       ];
 
-      container.innerHTML = fields.map(f => {
+      const quickSelectorsHtml = `
+        <div class="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 space-y-2 mb-1">
+          <div class="text-[11px] font-bold text-indigo-950 flex items-center gap-1.5">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-indigo-700"></i>
+            Preenchimento Rápido (Varas, Autoridades e Órgãos SEI)
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            <select id="quick-pick-court" class="w-full px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white text-[11px]">
+              <option value="">Selecionar Vara Judicial...</option>
+              ${state.courts.map(c => `<option value="${esc(c.id)}">[${esc(c.organ)}] ${esc(c.name)}</option>`).join('')}
+            </select>
+            <select id="quick-pick-authority" class="w-full px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white text-[11px]">
+              <option value="">Selecionar Juiz(a) / Autoridade (com gênero M/F)...</option>
+              ${state.authorities.map(a => `<option value="${esc(a.id)}">${esc(a.name)} (${a.gender === 'F' ? 'F' : 'M'}) — ${esc(a.title)}</option>`).join('')}
+            </select>
+            <select id="quick-pick-unit" class="w-full px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white text-[11px]">
+              <option value="">Selecionar Órgão / Unidade Destinatária (SEI)...</option>
+              ${state.units.map(u => `<option value="${esc(u.id)}">[${esc(u.sigla)}] ${esc(u.name)} (${esc(u.type)})</option>`).join('')}
+            </select>
+          </div>
+        </div>`;
+
+      container.innerHTML = quickSelectorsHtml + fields.map(f => {
         const val = esc(state.form[f.key] || '');
         if (f.type === 'textarea') {
           return `
@@ -4619,6 +4882,47 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
           renderPreview();
         });
       });
+
+      const qc = document.getElementById('quick-pick-court');
+      if (qc) qc.addEventListener('change', () => {
+        const c = state.courts.find(x => x.id === qc.value);
+        if (!c) return;
+        const val = `EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DA ${c.name.toUpperCase()}`;
+        state.form.enderecamento = val;
+        const ta = container.querySelector('[data-field="enderecamento"]');
+        if (ta) ta.value = val;
+        renderPreview();
+        showToast('Endereçamento preenchido com a vara selecionada!');
+      });
+
+      const qa = document.getElementById('quick-pick-authority');
+      if (qa) qa.addEventListener('change', () => {
+        const a = state.authorities.find(x => x.id === qa.value);
+        if (!a) return;
+        const val = formatAuthorityAddressee(a);
+        state.form.enderecamento = val;
+        const ta = container.querySelector('[data-field="enderecamento"]');
+        if (ta) ta.value = val;
+        renderPreview();
+        showToast(`Endereçamento ajustado (${a.gender === 'F' ? 'Feminino' : 'Masculino'}) para ${a.name}!`);
+      });
+
+      const qu = document.getElementById('quick-pick-unit');
+      if (qu) qu.addEventListener('change', () => {
+        const u = state.units.find(x => x.id === qu.value);
+        if (!u) return;
+        const endVal = `AO(À) ${u.name.toUpperCase()} (${u.sigla})
+${u.type}${u.contact ? ' — ' + u.contact : ''}`;
+        state.form.enderecamento = endVal;
+        state.form.partePassiva = `${u.sigla} — ${u.name}`;
+        const ta = container.querySelector('[data-field="enderecamento"]');
+        const pp = container.querySelector('[data-field="partePassiva"]');
+        if (ta) ta.value = endVal;
+        if (pp) pp.value = state.form.partePassiva;
+        renderPreview();
+        showToast(`Unidade [${u.sigla}] aplicada ao documento!`);
+      });
+      if (window.lucide) lucide.createIcons();
     }
 
     function formatParagraphs(text) {
@@ -4682,19 +4986,30 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
             <div style="font-size: 11.5px; color: #334155;">${esc(f.cargo)}</div>
             <div style="font-size: 10.5px; color: ${org.accent}; font-weight: 600;">${esc(org.nome)}</div>
           </div>
-          ${state.sigEnabled ? (state.sigMode === 'draw' && state.sigDataUrl
-            ? `<div style="margin: 10px auto 4px auto; max-width: 240px;"><img src="${state.sigDataUrl}" alt="Assinatura digital" style="max-height: 62px; margin: 0 auto; display: block;" /></div>
-               <div style="margin-top: 6px; font-family: 'Inter', Arial, sans-serif; font-size: 9.5px; color: #1e293b;">
-                 <strong>Assinatura Digital Registrada</strong> • Protocolo: ${esc(f.protocolo)}
-               </div>`
-            : `<div style="margin: 12px auto 0 auto; max-width: 390px; border: 1px solid #cbd5e1; border-left: 4px solid #059669; background: #f0fdf4; padding: 7px 12px; text-align: left; font-family: 'Inter', Arial, sans-serif; font-size: 9.5px; color: #064e3b;">
-                 <strong>ASSINADO DIGITALMENTE</strong> — Padrão Eletrônico Institucional<br/>
-                 Signatário: ${esc(f.assinante)} (${esc(f.cargo)})<br/>
-                 Data/Hora: ${esc(new Date().toLocaleString('pt-BR'))} • Verificador: ${esc(f.protocolo)}
-               </div>`
-          ) : `<div style="margin-top: 10px; font-family: 'Inter', Arial, sans-serif; font-size: 9.5px; color: #64748b;">
-            Documento emitido eletronicamente • Protocolo de verificação: ${esc(f.protocolo)}
-          </div>`}
+          ${(() => {
+            if (!state.sigEnabled) {
+              return `<div style="margin-top: 10px; font-family: 'Inter', Arial, sans-serif; font-size: 9.5px; color: #64748b;">
+                Documento emitido eletronicamente • Protocolo de verificação: ${esc(f.protocolo)}
+              </div>`;
+            }
+            const verifCode = computeDocHash(`${org.sigla}|${f.protocolo}|${f.assinante}|${f.data}|${tpl.id}`);
+            const qrPayload = `AUTENTICIDADE MP CDA | Orgao: ${org.sigla} | Prot: ${f.protocolo} | Signatario: ${f.assinante} | Data: ${formatDateBR(f.data)} | Verificador: ${verifCode}`;
+            const qrImg = generateQrDataUrl(qrPayload);
+            const drawnHtml = (state.sigMode === 'draw' && state.sigDataUrl)
+              ? `<div style="margin: 8px auto 6px auto; max-width: 240px;"><img src="${state.sigDataUrl}" alt="Assinatura digital" style="max-height: 58px; margin: 0 auto; display: block;" /></div>`
+              : '';
+            return `${drawnHtml}
+              <div style="margin: 12px auto 0 auto; max-width: 470px; border: 1px solid #cbd5e1; border-left: 4px solid #047857; background: #f8fafc; padding: 8px 12px; display: flex; align-items: center; gap: 12px; text-align: left; font-family: 'Inter', Arial, sans-serif;">
+                ${qrImg ? `<img src="${qrImg}" alt="QR Code de autenticidade" style="width: 68px; height: 68px; border: 1px solid #e2e8f0; border-radius: 4px; background: #fff; flex-shrink: 0;" />` : ''}
+                <div style="font-size: 9.3px; color: #1e293b; line-height: 1.45;">
+                  <div style="font-weight: 800; color: #064e3b; font-size: 9.8px; letter-spacing: 0.2px;">DOCUMENTO ASSINADO DIGITALMENTE</div>
+                  <div>Signatário: <strong>${esc(f.assinante)}</strong> (${esc(f.cargo)})</div>
+                  <div>Órgão: ${esc(org.sigla)} • Data: ${esc(formatDateBR(f.data))}</div>
+                  <div>Protocolo: <strong>${esc(f.protocolo)}</strong> • Código Verificador: <strong style="font-family: monospace; color: #047857;">${esc(verifCode)}</strong></div>
+                  <div style="font-size: 8.4px; color: #64748b; margin-top: 2px;">A autenticidade pode ser conferida pelo QR Code ou código verificador acima.</div>
+                </div>
+              </div>`;
+          })()}
         </div>
 
         <!-- FOOTER -->
@@ -5122,6 +5437,9 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
 
       populateRolesDropdown();
       renderAdminRoles();
+      renderAdminCourts();
+      renderAdminAuthorities();
+      renderAdminUnits();
       renderAdminEmails();
       renderAdminLogs();
     }
@@ -5582,6 +5900,46 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
           syncSidebarToggleUI();
         }
       });
+      document.getElementById('admin-court-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('new-court-name').value.trim();
+        const organ = document.getElementById('new-court-organ').value;
+        if (!name) return;
+        state.courts.push({ id: 'c-' + Date.now(), name, organ });
+        safeSave(STORAGE_KEYS.COURTS, state.courts);
+        e.target.reset();
+        renderAdminCourts();
+        showToast(`Vara "${name}" salva!`);
+      });
+
+      document.getElementById('admin-authority-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('new-auth-name').value.trim();
+        const gender = document.getElementById('new-auth-gender').value;
+        const title = document.getElementById('new-auth-title').value;
+        const organ = document.getElementById('new-auth-organ').value.trim();
+        if (!name || !organ) return;
+        state.authorities.push({ id: 'a-' + Date.now(), name, gender, title, organ });
+        safeSave(STORAGE_KEYS.AUTHORITIES, state.authorities);
+        e.target.reset();
+        renderAdminAuthorities();
+        showToast(`Contato "${name}" adicionado!`);
+      });
+
+      document.getElementById('admin-unit-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const sigla = document.getElementById('new-unit-sigla').value.trim().toUpperCase();
+        const name = document.getElementById('new-unit-name').value.trim();
+        const type = document.getElementById('new-unit-type').value;
+        const contact = document.getElementById('new-unit-contact').value.trim();
+        if (!sigla || !name) return;
+        state.units.push({ id: 'un-' + Date.now(), sigla, name, type, contact });
+        safeSave(STORAGE_KEYS.UNITS, state.units);
+        e.target.reset();
+        renderAdminUnits();
+        showToast(`Unidade [${sigla}] criada!`);
+      });
+
       document.getElementById('admin-role-form').addEventListener('submit', e => {
         e.preventDefault();
         const name = document.getElementById('new-role-name').value.trim();
