@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistema Integrado do Ministério Público — Cidade dos Artistas - SP</title>
+  <title>Sistema Integrado de Justiça — Cidade dos Artistas - SP</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -311,17 +311,24 @@
           Portal Unificado • Cidade dos Artistas - SP
         </div>
         <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
-          Sistema de Emissão de Peças do Ministério Público
+          Sistema Integrado de Justiça
         </h1>
         <p class="mt-4 text-slate-300 text-sm lg:text-base leading-relaxed">
-          Plataforma integrada para elaboração, padronização e controle de peças processuais e atos extrajudiciais do <strong class="text-white">MPSP</strong>, <strong class="text-white">MPF</strong> e <strong class="text-white">PGR</strong>, com acesso segmentado por órgão e suporte a múltiplos vínculos institucionais.
+          Plataforma unificada para elaboração, padronização e controle de peças processuais, decisões e atos institucionais de <strong class="text-white">MPSP</strong>, <strong class="text-white">MPF</strong>, <strong class="text-white">PGR</strong>, <strong class="text-white">PRODECON</strong>, <strong class="text-white">DPESP</strong>, <strong class="text-white">Advocacia</strong>, <strong class="text-white">TJSP</strong>, <strong class="text-white">TRF-3</strong>, <strong class="text-white">STJ</strong> e <strong class="text-white">OAB</strong>.
         </p>
 
-        <!-- Real-life Logo Showcase -->
-        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="bg-white rounded-xl p-3 flex items-center justify-center shadow-lg border border-white/20 h-20" data-logo-slot="MPSP"></div>
-          <div class="bg-white rounded-xl p-3 flex items-center justify-center shadow-lg border border-white/20 h-20" data-logo-slot="MPF"></div>
-          <div class="bg-white rounded-xl p-3 flex items-center justify-center shadow-lg border border-white/20 h-20" data-logo-slot="PGR"></div>
+        <!-- Real-life Logo Showcase (All 10 Institutions) -->
+        <div class="mt-7 grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <div class="bg-white rounded-xl p-2 flex items-center justify-center shadow-lg border border-white/20 h-14 overflow-hidden" data-logo-slot="MPSP" title="MPSP"></div>
+          <div class="bg-white rounded-xl p-2 flex items-center justify-center shadow-lg border border-white/20 h-14 overflow-hidden" data-logo-slot="MPF" title="MPF"></div>
+          <div class="bg-white rounded-xl p-2 flex items-center justify-center shadow-lg border border-white/20 h-14 overflow-hidden" data-logo-slot="PGR" title="PGR"></div>
+          <div class="bg-white rounded-xl p-2 flex items-center justify-center shadow-lg border border-white/20 h-14 overflow-hidden" data-logo-slot="PRODECON" title="PRODECON"></div>
+          <div class="bg-white rounded-xl p-2 flex items-center justify-center shadow-lg border border-white/20 h-14 overflow-hidden" data-logo-slot="DPESP" title="DPESP"></div>
+          <div class="bg-white rounded-xl p-2 flex items-center justify-center shadow-lg border border-white/20 h-14 overflow-hidden" data-logo-slot="ADV" title="Advocacia Privada"></div>
+          <div class="bg-white rounded-xl p-2 flex items-center justify-center shadow-lg border border-white/20 h-14 overflow-hidden" data-logo-slot="TJSP" title="TJSP"></div>
+          <div class="bg-white rounded-xl p-2 flex items-center justify-center shadow-lg border border-white/20 h-14 overflow-hidden" data-logo-slot="TRF3" title="TRF-3"></div>
+          <div class="bg-white rounded-xl p-2 flex items-center justify-center shadow-lg border border-white/20 h-14 overflow-hidden" data-logo-slot="STJ" title="STJ"></div>
+          <div class="bg-white rounded-xl p-2 flex items-center justify-center shadow-lg border border-white/20 h-14 overflow-hidden" data-logo-slot="OAB" title="OAB-SP"></div>
         </div>
       </div>
 
@@ -331,8 +338,8 @@
           <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Somente Cadastrados</div>
         </div>
         <div>
-          <div class="text-2xl font-extrabold text-white">3</div>
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Órgãos Oficiais</div>
+          <div class="text-2xl font-extrabold text-white">10</div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Instituições</div>
         </div>
         <div>
           <div class="text-lg font-extrabold text-emerald-400 flex items-center justify-center gap-1" id="auth-firebase-badge"><i data-lucide="database" class="w-4 h-4"></i>Local</div>
@@ -361,7 +368,7 @@
         <div id="login-panel" class="p-6 lg:p-8">
           <div class="flex items-center gap-2 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mb-4">
             <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
-            <span>Acesso exclusivo para membros do Ministério Público</span>
+            <span>Acesso exclusivo para membros do Sistema de Justiça</span>
           </div>
 
           <h2 class="text-xl font-bold text-slate-900">Identificação Institucional</h2>
@@ -434,6 +441,12 @@
                   <input type="checkbox" name="reg-org" value="PRODECON" class="accent-emerald-700" />
                   <span>PRODECON</span>
                 </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold"><input type="checkbox" name="reg-org" value="DPESP" class="accent-green-700" /><span>DPESP</span></label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold"><input type="checkbox" name="reg-org" value="ADV" class="accent-amber-800" /><span>ADV</span></label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold"><input type="checkbox" name="reg-org" value="TJSP" class="accent-rose-900" /><span>TJSP</span></label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold"><input type="checkbox" name="reg-org" value="TRF3" class="accent-sky-800" /><span>TRF-3</span></label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold"><input type="checkbox" name="reg-org" value="STJ" class="accent-amber-700" /><span>STJ</span></label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold"><input type="checkbox" name="reg-org" value="OAB" class="accent-red-800" /><span>OAB</span></label>
               </div>
             </div>
             <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
@@ -516,9 +529,9 @@
       <div class="sidebar-header h-16 px-4 flex items-center justify-between gap-2 border-b border-slate-800 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" id="sidebar-brand-trigger" title="Expandir/recolher menu lateral">
           <div class="bg-white rounded-lg px-1.5 py-1 h-9 flex items-center justify-center shrink-0 overflow-hidden" id="header-organ-logo"></div>
-          <div id="header-organ-badge-mini" class="h-9 min-w-[44px] px-2 rounded-lg items-center justify-center text-[11px] font-black tracking-tight text-white shadow-xs shrink-0">MP</div>
+          <div id="header-organ-badge-mini" class="h-9 min-w-[44px] px-2 rounded-lg items-center justify-center text-[11px] font-black tracking-tight text-white shadow-xs shrink-0">SIJ</div>
           <div class="sidebar-brand-text min-w-0">
-            <div class="text-xs font-extrabold leading-tight truncate text-white" id="header-organ-title">Ministério Público</div>
+            <div class="text-xs font-extrabold leading-tight truncate text-white" id="header-organ-title">Sistema de Justiça</div>
             <div class="text-[10px] text-slate-400 truncate">Cidade dos Artistas - SP</div>
           </div>
         </div>
@@ -573,9 +586,9 @@
         <div id="sidebar-institucional-group" class="hidden">
           <div class="sidebar-section-title px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Institucional</div>
           <div class="space-y-1">
-            <button type="button" data-nav="admin" id="nav-admin-btn" title="Gestão MP" class="nav-btn relative hidden w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-amber-300 hover:text-amber-200 hover:bg-slate-800/80">
+            <button type="button" data-nav="admin" id="nav-admin-btn" title="Gestão Institucional" class="nav-btn relative hidden w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-amber-300 hover:text-amber-200 hover:bg-slate-800/80">
               <i data-lucide="landmark" class="w-4 h-4 shrink-0"></i>
-              <span class="sidebar-label truncate flex-1 text-left">Gestão MP</span>
+              <span class="sidebar-label truncate flex-1 text-left">Gestão</span>
               <span id="pending-count-badge" class="sidebar-badge hidden ml-auto px-1.5 py-0.5 rounded-full text-[10px] bg-amber-500 text-slate-950 font-bold">0</span>
             </button>
           </div>
@@ -624,7 +637,7 @@
       <!-- Main View Container -->
       <main class="flex-1 max-w-[1440px] w-full mx-auto p-4 lg:p-6">
 
-      <!-- VIEW 0A: HOME PORTAL (ESTILO SITE OFICIAL DO MP) -->
+      <!-- VIEW 0A: HOME PORTAL (SISTEMA INTEGRADO DE JUSTIÇA) -->
       <section id="view-home" class="space-y-6">
         <div id="home-hero-banner" class="rounded-2xl p-6 lg:p-10 text-white shadow-lg relative overflow-hidden"></div>
 
@@ -645,6 +658,18 @@
             <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Notícias Publicadas</div>
             <div class="text-3xl font-extrabold text-slate-900 mt-1" id="home-stat-news">0</div>
           </div>
+        </div>
+
+        <!-- Instituições Integradas (10 órgãos) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="landmark" class="w-4 h-4 text-slate-600"></i>Instituições Integradas</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Selecione uma instituição habilitada no seu perfil para alternar o ambiente e acessar os modelos oficiais.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold self-start sm:self-auto" id="home-total-templates-badge">0 modelos totais</span>
+          </div>
+          <div id="home-organs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -777,7 +802,7 @@
                 <span id="editor-organ-badge" class="px-2 py-0.5 rounded text-[11px] font-bold text-white bg-slate-800">MPSP</span>
                 <h2 id="editor-template-title" class="text-base lg:text-lg font-bold text-slate-900 truncate">Selecione um modelo</h2>
               </div>
-              <p id="editor-template-meta" class="text-xs text-slate-500 truncate">Base legal e estrutura oficial do Ministério Público.</p>
+              <p id="editor-template-meta" class="text-xs text-slate-500 truncate">Base legal e estrutura oficial do Sistema de Justiça.</p>
             </div>
           </div>
 
@@ -904,7 +929,7 @@
             <div>
               <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                 <i data-lucide="award" class="w-4 h-4 text-slate-700"></i>
-                Cargos do Ministério Público
+                Cargos Institucionais
               </h3>
               <p class="text-xs text-slate-500 mt-0.5">Crie e gerencie os cargos oficiais disponíveis para atribuição aos membros do MPSP, MPF e PGR.</p>
             </div>
@@ -918,6 +943,12 @@
               <option value="MPF">MPF</option>
               <option value="PGR">PGR</option>
               <option value="PRODECON">PRODECON</option>
+              <option value="DPESP">DPESP (Defensoria)</option>
+              <option value="ADV">ADV (Advocacia Privada)</option>
+              <option value="TJSP">TJSP</option>
+              <option value="TRF3">TRF-3</option>
+              <option value="STJ">STJ</option>
+              <option value="OAB">OAB</option>
             </select>
             <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap">Adicionar Cargo</button>
           </form>
@@ -940,6 +971,12 @@
               <option value="MPF">MPF (Federal)</option>
               <option value="PGR">PGR (Superior / STF)</option>
               <option value="PRODECON">PRODECON (Consumidor)</option>
+              <option value="DPESP">DPESP (Defensoria)</option>
+              <option value="ADV">ADV (Advocacia Privada)</option>
+              <option value="TJSP">TJSP</option>
+              <option value="TRF3">TRF-3</option>
+              <option value="STJ">STJ</option>
+              <option value="OAB">OAB</option>
               <option value="GERAL">Geral</option>
             </select>
             <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Adicionar Vara</button>
@@ -1025,7 +1062,7 @@
                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15" />
             </div>
             <div class="md:col-span-3">
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Cargo do Ministério Público</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Cargo Institucional</label>
               <select id="cu-role" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"></select>
             </div>
             <div class="md:col-span-3">
@@ -1048,6 +1085,12 @@
                 <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="MPF" class="accent-indigo-900" /> MPF</label>
                 <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="PGR" class="accent-blue-950" /> PGR</label>
                 <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="PRODECON" class="accent-emerald-700" /> PRODECON</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="DPESP" class="accent-green-700" /> DPESP</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="ADV" class="accent-amber-800" /> ADV</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="TJSP" class="accent-rose-900" /> TJSP</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="TRF3" class="accent-sky-800" /> TRF-3</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="STJ" class="accent-amber-700" /> STJ</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" name="cu-org" value="OAB" class="accent-red-800" /> OAB</label>
                 <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer ml-3 text-amber-800"><input type="checkbox" id="cu-can-manage" class="accent-amber-600" /> Pode gerenciar membros e cargos</label>
               </div>
             </div>
@@ -1297,6 +1340,190 @@
                <path d="M19.5 32.8 L23.5 36.8 L31 28.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                <text x="58" y="36" font-family="Arial Black, Inter, Arial, sans-serif" font-weight="900" font-size="28" letter-spacing="-0.8" fill="#064e3b">PRODECON</text>
                <text x="59" y="51" font-family="Arial, sans-serif" font-weight="700" font-size="10.2" letter-spacing="0.3" fill="#047857">PROGRAMA DE DEFESA DO CONSUMIDOR</text>
+             </svg>`
+      },
+      DPESP: {
+        id: 'DPESP',
+        sigla: 'DPESP',
+        nome: 'Defensoria Pública do Estado de São Paulo',
+        unidade: 'Unidade Regional de Cidade dos Artistas - SP',
+        local: 'Cidade dos Artistas - SP',
+        endereco: 'Av. dos Direitos Humanos, nº 210, Centro — Cidade dos Artistas - SP • CEP 01030-000',
+        contato: 'Tel.: (11) 3000-0500 • E-mail: regional.cda@defensoria.sp.def.br',
+        accent: '#15803d',
+        accentDark: '#14532d',
+        badgeBg: 'bg-green-700',
+        borderClass: 'border-green-700',
+        softBg: 'bg-green-50',
+        softText: 'text-green-900',
+        cargoPadrao: 'Defensor(a) Público(a) do Estado',
+        juizoPadrao: 'EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DE DIREITO DA ___ VARA DA COMARCA DE CIDADE DOS ARTISTAS - SP',
+        logoSvg: (compact = false) => compact
+          ? `<svg viewBox="0 0 210 48" class="h-7 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="DPESP">
+               <rect x="0" y="6" width="36" height="36" rx="8" fill="#15803d"/>
+               <path d="M18 12 L28 18 V30 L18 36 L8 30 V18 Z" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+               <text x="18" y="28" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="11" fill="#ffffff">DP</text>
+               <text x="44" y="25" font-family="Arial Black, sans-serif" font-weight="900" font-size="19" fill="#14532d">DPESP</text>
+               <text x="45" y="37" font-family="Arial, sans-serif" font-weight="700" font-size="7.8" fill="#15803d">DEFENSORIA PÚBLICA</text>
+             </svg>`
+          : `<svg viewBox="0 0 270 66" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Defensoria Pública de São Paulo">
+               <rect x="2" y="10" width="46" height="46" rx="11" fill="#15803d"/>
+               <path d="M25 18 L39 25 V41 L25 48 L11 41 V25 Z" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+               <text x="25" y="38" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="14" fill="#ffffff">DP</text>
+               <text x="58" y="36" font-family="Arial Black, sans-serif" font-weight="900" font-size="28" fill="#14532d">DPESP</text>
+               <text x="59" y="51" font-family="Arial, sans-serif" font-weight="700" font-size="9.5" fill="#15803d">DEFENSORIA PÚBLICA DO ESTADO DE SP</text>
+             </svg>`
+      },
+      ADV: {
+        id: 'ADV',
+        sigla: 'ADV',
+        nome: 'Advocacia Privada',
+        unidade: 'Escritório de Advocacia & Consultoria Jurídica — Cidade dos Artistas - SP',
+        local: 'Cidade dos Artistas - SP',
+        endereco: 'Rua da Justiça, nº 88, Sala 402 — Cidade dos Artistas - SP • CEP 01040-000',
+        contato: 'Tel.: (11) 3000-0600 • E-mail: contato@advocacia.adv.br',
+        accent: '#92400e',
+        accentDark: '#78350f',
+        badgeBg: 'bg-amber-800',
+        borderClass: 'border-amber-800',
+        softBg: 'bg-amber-50',
+        softText: 'text-amber-900',
+        cargoPadrao: 'Advogado(a) — OAB/SP',
+        juizoPadrao: 'EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DE DIREITO DA ___ VARA DA COMARCA DE CIDADE DOS ARTISTAS - SP',
+        logoSvg: (compact = false) => compact
+          ? `<svg viewBox="0 0 210 48" class="h-7 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="ADV">
+               <rect x="0" y="6" width="36" height="36" rx="8" fill="#92400e"/>
+               <path d="M18 13 V33 M10 20 H26 M12 20 L10 27 H14 Z M24 20 L22 27 H26 Z" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+               <text x="44" y="25" font-family="Arial Black, sans-serif" font-weight="900" font-size="19" fill="#78350f">ADV</text>
+               <text x="45" y="37" font-family="Arial, sans-serif" font-weight="700" font-size="7.8" fill="#92400e">ADVOCACIA PRIVADA</text>
+             </svg>`
+          : `<svg viewBox="0 0 250 66" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Advocacia Privada">
+               <rect x="2" y="10" width="46" height="46" rx="11" fill="#92400e"/>
+               <path d="M25 18 V44 M14 27 H36 M16 27 L13 36 H19 Z M34 27 L31 36 H37 Z" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+               <text x="58" y="36" font-family="Arial Black, sans-serif" font-weight="900" font-size="28" fill="#78350f">ADV</text>
+               <text x="59" y="51" font-family="Arial, sans-serif" font-weight="700" font-size="10.2" fill="#92400e">ADVOCACIA PRIVADA</text>
+             </svg>`
+      },
+      TJSP: {
+        id: 'TJSP',
+        sigla: 'TJSP',
+        nome: 'Tribunal de Justiça do Estado de São Paulo',
+        unidade: 'Comarca de Cidade dos Artistas — Poder Judiciário de SP',
+        local: 'Cidade dos Artistas - SP',
+        endereco: 'Praça da Sé / Fórum de Cidade dos Artistas - SP • CEP 01050-000',
+        contato: 'Tel.: (11) 3000-0700 • Portal: www.tjsp.jus.br',
+        accent: '#881337',
+        accentDark: '#4c0519',
+        badgeBg: 'bg-rose-900',
+        borderClass: 'border-rose-900',
+        softBg: 'bg-rose-50',
+        softText: 'text-rose-950',
+        cargoPadrao: 'Juiz(a) de Direito',
+        juizoPadrao: 'PODER JUDICIÁRIO — TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO',
+        logoSvg: (compact = false) => compact
+          ? `<svg viewBox="0 0 210 48" class="h-7 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="TJSP">
+               <rect x="0" y="6" width="36" height="36" rx="8" fill="#881337"/>
+               <text x="18" y="29" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="14" fill="#fde68a">TJ</text>
+               <text x="44" y="25" font-family="Arial Black, sans-serif" font-weight="900" font-size="19" fill="#4c0519">TJSP</text>
+               <text x="45" y="37" font-family="Arial, sans-serif" font-weight="700" font-size="7.5" fill="#881337">JUSTIÇA DE SÃO PAULO</text>
+             </svg>`
+          : `<svg viewBox="0 0 270 66" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Tribunal de Justiça de São Paulo">
+               <rect x="2" y="10" width="46" height="46" rx="11" fill="#881337"/>
+               <text x="25" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="20" fill="#fde68a">TJ</text>
+               <text x="58" y="36" font-family="Arial Black, sans-serif" font-weight="900" font-size="28" fill="#4c0519">TJSP</text>
+               <text x="59" y="51" font-family="Arial, sans-serif" font-weight="700" font-size="9.5" fill="#881337">TRIBUNAL DE JUSTIÇA DE SÃO PAULO</text>
+             </svg>`
+      },
+      TRF3: {
+        id: 'TRF3',
+        sigla: 'TRF3',
+        nome: 'Tribunal Regional Federal da 3ª Região',
+        unidade: 'Justiça Federal da 3ª Região — Subseção Cidade dos Artistas - SP',
+        local: 'Cidade dos Artistas / São Paulo - SP',
+        endereco: 'Av. Paulista, nº 1842 — Bela Vista, São Paulo - SP • CEP 01310-936',
+        contato: 'Tel.: (11) 3012-1000 • Portal: www.trf3.jus.br',
+        accent: '#075985',
+        accentDark: '#0c4a6e',
+        badgeBg: 'bg-sky-800',
+        borderClass: 'border-sky-800',
+        softBg: 'bg-sky-50',
+        softText: 'text-sky-950',
+        cargoPadrao: 'Desembargador(a) Federal / Juiz(a) Federal',
+        juizoPadrao: 'PODER JUDICIÁRIO — TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO',
+        logoSvg: (compact = false) => compact
+          ? `<svg viewBox="0 0 210 48" class="h-7 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="TRF3">
+               <rect x="0" y="6" width="36" height="36" rx="8" fill="#075985"/>
+               <text x="18" y="29" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="11" fill="#ffffff">TRF3</text>
+               <text x="44" y="25" font-family="Arial Black, sans-serif" font-weight="900" font-size="19" fill="#0c4a6e">TRF-3</text>
+               <text x="45" y="37" font-family="Arial, sans-serif" font-weight="700" font-size="7.6" fill="#075985">JUSTIÇA FEDERAL 3ª REG.</text>
+             </svg>`
+          : `<svg viewBox="0 0 275 66" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Tribunal Regional Federal da 3ª Região">
+               <rect x="2" y="10" width="46" height="46" rx="11" fill="#075985"/>
+               <text x="25" y="38" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="13" fill="#ffffff">TRF3</text>
+               <text x="58" y="36" font-family="Arial Black, sans-serif" font-weight="900" font-size="28" fill="#0c4a6e">TRF-3</text>
+               <text x="59" y="51" font-family="Arial, sans-serif" font-weight="700" font-size="9.4" fill="#075985">TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO</text>
+             </svg>`
+      },
+      STJ: {
+        id: 'STJ',
+        sigla: 'STJ',
+        nome: 'Superior Tribunal de Justiça',
+        unidade: 'Tribunal da Cidadania — Brasília - DF',
+        local: 'Brasília - DF',
+        endereco: 'SAFS Quadra 06 Lote 01 Trecho III — Brasília - DF • CEP 70095-900',
+        contato: 'Tel.: (61) 3319-8000 • Portal: www.stj.jus.br',
+        accent: '#b45309',
+        accentDark: '#1e293b',
+        badgeBg: 'bg-amber-700',
+        borderClass: 'border-amber-700',
+        softBg: 'bg-amber-50',
+        softText: 'text-slate-900',
+        cargoPadrao: 'Ministro(a) do Superior Tribunal de Justiça',
+        juizoPadrao: 'PODER JUDICIÁRIO — SUPERIOR TRIBUNAL DE JUSTIÇA',
+        logoSvg: (compact = false) => compact
+          ? `<svg viewBox="0 0 210 48" class="h-7 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="STJ">
+               <rect x="0" y="6" width="36" height="36" rx="8" fill="#1e293b"/>
+               <rect x="3" y="9" width="30" height="30" rx="6" fill="none" stroke="#d97706" stroke-width="1.6"/>
+               <text x="18" y="29" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="13" fill="#fde68a">STJ</text>
+               <text x="44" y="25" font-family="Arial Black, sans-serif" font-weight="900" font-size="19" fill="#1e293b">STJ</text>
+               <text x="45" y="37" font-family="Arial, sans-serif" font-weight="700" font-size="7.5" fill="#b45309">TRIBUNAL DA CIDADANIA</text>
+             </svg>`
+          : `<svg viewBox="0 0 270 66" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Superior Tribunal de Justiça">
+               <rect x="2" y="10" width="46" height="46" rx="11" fill="#1e293b"/>
+               <rect x="6" y="14" width="38" height="38" rx="8" fill="none" stroke="#d97706" stroke-width="2"/>
+               <text x="25" y="39" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="17" fill="#fde68a">STJ</text>
+               <text x="58" y="36" font-family="Arial Black, sans-serif" font-weight="900" font-size="28" fill="#1e293b">STJ</text>
+               <text x="59" y="51" font-family="Arial, sans-serif" font-weight="700" font-size="9.6" fill="#b45309">SUPERIOR TRIBUNAL DE JUSTIÇA</text>
+             </svg>`
+      },
+      OAB: {
+        id: 'OAB',
+        sigla: 'OAB',
+        nome: 'Ordem dos Advogados do Brasil',
+        unidade: 'Subseção Cidade dos Artistas — Seccional São Paulo (OAB/SP)',
+        local: 'Cidade dos Artistas - SP',
+        endereco: 'Rua Maria Paula / Casa da Advocacia de Cidade dos Artistas - SP • CEP 01060-000',
+        contato: 'Tel.: (11) 3000-0800 • Portal: www.oabsp.org.br',
+        accent: '#991b1b',
+        accentDark: '#7f1d1d',
+        badgeBg: 'bg-red-800',
+        borderClass: 'border-red-800',
+        softBg: 'bg-red-50',
+        softText: 'text-red-950',
+        cargoPadrao: 'Presidente / Conselheiro(a) — OAB/SP',
+        juizoPadrao: 'ORDEM DOS ADVOGADOS DO BRASIL — SECCIONAL SÃO PAULO',
+        logoSvg: (compact = false) => compact
+          ? `<svg viewBox="0 0 210 48" class="h-7 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="OAB">
+               <rect x="0" y="6" width="36" height="36" rx="8" fill="#991b1b"/>
+               <text x="18" y="29" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="13" fill="#ffffff">OAB</text>
+               <text x="44" y="25" font-family="Arial Black, sans-serif" font-weight="900" font-size="19" fill="#7f1d1d">OAB</text>
+               <text x="45" y="37" font-family="Arial, sans-serif" font-weight="700" font-size="7.6" fill="#991b1b">SECCIONAL SÃO PAULO</text>
+             </svg>`
+          : `<svg viewBox="0 0 265 66" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Ordem dos Advogados do Brasil">
+               <rect x="2" y="10" width="46" height="46" rx="11" fill="#991b1b"/>
+               <text x="25" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="16" fill="#ffffff">OAB</text>
+               <text x="58" y="36" font-family="Arial Black, sans-serif" font-weight="900" font-size="28" fill="#7f1d1d">OAB/SP</text>
+               <text x="59" y="51" font-family="Arial, sans-serif" font-weight="700" font-size="9.5" fill="#991b1b">ORDEM DOS ADVOGADOS DO BRASIL</text>
              </svg>`
       }
     };
@@ -2973,6 +3200,2364 @@
           fundamentacao: 'Expedida nos termos do procedimento administrativo consumerista vigente.',
           pedidos: 'Encaminhem-se os autos para cumprimento da penalidade ou inscrição em dívida ativa.'
         }
+      },
+      // === DPESP — DEFENSORIA PÚBLICA (6 MODELOS) ===
+      {
+        id: 'dpesp-hc', organ: 'DPESP', category: 'Criminal / Defesa',
+        title: 'Habeas Corpus com Pedido Liminar',
+        legalRef: 'Art. 5º, LXVIII, da CF • Art. 647 do CPP',
+        summary: 'Remédio constitucional para cessar prisão ilegal ou constrangimento à liberdade de locomoção.',
+        defaultFields: {
+          enderecamento: 'EGRÉGIO TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO',
+          processo: 'Processo de Origem nº 0000/2026',
+          autor: 'Defensoria Pública do Estado de São Paulo (Impetrante)',
+          partePassiva: 'Juízo de 1º Grau (Autoridade Coatora)',
+          assunto: 'Impetração de Habeas Corpus com Liminar',
+          fatos: 'O paciente encontra-se submetido a constrangimento ilegal decorrente de prisão preventiva desprovida de fundamentação concreta.',
+          fundamentacao: 'Ausentes os requisitos do art. 312 do CPP, impõe-se a imediata revogação da custódia cautelar nos termos do art. 5º, LXVIII, da Constituição.',
+          pedidos: 'Requer-se a concessão liminar da ordem para expedição imediata de alvará de soltura.'
+        }
+      },
+      {
+        id: 'dpesp-resposta-acusacao', organ: 'DPESP', category: 'Criminal / Defesa',
+        title: 'Resposta à Acusação (Art. 396-A CPP)',
+        legalRef: 'Arts. 396 e 396-A do CPP',
+        summary: 'Primeira defesa escrita após recebimento da denúncia, com preliminares e rol de testemunhas.',
+        defaultFields: {
+          enderecamento: ORGANS.DPESP.juizoPadrao,
+          processo: 'Ação Penal nº 0000/2026',
+          autor: 'Defensoria Pública do Estado de São Paulo',
+          partePassiva: 'Assistido(a) / Acusado(a)',
+          assunto: 'Resposta à Acusação',
+          fatos: 'O assistido foi denunciado pelo órgão acusatório, apresentando sua versão dos fatos e provas de defesa.',
+          fundamentacao: 'Requer-se análise de eventual absolvição sumária (art. 397 CPP) e garantia plena do contraditório e ampla defesa.',
+          pedidos: 'Requer-se a rejeição da denúncia/absolvição sumária ou, subsidiariamente, a intimação das testemunhas arroladas.'
+        }
+      },
+      {
+        id: 'dpesp-liberdade', organ: 'DPESP', category: 'Criminal / Defesa',
+        title: 'Pedido de Liberdade Provisória / Revogação de Prisão',
+        legalRef: 'Arts. 310, 316 e 321 do CPP',
+        summary: 'Requerimento de soltura ou substituição da preventiva por cautelares diversas da prisão.',
+        defaultFields: {
+          enderecamento: ORGANS.DPESP.juizoPadrao,
+          processo: 'Autos nº 0000/2026',
+          autor: 'Defensoria Pública do Estado de São Paulo',
+          partePassiva: 'Assistido(a)',
+          assunto: 'Pedido de Liberdade Provisória',
+          fatos: 'O assistido possui residência fixa, bons antecedentes e não oferece risco à ordem pública ou instrução penal.',
+          fundamentacao: 'A prisão cautelar é medida extrema (ultima ratio), plenamente substituível pelas cautelares do art. 319 do CPP.',
+          pedidos: 'Requer-se a revogação da prisão preventiva e expedição de alvará de soltura.'
+        }
+      },
+      {
+        id: 'dpesp-alimentos-guarda', organ: 'DPESP', category: 'Cível e Família',
+        title: 'Ação de Alimentos, Guarda e Convivência',
+        legalRef: 'Lei 5.478/1968 • Código Civil',
+        summary: 'Ação familiar gratuita em favor de assistido vulnerável para fixação de pensão e guarda.',
+        defaultFields: {
+          enderecamento: 'EXCELENTÍSSIMO(A) SENHOR(A) JUIZ(A) DE DIREITO DA VARA DE FAMÍLIA DE CIDADE DOS ARTISTAS - SP',
+          processo: 'Distribuição Livre',
+          autor: 'Assistido(a) representado pela Defensoria Pública',
+          partePassiva: 'Genitor(a) / Requerido(a)',
+          assunto: 'Ação de Alimentos e Regulamentação de Guarda',
+          fatos: 'Demonstra-se a necessidade do alimentando e a possibilidade financeira do requerido.',
+          fundamentacao: 'Com fulcro no binômio necessidade-possibilidade (art. 1.694 do CC) e no melhor interesse do menor.',
+          pedidos: 'Requer-se a fixação de alimentos provisórios, concessão da gratuidade judiciária e procedência do pedido.'
+        }
+      },
+      {
+        id: 'dpesp-apelacao', organ: 'DPESP', category: 'Criminal / Defesa',
+        title: 'Razões de Apelação Criminal (Defesa)',
+        legalRef: 'Art. 593 do CPP',
+        summary: 'Recurso defensivo buscando absolvição, desclassificação ou redução da pena.',
+        defaultFields: {
+          enderecamento: 'EGRÉGIO TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO',
+          processo: 'Apelação nº 0000/2026',
+          autor: 'Defensoria Pública do Estado de São Paulo (Apelante)',
+          partePassiva: 'Ministério Público (Apelado)',
+          assunto: 'Razões de Apelação Defensiva',
+          fatos: 'A prova colhida em juízo não demonstra autoria e materialidade com a certeza exigida para condenação.',
+          fundamentacao: 'Impõe-se a aplicação do princípio in dubio pro reo (art. 386, VII, CPP) ou ajuste da dosimetria penal.',
+          pedidos: 'Requer-se o provimento do recurso para absolvição do apelante.'
+        }
+      },
+      {
+        id: 'dpesp-oficio', organ: 'DPESP', category: 'Cível e Família',
+        title: 'Ofício Requisitório da Defensoria Pública',
+        legalRef: 'Art. 128, X, da LC 80/1994',
+        summary: 'Requisição oficial de documentos, prontuários ou informações a órgãos públicos.',
+        defaultFields: {
+          enderecamento: 'AO ÓRGÃO / AUTORIDADE DESTINATÁRIA',
+          processo: 'Atendimento PAJ nº 0000/2026',
+          autor: 'Defensoria Pública do Estado de São Paulo',
+          partePassiva: 'Autoridade Requisitada',
+          assunto: 'Requisição de Documentos e Informações',
+          fatos: 'Necessita-se da documentação especificada para instrução de defesa judicial de pessoa hipossuficiente.',
+          fundamentacao: 'O poder requisitório da Defensoria Pública decorre do art. 128, inciso X, da LC nº 80/1994.',
+          pedidos: 'Solicita-se o envio das informações/documentos no prazo de 10 dias úteis.'
+        }
+      },
+      // === ADV — ADVOCACIA PRIVADA (6 MODELOS) ===
+      {
+        id: 'adv-procuracao', organ: 'ADV', category: 'Instrumentos e Contratos',
+        title: 'Procuração Ad Judicia et Extra',
+        legalRef: 'Arts. 105 do CPC • Art. 653 do CC',
+        summary: 'Outorga formal de poderes de representação judicial e extrajudicial ao advogado constituído.',
+        defaultFields: {
+          enderecamento: 'OUTORGANTE E OUTORGADO(A) — INSTRUMENTO DE MANDATO',
+          processo: 'S/N (Extrajudicial)',
+          autor: 'Outorgante / Cliente',
+          partePassiva: 'Advogado(a) Outorgado(a) — OAB/SP',
+          assunto: 'Procuração Ad Judicia et Extra',
+          fatos: 'Pelo presente instrumento particular de mandato, o(a) Outorgante nomeia e constitui como seu(sua) bastante procurador(a) o(a) advogado(a) qualificado(a).',
+          fundamentacao: 'Conferem-se poderes amplos para o foro em geral (art. 105 CPC), incluindo propor ações, defender, transigir, receber alvarás e substabelecer.',
+          pedidos: 'Assinado pelas partes para todos os fins legais.'
+        }
+      },
+      {
+        id: 'adv-inicial-civel', organ: 'ADV', category: 'Cível e Empresarial',
+        title: 'Petição Inicial Cível',
+        legalRef: 'Art. 319 do CPC',
+        summary: 'Peça inaugural para cobrança, indenização, obrigação de fazer ou revisão contratual.',
+        defaultFields: {
+          enderecamento: ORGANS.ADV.juizoPadrao,
+          processo: 'Distribuição Livre',
+          autor: 'Autor(a) / Cliente',
+          partePassiva: 'Réu / Empresa',
+          assunto: 'Ação de Obrigação de Fazer c/c Indenização',
+          fatos: 'Expõem-se os fatos que geraram lesão ao direito patrimonial ou moral do autor.',
+          fundamentacao: 'Com amparo no Código Civil e art. 319 do Código de Processo Civil, impõe-se a reparação integral.',
+          pedidos: 'Requer-se a citação da parte ré, tutela de urgência (se cabível) e procedência total dos pedidos.'
+        }
+      },
+      {
+        id: 'adv-contestacao', organ: 'ADV', category: 'Cível e Empresarial',
+        title: 'Contestação / Defesa Cível',
+        legalRef: 'Art. 335 e seguintes do CPC',
+        summary: 'Peça defensiva impugnando fatos, preliminares e pedidos formulados pelo autor.',
+        defaultFields: {
+          enderecamento: ORGANS.ADV.juizoPadrao,
+          processo: 'Autos nº 0000/2026',
+          autor: 'Réu / Contestante',
+          partePassiva: 'Autor(a)',
+          assunto: 'Contestação',
+          fatos: 'Os fatos narrados na inicial não correspondem à realidade documental e jurídica da relação.',
+          fundamentacao: 'Sustentam-se as preliminares cabíveis e a improcedência no mérito por ausência de ilícito.',
+          pedidos: 'Requer-se a improcedência integral da ação com condenação em sucumbência.'
+        }
+      },
+      {
+        id: 'adv-resposta-criminal', organ: 'ADV', category: 'Criminal Privada',
+        title: 'Resposta à Acusação (Advocacia Criminal)',
+        legalRef: 'Art. 396-A do CPP',
+        summary: 'Defesa técnica preliminar do acusado constituindo advogado particular.',
+        defaultFields: {
+          enderecamento: ORGANS.ADV.juizoPadrao,
+          processo: 'Ação Penal nº 0000/2026',
+          autor: 'Defesa Técnica (Advogado Constituído)',
+          partePassiva: 'Acusado(a)',
+          assunto: 'Resposta à Acusação',
+          fatos: 'Apresentam-se os argumentos iniciais de defesa e requerimento de diligências.',
+          fundamentacao: 'A ausência de justa causa impõe rejeição ou absolvição sumária (art. 397 CPP).',
+          pedidos: 'Requer-se a absolvição sumária ou produção das provas especificadas com rol de testemunhas.'
+        }
+      },
+      {
+        id: 'adv-agravo', organ: 'ADV', category: 'Cível e Empresarial',
+        title: 'Agravo de Instrumento (TJSP / TRF-3)',
+        legalRef: 'Art. 1.015 do CPC',
+        summary: 'Recurso urgente contra decisões interlocutórias sobre tutela provisória ou mérito.',
+        defaultFields: {
+          enderecamento: 'EGRÉGIO TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO',
+          processo: 'Autos de Origem nº 0000/2026',
+          autor: 'Agravante',
+          partePassiva: 'Agravado(a)',
+          assunto: 'Agravo de Instrumento com Efeito Suspensivo',
+          fatos: 'A decisão agravada acarreta risco de dano grave e de difícil reparação ao agravante.',
+          fundamentacao: 'Presentes os requisitos dos arts. 1.015 e 1.019, I, do CPC.',
+          pedidos: 'Requer-se concessão de efeito suspensivo/ativo e provimento final do agravo.'
+        }
+      },
+      {
+        id: 'adv-notificacao-extra', organ: 'ADV', category: 'Instrumentos e Contratos',
+        title: 'Notificação Extrajudicial',
+        legalRef: 'Art. 397 do CC • Constituição em Mora',
+        summary: 'Aviso formal exigindo cumprimento de contrato, pagamento ou cessação de conduta.',
+        defaultFields: {
+          enderecamento: 'ILUSTRÍSSIMO(A) NOTIFICADO(A)',
+          processo: 'Extrajudicial',
+          autor: 'Notificante (por seu Advogado)',
+          partePassiva: 'Notificado(a)',
+          assunto: 'Notificação Extrajudicial',
+          fatos: 'Verifica-se inadimplemento contratual ou violação de direito que demanda imediata regularização.',
+          fundamentacao: 'A presente notificação constitui formalmente o notificado em mora para os fins legais.',
+          pedidos: 'Concede-se prazo de 5 dias úteis para cumprimento, sob pena de adoção das medidas judiciais cabíveis.'
+        }
+      },
+      // === TJSP — TRIBUNAL DE JUSTIÇA DE SP (6 MODELOS) ===
+      {
+        id: 'tjsp-despacho', organ: 'TJSP', category: 'Atos Ordinatórios e Decisórios',
+        title: 'Despacho Inicial / Mero Expediente',
+        legalRef: 'Arts. 203, §3º, e 334 do CPC',
+        summary: 'Ato judicial determinando citação, intimação, vista ao MP ou regularização processual.',
+        defaultFields: {
+          enderecamento: ORGANS.TJSP.juizoPadrao,
+          processo: 'Processo nº 0000000-00.2026.8.26.0000',
+          autor: 'Juízo de Direito — Comarca de Cidade dos Artistas',
+          partePassiva: 'Partes do Processo',
+          assunto: 'Despacho Judicial',
+          fatos: 'Vistos. Recebo a petição inicial/manifestação apresentada nos autos.',
+          fundamentacao: 'Determino o regular andamento do feito nos termos do Código de Processo Civil / CPP.',
+          pedidos: 'Cite-se/intime-se a parte contrária para manifestação no prazo legal. Cumpra-se.'
+        }
+      },
+      {
+        id: 'tjsp-decisao-interlocutoria', organ: 'TJSP', category: 'Atos Ordinatórios e Decisórios',
+        title: 'Decisão Interlocutória (Liminar / Prisão / Cautelar)',
+        legalRef: 'Art. 203, §2º, do CPC • Art. 312 do CPP',
+        summary: 'Decisão fundamentada deferindo ou indeferindo pedido de urgência ou prisão cautelar.',
+        defaultFields: {
+          enderecamento: ORGANS.TJSP.juizoPadrao,
+          processo: 'Autos nº 0000000-00.2026.8.26.0000',
+          autor: 'Juízo de Direito',
+          partePassiva: 'Partes / Investigado(a)',
+          assunto: 'Decisão Interlocutória',
+          fatos: 'Trata-se de pedido de tutela de urgência / medida cautelar formulado nos autos.',
+          fundamentacao: 'À luz do art. 93, IX, da CF e dos elementos probatórios anexados, encontram-se (ou não) preenchidos os requisitos legais.',
+          pedidos: 'Ante o exposto, DEFIRO / INDEFIRO o pedido. Intimem-se as partes e expeça-se o necessário.'
+        }
+      },
+      {
+        id: 'tjsp-sentenca-civel', organ: 'TJSP', category: 'Sentenças e Acórdãos',
+        title: 'Sentença Cível (Mérito)',
+        legalRef: 'Art. 487 do CPC',
+        summary: 'Julgamento definitivo de mérito em ação cível com relatório, fundamentação e dispositivo.',
+        defaultFields: {
+          enderecamento: ORGANS.TJSP.juizoPadrao,
+          processo: 'Ação Cível nº 0000000-00.2026.8.26.0000',
+          autor: 'Autor(a)',
+          partePassiva: 'Réu',
+          assunto: 'Sentença Cível',
+          fatos: 'Vistos. Relatório resumido das alegações iniciais, contestação e instrução probatória.',
+          fundamentacao: 'Fundamento e decido. Analisadas as provas e o direito aplicável nos termos do art. 489 do CPC.',
+          pedidos: 'Posto isso, JULGO PROCEDENTE / IMPROCEDENTE o pedido e extingo o feito com resolução do mérito (art. 487, I, CPC). P.R.I.'
+        }
+      },
+      {
+        id: 'tjsp-sentenca-penal', organ: 'TJSP', category: 'Sentenças e Acórdãos',
+        title: 'Sentença Penal (Condenatória / Absolutória)',
+        legalRef: 'Arts. 381, 386 e 387 do CPP',
+        summary: 'Decisão final em ação penal estadual com dosimetria de pena e regime inicial.',
+        defaultFields: {
+          enderecamento: ORGANS.TJSP.juizoPadrao,
+          processo: 'Ação Penal nº 0000000-00.2026.8.26.0000',
+          autor: 'Justiça Pública (MPSP)',
+          partePassiva: 'Acusado(a)',
+          assunto: 'Sentença Criminal',
+          fatos: 'Vistos. O Ministério Público ofereceu denúncia imputando ao acusado a prática do delito descrito na inicial.',
+          fundamentacao: 'Comprovadas a materialidade e autoria sob o crivo do contraditório, passa-se à aplicação da pena trifásica (art. 68 CP) ou absolvição (art. 386 CPP).',
+          pedidos: 'Ante o exposto, julgo PROCEDENTE / IMPROCEDENTE a pretensão punitiva. P.I.C.'
+        }
+      },
+      {
+        id: 'tjsp-mandado', organ: 'TJSP', category: 'Atos Ordinatórios e Decisórios',
+        title: 'Mandado Judicial (Citação / Intimação / Prisão)',
+        legalRef: 'Arts. 248 e 285 do CPP/CPC',
+        summary: 'Ordem judicial dirigida ao Oficial de Justiça ou autoridade policial para cumprimento.',
+        defaultFields: {
+          enderecamento: 'MANDADO JUDICIAL — COMARCA DE CIDADE DOS ARTISTAS - SP',
+          processo: 'Processo nº 0000000-00.2026.8.26.0000',
+          autor: 'Juízo de Direito',
+          partePassiva: 'Destinatário do Mandado',
+          assunto: 'Mandado de Citação / Intimação / Cumprimento',
+          fatos: 'O(A) MM. Juiz(a) de Direito MANDA ao Oficial de Justiça ou autoridade competente que cumpra a presente ordem.',
+          fundamentacao: 'Expedido por ordem judicial nos autos em epígrafe.',
+          pedidos: 'Cumpra-se na forma e sob as penas da lei.'
+        }
+      },
+      {
+        id: 'tjsp-acordao', organ: 'TJSP', category: 'Sentenças e Acórdãos',
+        title: 'Acórdão / Voto (Câmara do TJSP)',
+        legalRef: 'Art. 938 e seguintes do CPC • Art. 615 CPP',
+        summary: 'Decisão colegiada proferida por Desembargadores do Tribunal de Justiça de São Paulo.',
+        defaultFields: {
+          enderecamento: 'TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO — COLENDA CÂMARA',
+          processo: 'Apelação / Agravo nº 0000000-00.2026.8.26.0000',
+          autor: 'Relator(a) — Desembargador(a)',
+          partePassiva: 'Apelante / Apelado(a)',
+          assunto: 'Acórdão — Julgamento Colegiado',
+          fatos: 'Ementa e relatório do recurso submetido ao órgão colegiado.',
+          fundamentacao: 'Voto do(a) Relator(a) analisando as razões recursais e o entendimento consolidado da Corte.',
+          pedidos: 'ACORDAM os Desembargadores em NEGAR / DAR PROVIMENTO ao recurso, por votação unânime/maioria.'
+        }
+      },
+      // === TRF3 — TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO (6 MODELOS) ===
+      {
+        id: 'trf3-despacho', organ: 'TRF3', category: 'Decisões Federais',
+        title: 'Despacho Judicial Federal (TRF-3)',
+        legalRef: 'Art. 203, §3º, do CPC',
+        summary: 'Determinação ordinatória no âmbito da Justiça Federal da 3ª Região.',
+        defaultFields: {
+          enderecamento: ORGANS.TRF3.juizoPadrao,
+          processo: 'Processo nº 0000000-00.2026.4.03.0000',
+          autor: 'Justiça Federal — 3ª Região',
+          partePassiva: 'Partes',
+          assunto: 'Despacho Federal',
+          fatos: 'Recebidos os autos na Vara / Gabinete Federal.',
+          fundamentacao: 'Para regular prosseguimento do feito federal.',
+          pedidos: 'Intimem-se as partes e o MPF para ciência e manifestação. Cumpra-se.'
+        }
+      },
+      {
+        id: 'trf3-decisao-tutela', organ: 'TRF3', category: 'Decisões Federais',
+        title: 'Decisão Interlocutória / Tutela de Urgência Federal',
+        legalRef: 'Art. 300 do CPC',
+        summary: 'Análise de pedido liminar em matéria federal, previdenciária, tributária ou criminal.',
+        defaultFields: {
+          enderecamento: ORGANS.TRF3.juizoPadrao,
+          processo: 'Processo nº 0000000-00.2026.4.03.0000',
+          autor: 'Juízo Federal / Relator(a)',
+          partePassiva: 'União / Parte',
+          assunto: 'Decisão sobre Tutela Provisória',
+          fatos: 'Trata-se de pedido urgente submetido à jurisdição federal.',
+          fundamentacao: 'Examinados a probabilidade do direito e o perigo de dano (art. 300 CPC).',
+          pedidos: 'DEFIRO / INDEFIRO a tutela de urgência requerida. Intimem-se.'
+        }
+      },
+      {
+        id: 'trf3-sentenca', organ: 'TRF3', category: 'Sentenças e Acórdãos Federais',
+        title: 'Sentença Federal (Cível / Penal)',
+        legalRef: 'Art. 487 CPC • Art. 381 CPP',
+        summary: 'Sentença definitiva de primeiro grau proferida na Seção Judiciária de São Paulo.',
+        defaultFields: {
+          enderecamento: ORGANS.TRF3.juizoPadrao,
+          processo: 'Ação Federal nº 0000000-00.2026.4.03.0000',
+          autor: 'Autor / MPF',
+          partePassiva: 'Réu / União / Autarquia',
+          assunto: 'Sentença Federal',
+          fatos: 'Relatório do processo federal e provas produzidas.',
+          fundamentacao: 'Análise jurídica à luz da Constituição Federal e legislação federal pertinente.',
+          pedidos: 'Julgo PROCEDENTE / IMPROCEDENTE o pedido. P.R.I.'
+        }
+      },
+      {
+        id: 'trf3-decisao-hc', organ: 'TRF3', category: 'Decisões Federais',
+        title: 'Decisão Liminar em Habeas Corpus (TRF-3)',
+        legalRef: 'Art. 647 do CPP',
+        summary: 'Apreciação urgente de HC impetrado contra ato de Juiz Federal da 3ª Região.',
+        defaultFields: {
+          enderecamento: ORGANS.TRF3.juizoPadrao,
+          processo: 'HC nº 0000000-00.2026.4.03.0000',
+          autor: 'Desembargador(a) Federal Relator(a)',
+          partePassiva: 'Paciente / Autoridade Impetrada',
+          assunto: 'Decisão em Habeas Corpus',
+          fatos: 'Cuida-se de Habeas Corpus com pedido de liminar em face de decisão de 1º grau federal.',
+          fundamentacao: 'Em exame perfunctório, verifica-se a presença (ou ausência) de ilegalidade manifesta.',
+          pedidos: 'DEFIRO / INDEFIRO a liminar. Solicitem-se informações e abra-se vista ao MPF.'
+        }
+      },
+      {
+        id: 'trf3-acordao', organ: 'TRF3', category: 'Sentenças e Acórdãos Federais',
+        title: 'Acórdão / Voto (Turma do TRF-3)',
+        legalRef: 'RITRF3',
+        summary: 'Decisão colegiada de Turma ou Seção do Tribunal Regional Federal da 3ª Região.',
+        defaultFields: {
+          enderecamento: 'TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — TURMA JULGADORA',
+          processo: 'Apelação nº 0000000-00.2026.4.03.0000',
+          autor: 'Desembargador(a) Federal Relator(a)',
+          partePassiva: 'Apelante / Apelado(a)',
+          assunto: 'Acórdão Federal',
+          fatos: 'Ementa e síntese do julgamento recursal federal.',
+          fundamentacao: 'Fundamentação jurídica e precedentes dos Tribunais Superiores.',
+          pedidos: 'Decisão unânime/por maioria dando ou negando provimento ao recurso.'
+        }
+      },
+      {
+        id: 'trf3-oficio-precatoria', organ: 'TRF3', category: 'Decisões Federais',
+        title: 'Ofício / Carta Precatória Federal',
+        legalRef: 'Arts. 260 e seguintes do CPC',
+        summary: 'Comunicação oficial ou requisição de diligência a outro juízo ou órgão federal.',
+        defaultFields: {
+          enderecamento: 'AO JUÍZO DEPRECADO / ÓRGÃO FEDERAL DESTINATÁRIO',
+          processo: 'Autos nº 0000000-00.2026.4.03.0000',
+          autor: 'Juízo Federal da 3ª Região',
+          partePassiva: 'Juízo / Órgão Destinatário',
+          assunto: 'Carta Precatória / Ofício Requisitório',
+          fatos: 'Solicita-se o cumprimento do ato processual ou remessa de informações nos autos indicados.',
+          fundamentacao: 'Expedido nos termos dos arts. 260 e seguintes do CPC.',
+          pedidos: 'Cumprido o ato, devolva-se com as homenagens de estilo.'
+        }
+      },
+      // === STJ — SUPERIOR TRIBUNAL DE JUSTIÇA (6 MODELOS) ===
+      {
+        id: 'stj-monocratica', organ: 'STJ', category: 'Decisões e Acórdãos (STJ)',
+        title: 'Decisão Monocrática em REsp / AREsp',
+        legalRef: 'Art. 932 do CPC • Súmula 568/STJ',
+        summary: 'Julgamento individual do Ministro Relator aplicando jurisprudência dominante do STJ.',
+        defaultFields: {
+          enderecamento: ORGANS.STJ.juizoPadrao,
+          processo: 'REsp / AREsp nº 0000000/SP',
+          autor: 'Ministro(a) Relator(a) — STJ',
+          partePassiva: 'Recorrente / Recorrido(a)',
+          assunto: 'Decisão Monocrática',
+          fatos: 'Trata-se de Recurso Especial / Agravo em face de acórdão proferido pelo Tribunal de origem.',
+          fundamentacao: 'Aplicação das súmulas e precedentes qualificados (recursos repetitivos) do Superior Tribunal de Justiça.',
+          pedidos: 'Ante o exposto, conheço/não conheço e DOU / NEGO PROVIMENTO ao recurso. Publique-se.'
+        }
+      },
+      {
+        id: 'stj-liminar-hc', organ: 'STJ', category: 'Decisões e Acórdãos (STJ)',
+        title: 'Decisão Liminar em Habeas Corpus (STJ)',
+        legalRef: 'Art. 647 CPP • RISTJ',
+        summary: 'Apreciação monocrática urgente de pedido de soltura ou suspensão de ação penal no STJ.',
+        defaultFields: {
+          enderecamento: ORGANS.STJ.juizoPadrao,
+          processo: 'HC nº 000000/SP',
+          autor: 'Ministro(a) Relator(a) — STJ',
+          partePassiva: 'Paciente / Tribunal de Origem',
+          assunto: 'Decisão Liminar em Habeas Corpus',
+          fatos: 'Impetra-se HC contra acórdão estadual/regional alegando constrangimento ilegal.',
+          fundamentacao: 'Em análise sumária, examina-se a plausibilidade do pedido urgente.',
+          pedidos: 'DEFIRO / INDEFIRO a liminar. Solicitem-se informações e encaminhem-se os autos ao MPF.'
+        }
+      },
+      {
+        id: 'stj-acordao', organ: 'STJ', category: 'Decisões e Acórdãos (STJ)',
+        title: 'Acórdão de Turma / Seção (STJ)',
+        legalRef: 'RISTJ • Art. 105 da CF',
+        summary: 'Ementa e decisão colegiada unificando a interpretação da legislação federal.',
+        defaultFields: {
+          enderecamento: 'SUPERIOR TRIBUNAL DE JUSTIÇA — TURMA / SEÇÃO',
+          processo: 'REsp nº 0000000/SP',
+          autor: 'Ministro(a) Relator(a)',
+          partePassiva: 'Recorrente / Recorrido(a)',
+          assunto: 'Acórdão — Uniformização Federal',
+          fatos: 'Ementa e relatório do recurso julgado na Corte da Cidadania.',
+          fundamentacao: 'Análise da divergência jurisprudencial e violação de lei federal.',
+          pedidos: 'Vistos, relatados e discutidos, acordam os Ministros em dar/negar provimento ao recurso.'
+        }
+      },
+      {
+        id: 'stj-sobrestamento', organ: 'STJ', category: 'Decisões e Acórdãos (STJ)',
+        title: 'Despacho de Admissibilidade / Sobrestamento (Repetitivo)',
+        legalRef: 'Art. 1.037, II, do CPC',
+        summary: 'Determinação de suspensão do recurso aguardando tese vinculante em tema repetitivo.',
+        defaultFields: {
+          enderecamento: ORGANS.STJ.juizoPadrao,
+          processo: 'REsp nº 0000000/SP',
+          autor: 'Presidência / Relatoria — STJ',
+          partePassiva: 'Partes',
+          assunto: 'Sobrestamento por Tema Repetitivo',
+          fatos: 'A controvérsia discutida nestes autos guarda identidade com tema afetado sob o rito dos recursos repetitivos.',
+          fundamentacao: 'Nos termos do art. 1.037, II, do CPC, impõe-se a suspensão nacional do andamento.',
+          pedidos: 'Determino o sobrestamento dos autos até o julgamento definitivo do tema paradigma.'
+        }
+      },
+      {
+        id: 'stj-transito', organ: 'STJ', category: 'Certidões e Comunicações',
+        title: 'Certidão de Trânsito em Julgado (STJ)',
+        legalRef: 'RISTJ',
+        summary: 'Certificação oficial de encerramento definitivo da jurisdição no STJ.',
+        defaultFields: {
+          enderecamento: 'SUPERIOR TRIBUNAL DE JUSTIÇA — SECRETARIA JUDICIÁRIA',
+          processo: 'REsp / HC nº 000000/SP',
+          autor: 'Coordenadoria de Processamento — STJ',
+          partePassiva: 'Partes',
+          assunto: 'Certidão de Trânsito em Julgado',
+          fatos: 'Certifico que a decisão/acórdão proferido transitou em julgado nesta data.',
+          fundamentacao: 'Expedida para baixa dos autos à origem.',
+          pedidos: 'Baixem-se os autos ao Tribunal de origem.'
+        }
+      },
+      {
+        id: 'stj-oficio-origem', organ: 'STJ', category: 'Certidões e Comunicações',
+        title: 'Ofício de Comunicação ao Tribunal de Origem',
+        legalRef: 'RISTJ',
+        summary: 'Comunicação oficial de liminar, provimento ou baixa de processo ao TJSP/TRF-3.',
+        defaultFields: {
+          enderecamento: 'AO PRESIDENTE DO TRIBUNAL DE ORIGEM (TJSP / TRF-3)',
+          processo: 'HC / REsp nº 000000/SP',
+          autor: 'Secretaria Judiciária — STJ',
+          partePassiva: 'Tribunal de Origem',
+          assunto: 'Comunicação de Decisão do STJ',
+          fatos: 'Comunica-se, para os devidos fins, o inteiro teor da decisão proferida pelo Superior Tribunal de Justiça.',
+          fundamentacao: 'Cumprimento imediato determinado pelo(a) Ministro(a) Relator(a).',
+          pedidos: 'Solicita-se a ciência e imediato cumprimento.'
+        }
+      },
+      // === OAB — ORDEM DOS ADVOGADOS DO BRASIL (6 MODELOS) ===
+      {
+        id: 'oab-representacao-ted', organ: 'OAB', category: 'Ética e Disciplina (TED)',
+        title: 'Representação Disciplinar (Tribunal de Ética — TED)',
+        legalRef: 'Lei 8.906/1994 (EAOAB) • Código de Ética e Disciplina',
+        summary: 'Instauração de apuração ética por infração disciplinar atribuída a advogado inscrito.',
+        defaultFields: {
+          enderecamento: 'TRIBUNAL DE ÉTICA E DISCIPLINA DA OAB/SP',
+          processo: 'PD nº 0000/2026',
+          autor: 'Representante / OAB Subseção Cidade dos Artistas',
+          partePassiva: 'Advogado(a) Representado(a)',
+          assunto: 'Representação Ético-Disciplinar',
+          fatos: 'Relatam-se condutas potencialmente incompatíveis com o Estatuto da Advocacia e o Código de Ética.',
+          fundamentacao: 'Nos termos dos arts. 34 e 72 da Lei nº 8.906/1994, cabe apuração sigilosa assegurando ampla defesa.',
+          pedidos: 'Requer-se o recebimento da representação e notificação do representado para defesa prévia.'
+        }
+      },
+      {
+        id: 'oab-desagravo', organ: 'OAB', category: 'Prerrogativas',
+        title: 'Pedido / Nota de Desagravo Público',
+        legalRef: 'Art. 7º, XVII, e §5º da Lei 8.906/1994',
+        summary: 'Sessão solene de desagravo em defesa de advogado ofendido no exercício da profissão.',
+        defaultFields: {
+          enderecamento: 'CONSELHO SECCIONAL DA OAB/SP — COMISSÃO DE PRERROGATIVAS',
+          processo: 'DESAGRAVO nº 0000/2026',
+          autor: 'OAB/SP — Subseção Cidade dos Artistas',
+          partePassiva: 'Autoridade Ofensora',
+          assunto: 'Desagravo Público em Defesa das Prerrogativas',
+          fatos: 'O profissional da advocacia sofreu ofensa e restrição indevida ao livre exercício profissional.',
+          fundamentacao: 'A advocacia é indispensável à administração da justiça (art. 133 da CF), devendo suas prerrogativas ser rigorosamente respeitadas.',
+          pedidos: 'Requer-se a aprovação e realização de sessão solene de Desagravo Público.'
+        }
+      },
+      {
+        id: 'oab-nota-prerrogativas', organ: 'OAB', category: 'Prerrogativas',
+        title: 'Nota Pública de Repúdio / Defesa de Prerrogativas',
+        legalRef: 'Art. 133 da CF • Lei 8.906/1994',
+        summary: 'Posicionamento institucional da Ordem repudiando violações a direitos da advocacia.',
+        defaultFields: {
+          enderecamento: 'NOTA OFICIAL — COMUNIDADE JURÍDICA E SOCIEDADE CIVIL',
+          processo: 'NP nº 0000/2026',
+          autor: 'OAB — Subseção Cidade dos Artistas - SP',
+          partePassiva: 'Público em Geral',
+          assunto: 'Nota Pública em Defesa das Prerrogativas',
+          fatos: 'A OAB manifesta veemente repúdio a episódio que violou garantias fundamentais do exercício profissional da advocacia.',
+          fundamentacao: 'Prerrogativas não são privilégios, mas garantias indispensáveis do cidadão.',
+          pedidos: 'A Ordem permanecerá vigilante e adotará todas as medidas institucionais cabíveis.'
+        }
+      },
+      {
+        id: 'oab-certidao', organ: 'OAB', category: 'Institucional e Certidões',
+        title: 'Certidão de Inscrição e Regularidade (OAB)',
+        legalRef: 'Estatuto da Advocacia',
+        summary: 'Declaração oficial atestando inscrição ativa e ausência de penalidades éticas.',
+        defaultFields: {
+          enderecamento: 'ORDEM DOS ADVOGADOS DO BRASIL — SECRETARIA DA SUBSEÇÃO',
+          processo: 'CERT nº 0000/2026',
+          autor: 'OAB/SP — Subseção Cidade dos Artistas',
+          partePassiva: 'Advogado(a) Requerente',
+          assunto: 'Certidão de Regularidade Profissional',
+          fatos: 'Certifica-se que o(a) profissional qualificado(a) encontra-se regularmente inscrito(a) e ativo(a) nos quadros da OAB/SP.',
+          fundamentacao: 'Nada consta de impedimento ou penalidade disciplinar vigente até a presente data.',
+          pedidos: 'Emitida para os devidos fins de direito.'
+        }
+      },
+      {
+        id: 'oab-oficio', organ: 'OAB', category: 'Institucional e Certidões',
+        title: 'Ofício Institucional (OAB)',
+        legalRef: 'Lei 8.906/1994',
+        summary: 'Comunicação oficial da Subseção ou Diretoria a tribunais, delegacias e autoridades.',
+        defaultFields: {
+          enderecamento: 'A SUA EXCELÊNCIA / AUTORIDADE DESTINATÁRIA',
+          processo: 'OF nº 0000/2026',
+          autor: 'Presidência da OAB — Subseção Cidade dos Artistas',
+          partePassiva: 'Órgão Destinatário',
+          assunto: 'Ofício Institucional da Ordem dos Advogados do Brasil',
+          fatos: 'Submete-se à atenção dessa autoridade solicitação ou providência institucional de interesse da classe e da cidadania.',
+          fundamentacao: 'No exercício das atribuições legais conferidas pela Lei nº 8.906/1994.',
+          pedidos: 'Agradecemos a atenção e aguardamos retorno formal.'
+        }
+      },
+      {
+        id: 'oab-parecer-comissao', organ: 'OAB', category: 'Prerrogativas',
+        title: 'Parecer de Comissão (Prerrogativas / Direitos Humanos)',
+        legalRef: 'Regimento Interno OAB/SP',
+        summary: 'Análise técnica emitida por comissão temática da Ordem dos Advogados do Brasil.',
+        defaultFields: {
+          enderecamento: 'DIRETORIA DA OAB — SUBSEÇÃO CIDADE DOS ARTISTAS - SP',
+          processo: 'PAR nº 0000/2026',
+          autor: 'Comissão Temática — OAB/SP',
+          partePassiva: 'Interessado / Expediente',
+          assunto: 'Parecer Técnico de Comissão',
+          fatos: 'Encaminhou-se a esta Comissão consulta/expediente para análise técnica e posicionamento.',
+          fundamentacao: 'À luz da Constituição Federal, do EAOAB e da jurisprudência aplicável.',
+          pedidos: 'Opina-se pela aprovação das recomendações indicadas.'
+        }
+      },
+      {
+        id: "dpesp-inicial-civel", organ: "DPESP", category: "Cível e Família",
+        title: "Petição Inicial Cível (Justiça Gratuita)",
+        legalRef: "Arts. 319 e 98 do CPC • LC SP nº 988/2006",
+        summary: "Ação cível proposta pela Defensoria Pública em favor de assistido hipossuficiente com pedido de gratuidade.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DA COMARCA DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Assistido(a) — Representado(a) pela Defensoria Pública do Estado de São Paulo",
+          partePassiva: "Parte Ré",
+          assunto: "Petição Inicial Cível com Pedido de Justiça Gratuita",
+          fatos: "O(a) assistido(a), devidamente qualificado(a), compareceu a esta Defensoria Pública relatando os fatos que ensejam a presente demanda cível, encontrando-se em situação de vulnerabilidade econômico-financeira.",
+          fundamentacao: "Aplica-se o art. 98 do CPC para concessão dos benefícios da justiça gratuita, bem como as prerrogativas institucionais da Defensoria Pública (art. 186 do CPC — prazo em dobro e intimação pessoal).",
+          pedidos: "Requer-se: (a) a concessão da justiça gratuita; (b) a citação da parte ré; (c) a procedência integral dos pedidos iniciais; e (d) a observância das prerrogativas legais da DPESP."
+        }
+      },
+      {
+        id: "dpesp-contestacao-civel", organ: "DPESP", category: "Cível e Família",
+        title: "Contestação Cível com Preliminares",
+        legalRef: "Arts. 335 a 342 do CPC",
+        summary: "Defesa cível patrocinada pela Defensoria Pública com arguição de preliminares e impugnação de mérito.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DA COMARCA DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Parte Autora",
+          partePassiva: "Assistido(a) — Defensoria Pública do Estado de São Paulo",
+          assunto: "Contestação Cível com Preliminares e Gratuidade",
+          fatos: "Trata-se de ação proposta em face do(a) assistido(a). Regularmente intimada a Defensoria Pública, apresenta-se a presente contestação tempestiva com prazo em dobro.",
+          fundamentacao: "Preliminarmente, argui-se eventual vício processual (art. 337 do CPC). No mérito, os fatos narrados na inicial não correspondem à realidade probatória, impondo-se a improcedência.",
+          pedidos: "Requer-se o acolhimento das preliminares, a concessão da justiça gratuita e, no mérito, a total improcedência da ação."
+        }
+      },
+      {
+        id: "dpesp-replica", organ: "DPESP", category: "Cível e Família",
+        title: "Réplica à Contestação",
+        legalRef: "Arts. 350 e 351 do CPC",
+        summary: "Manifestação sobre preliminares e fatos impeditivos, modificativos ou extintivos alegados na contestação.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DA COMARCA DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Assistido(a) — DPESP",
+          partePassiva: "Parte Ré",
+          assunto: "Réplica à Contestação",
+          fatos: "Apresentada a contestação pela parte ré, os autos vieram com vista à Defensoria Pública para manifestação em réplica.",
+          fundamentacao: "As alegações defensivas não ilidem os fatos constitutivos do direito do(a) autor(a), devendo ser rejeitadas as preliminares suscitadas.",
+          pedidos: "Requer-se a rejeição das preliminares, o prosseguimento regular do feito e o julgamento de procedência da demanda."
+        }
+      },
+      {
+        id: "dpesp-revisional-alimentos", organ: "DPESP", category: "Cível e Família",
+        title: "Ação Revisional / Exoneração de Alimentos",
+        legalRef: "Art. 1.699 do Código Civil • Lei nº 5.478/1968",
+        summary: "Pedido de majoração, redução ou exoneração de pensão alimentícia por alteração no binômio necessidade-possibilidade.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA DE FAMÍLIA E SUCESSÕES DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Assistido(a) — DPESP",
+          partePassiva: "Parte Requerida",
+          assunto: "Ação Revisional / Exoneração de Alimentos",
+          fatos: "Houve alteração substancial na capacidade financeira do alimentante ou nas necessidades do alimentando desde a fixação anterior.",
+          fundamentacao: "Nos termos do art. 1.699 do Código Civil, sobrevindo mudança na situação financeira de quem supre ou recebe alimentos, cabe a revisão do encargo.",
+          pedidos: "Requer-se a revisão liminar do valor fixado, a oitiva do Ministério Público e a confirmação em sentença."
+        }
+      },
+      {
+        id: "dpesp-divorcio", organ: "DPESP", category: "Cível e Família",
+        title: "Ação de Divórcio Consensual / Litigioso",
+        legalRef: "Art. 226, § 6º, CF • Art. 731 do CPC",
+        summary: "Dissolução do vínculo conjugal com eventual partilha de bens, guarda e alimentos.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA DE FAMÍLIA E SUCESSÕES DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Assistido(a) — DPESP",
+          partePassiva: "Cônjuge Requerido(a)",
+          assunto: "Ação de Divórcio",
+          fatos: "As partes contraíram matrimônio e não há mais interesse na manutenção da vida em comum.",
+          fundamentacao: "Nos termos da Emenda Constitucional nº 66/2010 (art. 226, § 6º, da CF), o divórcio é direito potestativo e incondicionado.",
+          pedidos: "Requer-se a decretação do divórcio, a expedição de mandado de averbação ao Cartório de Registro Civil e a concessão da justiça gratuita."
+        }
+      },
+      {
+        id: "dpesp-usucapiao", organ: "DPESP", category: "Cível e Família",
+        title: "Ação de Usucapião (Especial Urbana / Extraordinária)",
+        legalRef: "Art. 183 da CF • Arts. 1.238 e 1.240 do CC",
+        summary: "Regularização dominial de imóvel ocupado com posse mansa, pacífica e ininterrupta.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DA COMARCA DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Assistido(a) — DPESP",
+          partePassiva: "Proprietário Registral e Confrontantes",
+          assunto: "Ação de Usucapião",
+          fatos: "O(a) assistido(a) exerce posse mansa, pacífica, contínua e com animus domini sobre o imóvel descrito no memorial descritivo anexo pelo prazo legal.",
+          fundamentacao: "Preenchidos os requisitos constitucionais e legais (posse ad usucapionem, lapso temporal e destinação residencial), impõe-se a declaração da propriedade.",
+          pedidos: "Requer-se a citação dos confrontantes e fazendas públicas, a intimação do MP e a declaração de domínio por sentença."
+        }
+      },
+      {
+        id: "dpesp-saude-sus", organ: "DPESP", category: "Tutela Coletiva e Saúde",
+        title: "Ação de Obrigação de Fazer (Saúde / Medicamento / Leito SUS)",
+        legalRef: "Arts. 6º e 196 da CF • Tema 106/STJ e Tema 793/STF",
+        summary: "Ação com pedido de tutela de urgência para fornecimento imediato de tratamento, medicamento ou internação.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA VARA DA FAZENDA PÚBLICA DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Assistido(a) — DPESP",
+          partePassiva: "Fazenda Pública do Estado de São Paulo / Município",
+          assunto: "Obrigação de Fazer com Tutela de Urgência — Direito à Saúde",
+          fatos: "O(a) assistido(a) é portador(a) de patologia grave e necessita urgentemente do medicamento/tratamento prescrito em laudo médico anexo, sem condições de custeio particular.",
+          fundamentacao: "A saúde é direito fundamental social e dever solidário dos entes federativos (art. 196 da CF). Presentes a probabilidade do direito e o perigo de dano irreparável.",
+          pedidos: "Requer-se a tutela de urgência inaudita altera parte para fornecimento imediato do tratamento, sob pena de multa diária/bloqueio de verbas, e confirmação em sentença."
+        }
+      },
+      {
+        id: "dpesp-relaxamento-flagrante", organ: "DPESP", category: "Criminal / Defesa",
+        title: "Pedido de Relaxamento de Prisão em Flagrante",
+        legalRef: "Art. 5º, LXV, da CF • Art. 310, I, do CPP",
+        summary: "Requerimento de soltura imediata diante de ilegalidade formal ou material no auto de prisão em flagrante.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CRIMINAL / AUDIÊNCIA DE CUSTÓDIA DE CIDADE DOS ARTISTAS - SP",
+          processo: "APF nº 0000000-00.2026.8.26.0000",
+          autor: "Assistido(a) Custodiado(a) — DPESP",
+          partePassiva: "Justiça Pública",
+          assunto: "Pedido de Relaxamento de Prisão em Flagrante",
+          fatos: "O(a) assistido(a) foi autuado(a) em flagrante delito em circunstâncias que violam as garantias legais do art. 302 ou as formalidades do art. 304 do CPP.",
+          fundamentacao: "Nos termos do art. 5º, LXV, da Constituição Federal, a prisão ilegal será imediatamente relaxada pela autoridade judiciária.",
+          pedidos: "Requer-se o imediato relaxamento da prisão em flagrante com expedição de alvará de soltura."
+        }
+      },
+      {
+        id: "dpesp-revogacao-preventiva", organ: "DPESP", category: "Criminal / Defesa",
+        title: "Pedido de Revogação de Prisão Preventiva",
+        legalRef: "Art. 316 do CPP",
+        summary: "Solicitação de revogação da custódia cautelar pela ausência ou cessação dos requisitos do art. 312 do CPP.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CRIMINAL DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Assistido(a) — DPESP",
+          partePassiva: "Justiça Pública",
+          assunto: "Pedido de Revogação de Prisão Preventiva",
+          fatos: "O(a) réu(é) encontra-se segregado(a) cautelarmente, havendo alteração fática ou suficiência de medidas cautelares diversas.",
+          fundamentacao: "A teor do art. 316 do CPP, o juiz poderá revogar a prisão preventiva se verificar a falta de motivo para que ela subsista, privilegiando-se as cautelares do art. 319.",
+          pedidos: "Requer-se a revogação da prisão preventiva e a expedição do alvará de soltura, com ou sem cautelares diversas."
+        }
+      },
+      {
+        id: "dpesp-progressao-regime", organ: "DPESP", category: "Execução Penal",
+        title: "Pedido de Progressão de Regime / Livramento Condicional",
+        legalRef: "Arts. 112 e 131 da LEP • Art. 83 do CP",
+        summary: "Requerimento de benefício na execução penal com comprovação de requisito objetivo e bom comportamento.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA VARA DE EXECUÇÕES CRIMINAIS (DEECRIM)",
+          processo: "PEC nº 0000000-00.2026.8.26.0000",
+          autor: "Sentenciado(a) — DPESP",
+          partePassiva: "Ministério Público",
+          assunto: "Pedido de Progressão de Regime / Livramento Condicional",
+          fatos: "Conforme cálculo de liquidação de penas e atestado carcerário anexos, o(a) sentenciado(a) atingiu a fração/percentual legal e mantém bom comportamento.",
+          fundamentacao: "Preenchidos os requisitos objetivo e subjetivo previstos na Lei de Execução Penal (art. 112), a progressão é direito subjetivo do apenado.",
+          pedidos: "Requer-se a oitiva do MP e a concessão imediata da progressão de regime (ou livramento condicional)."
+        }
+      },
+      {
+        id: "dpesp-remicao-pena", organ: "DPESP", category: "Execução Penal",
+        title: "Pedido de Remição de Pena (Trabalho / Estudo / Leitura)",
+        legalRef: "Art. 126 da LEP • Resolução CNJ nº 391/2021",
+        summary: "Requerimento de abatimento de dias de pena por atividade laborativa, estudo ou leitura comprovados.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA VARA DE EXECUÇÕES CRIMINAIS (DEECRIM)",
+          processo: "PEC nº 0000000-00.2026.8.26.0000",
+          autor: "Sentenciado(a) — DPESP",
+          partePassiva: "Ministério Público",
+          assunto: "Pedido de Remição de Pena",
+          fatos: "O(a) sentenciado(a) comprovou dias trabalhados/horas de estudo/resenhas de leitura, conforme atestado anexo da unidade prisional.",
+          fundamentacao: "Nos termos do art. 126 da LEP, a remição incentiva a ressocialização e deve ser computada na proporção legal.",
+          pedidos: "Requer-se a homologação da remição dos dias apurados e a retificação do cálculo de pena."
+        }
+      },
+      {
+        id: "dpesp-agravo-execucao", organ: "DPESP", category: "Execução Penal",
+        title: "Agravo em Execução Penal",
+        legalRef: "Art. 197 da LEP",
+        summary: "Recurso contra decisões proferidas pelo Juízo da Execução Penal.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA VARA DE EXECUÇÕES CRIMINAIS (DEECRIM)",
+          processo: "PEC nº 0000000-00.2026.8.26.0000",
+          autor: "Agravante — DPESP",
+          partePassiva: "Ministério Público",
+          assunto: "Agravo em Execução Penal",
+          fatos: "Irresignada com a r. decisão que indeferiu o benefício pleiteado, a Defensoria Pública interpõe o presente agravo em execução.",
+          fundamentacao: "A decisão agravada contraria a legislação de execução penal e a jurisprudência consolidada dos Tribunais Superiores.",
+          pedidos: "Requer-se o juízo de retratação ou a remessa ao Tribunal de Justiça de São Paulo para provimento integral."
+        }
+      },
+      {
+        id: "dpesp-indulto", organ: "DPESP", category: "Execução Penal",
+        title: "Pedido de Indulto / Comutação de Pena",
+        legalRef: "Art. 84, XII, da CF • Decreto Natalino Vigente",
+        summary: "Pleito de extinção da punibilidade ou redução de pena com base em decreto presidencial de indulto.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA VARA DE EXECUÇÕES CRIMINAIS (DEECRIM)",
+          processo: "PEC nº 0000000-00.2026.8.26.0000",
+          autor: "Sentenciado(a) — DPESP",
+          partePassiva: "Ministério Público",
+          assunto: "Pedido de Indulto / Comutação de Pena",
+          fatos: "O(a) sentenciado(a) preenche os critérios temporais e disciplinares estabelecidos no decreto presidencial de indulto/comutação.",
+          fundamentacao: "Trata-se de causa de extinção da punibilidade (art. 107, II, do CP) ou redução da sanção nos estritos termos do decreto.",
+          pedidos: "Requer-se o reconhecimento do indulto/comutação e a extinção/retificação da pena."
+        }
+      },
+      {
+        id: "dpesp-memoriais-criminais", organ: "DPESP", category: "Criminal / Defesa",
+        title: "Alegações Finais por Memoriais (Defesa)",
+        legalRef: "Art. 403, § 3º, do CPP",
+        summary: "Peça final defensiva após encerrada a instrução criminal requerendo absolvição ou teses subsidiárias.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CRIMINAL DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Ministério Público",
+          partePassiva: "Acusado(a) — DPESP",
+          assunto: "Alegações Finais por Memoriais da Defesa",
+          fatos: "Encerrada a instrução criminal, a prova produzida sob o crivo do contraditório não confirma a tese acusatória.",
+          fundamentacao: "Em atenção ao princípio do in dubio pro reo e ao art. 386 do CPP, impõe-se a absolvição; subsidiariamente, pleiteia-se desclassificação e dosimetria no mínimo legal.",
+          pedidos: "Requer-se a absolvição do(a) acusado(a) ou o acolhimento das teses subsidiárias."
+        }
+      },
+      {
+        id: "dpesp-rese", organ: "DPESP", category: "Criminal / Defesa",
+        title: "Recurso em Sentido Estrito (RESE — Defesa)",
+        legalRef: "Art. 581 do CPP",
+        summary: "Recurso defensivo cabível contra decisão de pronúncia e demais hipóteses do art. 581 do CPP.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA DO JÚRI / CRIMINAL DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Recorrente — DPESP",
+          partePassiva: "Justiça Pública",
+          assunto: "Recurso em Sentido Estrito",
+          fatos: "Inconformada com a r. decisão proferida nos autos, a defesa técnica interpõe RESE tempestivamente.",
+          fundamentacao: "Não há indícios suficientes de autoria ou materialidade para sustentar a decisão impugnada (ou impõe-se o afastamento de qualificadora).",
+          pedidos: "Requer-se a retratação ou remessa ao TJSP para provimento do recurso."
+        }
+      },
+      {
+        id: "dpesp-contrarrazoes-apelacao", organ: "DPESP", category: "Criminal / Defesa",
+        title: "Contrarrazões de Apelação Criminal (Defesa)",
+        legalRef: "Art. 600 do CPP",
+        summary: "Resposta defensiva ao recurso de apelação interposto pelo Ministério Público.",
+        defaultFields: {
+          enderecamento: "EGRÉGIO TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO",
+          processo: "APEL nº 0000000-00.2026.8.26.0000",
+          autor: "Ministério Público (Apelante)",
+          partePassiva: "Apelado(a) — DPESP",
+          assunto: "Contrarrazões de Apelação Criminal",
+          fatos: "O Ministério Público interpôs recurso de apelação visando à reforma da r. sentença.",
+          fundamentacao: "A sentença de primeiro grau analisou corretamente o conjunto probatório e deve ser mantida por seus próprios fundamentos.",
+          pedidos: "Pugna-se pelo desprovimento do apelo ministerial."
+        }
+      },
+      {
+        id: "dpesp-agravo-instrumento", organ: "DPESP", category: "Cível e Família",
+        title: "Agravo de Instrumento (Gratuidade / Tutela)",
+        legalRef: "Art. 1.015 do CPC",
+        summary: "Recurso dirigido ao TJSP contra decisão interlocutória que indeferiu tutela de urgência ou gratuidade.",
+        defaultFields: {
+          enderecamento: "EGRÉGIO TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO",
+          processo: "AI nº 0000000-00.2026.8.26.0000",
+          autor: "Agravante — DPESP",
+          partePassiva: "Agravado(a)",
+          assunto: "Agravo de Instrumento com Pedido de Efeito Ativo",
+          fatos: "O juízo de origem indeferiu pedido urgente indispensável à proteção do direito do(a) assistido(a).",
+          fundamentacao: "Presentes a probabilidade do direito e o perigo de dano grave ou de difícil reparação (art. 1.019, I, do CPC).",
+          pedidos: "Requer-se a concessão imediata de tutela antecipada recursal e o provimento definitivo do agravo."
+        }
+      },
+      {
+        id: "dpesp-embargos-declaracao", organ: "DPESP", category: "Cível e Família",
+        title: "Embargos de Declaração (DPESP)",
+        legalRef: "Art. 1.022 do CPC • Art. 619 do CPP",
+        summary: "Reclamação de omissão, contradição, obscuridade ou erro material em decisão judicial.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ / RELATOR",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Embargante — DPESP",
+          partePassiva: "Embargado(a)",
+          assunto: "Embargos de Declaração",
+          fatos: "A decisão embargada padece de omissão/contradição/obscuridade que exige saneamento.",
+          fundamentacao: "Os aclaratórios visam ao aperfeiçoamento da prestação jurisdicional e ao prequestionamento da matéria federal/constitucional.",
+          pedidos: "Requer-se o acolhimento dos embargos para sanar o vício apontado."
+        }
+      },
+      {
+        id: "dpesp-nota-tecnica", organ: "DPESP", category: "Tutela Coletiva e Saúde",
+        title: "Nota Técnica / Recomendação de Núcleo Especializado",
+        legalRef: "LC SP nº 988/2006 • LC nº 80/1994",
+        summary: "Documento institucional de recomendação ou orientação técnica em direitos humanos e cidadania.",
+        defaultFields: {
+          enderecamento: "AUTORIDADE / ÓRGÃO PÚBLICO DESTINATÁRIO",
+          processo: "NT-DPESP nº 0000/2026",
+          autor: "Núcleo Especializado — Defensoria Pública do Estado de São Paulo",
+          partePassiva: "Administração Pública",
+          assunto: "Nota Técnica Institucional",
+          fatos: "Identificou-se demanda coletiva relevante que demanda atuação coordenada para garantia de direitos fundamentais.",
+          fundamentacao: "Com base na LC nº 80/1994 e na função promocional da Defensoria Pública, recomenda-se a adequação da política pública.",
+          pedidos: "Encaminha-se a presente Nota Técnica para ciência e providências administrativas no prazo de 15 dias."
+        }
+      },
+      {
+        id: "adv-acao-cobranca", organ: "ADV", category: "Cível e Empresarial",
+        title: "Ação de Cobrança / Indenização (Danos Morais e Materiais)",
+        legalRef: "Arts. 186 e 927 do CC • Art. 319 do CPC",
+        summary: "Petição inicial cível para reparação de prejuízos materiais e compensação por danos morais.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Cliente Autor(a)",
+          partePassiva: "Parte Ré",
+          assunto: "Ação Indenizatória por Danos Materiais e Morais",
+          fatos: "O(a) autor(a) sofreu prejuízos financeiros e abalo moral decorrentes da conduta ilícita imputada à parte ré, conforme documentos anexos.",
+          fundamentacao: "Configurados a conduta, o dano e o nexo causal (arts. 186 e 927 do Código Civil), impõe-se o dever de indenizar.",
+          pedidos: "Requer-se a condenação da ré ao pagamento dos danos materiais comprovados e de indenização por danos morais, com juros e correção."
+        }
+      },
+      {
+        id: "adv-execucao-titulo", organ: "ADV", category: "Cível e Empresarial",
+        title: "Ação de Execução de Título Extrajudicial",
+        legalRef: "Arts. 783, 784 e 824 do CPC",
+        summary: "Cobrança forçada de cheque, nota promissória, contrato ou duplicata dotados de certeza, liquidez e exigibilidade.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP",
+          processo: "EXEC nº 0000000-00.2026.8.26.0000",
+          autor: "Exequente",
+          partePassiva: "Executado(a)",
+          assunto: "Execução de Título Extrajudicial",
+          fatos: "O exequente é credor do(a) executado(a) com base no título executivo anexo, vencido e não pago.",
+          fundamentacao: "O título preenche os requisitos de certeza, liquidez e exigibilidade previstos no art. 783 do CPC.",
+          pedidos: "Requer-se a citação para pagamento em 3 dias (art. 829), sob pena de penhora, e fixação de honorários advocatícios de 10%."
+        }
+      },
+      {
+        id: "adv-monitoria", organ: "ADV", category: "Cível e Empresarial",
+        title: "Ação Monitória",
+        legalRef: "Arts. 700 a 702 do CPC",
+        summary: "Procedimento especial para cobrança de dívida baseada em prova escrita sem eficácia de título executivo.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP",
+          processo: "MON nº 0000000-00.2026.8.26.0000",
+          autor: "Autor(a)",
+          partePassiva: "Réu(é)",
+          assunto: "Ação Monitória",
+          fatos: "A parte autora detém prova escrita da obrigação líquida assumida pela parte ré, ainda não quitada.",
+          fundamentacao: "Nos termos do art. 700 do CPC, cabe ação monitória para pagamento de quantia em dinheiro ou entrega de coisa fungível.",
+          pedidos: "Requer-se a expedição de mandado monitório para pagamento em 15 dias, sob pena de constituição de título executivo judicial."
+        }
+      },
+      {
+        id: "adv-contestacao-reconvencao", organ: "ADV", category: "Cível e Empresarial",
+        title: "Contestação com Reconvenção",
+        legalRef: "Arts. 335 e 343 do CPC",
+        summary: "Defesa cível acompanhada de pedido reconvencional contra o próprio autor na mesma peça.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Autor(a) / Reconvindo(a)",
+          partePassiva: "Réu(é) / Reconvinte",
+          assunto: "Contestação com Reconvenção",
+          fatos: "O réu impugna integralmente a narrativa inicial e formula pedido reconvencional conexo aos fatos em litígio.",
+          fundamentacao: "A teor do art. 343 do CPC, é lícito ao réu propor reconvenção na própria contestação para manifestar pretensão própria.",
+          pedidos: "Requer-se a improcedência da ação principal e a procedência integral da reconvenção."
+        }
+      },
+      {
+        id: "adv-replica", organ: "ADV", category: "Cível e Empresarial",
+        title: "Impugnação à Contestação (Réplica)",
+        legalRef: "Arts. 350 e 351 do CPC",
+        summary: "Refutação dos argumentos defensivos e preliminares trazidos na contestação.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Autor(a)",
+          partePassiva: "Réu(é)",
+          assunto: "Réplica à Contestação",
+          fatos: "A contestação apresentada não logrou desconstituir os fatos e provas apresentados na inicial.",
+          fundamentacao: "Rejeitam-se as preliminares e reafirmam-se os fundamentos jurídicos da petição inicial.",
+          pedidos: "Requer-se o prosseguimento do feito com o julgamento procedente dos pedidos."
+        }
+      },
+      {
+        id: "adv-embargos-execucao", organ: "ADV", category: "Cível e Empresarial",
+        title: "Embargos à Execução",
+        legalRef: "Arts. 914 a 920 do CPC",
+        summary: "Defesa do executado questionando nulidade, excesso de execução ou inexigibilidade do título.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP",
+          processo: "EMB nº 0000000-00.2026.8.26.0000",
+          autor: "Embargante (Executado)",
+          partePassiva: "Embargado (Exequente)",
+          assunto: "Embargos à Execução",
+          fatos: "A execução proposta apresenta excesso de cálculo/vícios formais no título que impedem seu prosseguimento nos moldes atuais.",
+          fundamentacao: "Nos termos do art. 917 do CPC, são oponíveis os embargos para reconhecimento de nulidade ou excesso de execução.",
+          pedidos: "Requer-se a atribuição de efeito suspensivo (art. 919, § 1º) e o acolhimento dos embargos."
+        }
+      },
+      {
+        id: "adv-cumprimento-sentenca", organ: "ADV", category: "Cível e Empresarial",
+        title: "Pedido de Cumprimento de Sentença",
+        legalRef: "Arts. 513 e 523 do CPC",
+        summary: "Início da fase executiva de título judicial com demonstrativo atualizado do débito.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP",
+          processo: "CUMPR nº 0000000-00.2026.8.26.0000",
+          autor: "Exequente",
+          partePassiva: "Executado(a)",
+          assunto: "Cumprimento Definitivo de Sentença",
+          fatos: "Transitada em julgado a sentença condenatória, o executado não efetuou o pagamento espontâneo do débito.",
+          fundamentacao: "Aplica-se o art. 523 do CPC, com incidência de multa de 10% e honorários de 10% caso não haja quitação no prazo de 15 dias.",
+          pedidos: "Requer-se a intimação do executado para pagamento do valor apurado na memória de cálculo anexa."
+        }
+      },
+      {
+        id: "adv-impugnacao-cumprimento", organ: "ADV", category: "Cível e Empresarial",
+        title: "Impugnação ao Cumprimento de Sentença",
+        legalRef: "Art. 525 do CPC",
+        summary: "Defesa do devedor na fase de cumprimento de sentença por pagamento, inexigibilidade ou excesso.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP",
+          processo: "CUMPR nº 0000000-00.2026.8.26.0000",
+          autor: "Impugnado",
+          partePassiva: "Impugnante",
+          assunto: "Impugnação ao Cumprimento de Sentença",
+          fatos: "A memória de cálculo apresentada pela parte exequente contém equívocos nos índices/encargos.",
+          fundamentacao: "Fundamenta-se no art. 525, § 1º, do CPC, indicando-se o valor efetivamente devido.",
+          pedidos: "Requer-se o acolhimento da impugnação para retificação ou extinção da execução."
+        }
+      },
+      {
+        id: "adv-embargos-declaracao", organ: "ADV", category: "Cível e Empresarial",
+        title: "Embargos de Declaração (Cível / Criminal)",
+        legalRef: "Art. 1.022 do CPC • Art. 619 do CPP",
+        summary: "Recurso horizontal para suprir omissão, sanar contradição, esclarecer obscuridade ou corrigir erro material.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO / DESEMBARGADOR RELATOR",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Embargante",
+          partePassiva: "Embargado(a)",
+          assunto: "Embargos de Declaração",
+          fatos: "A r. decisão deixou de enfrentar ponto essencial suscitado nos autos.",
+          fundamentacao: "Nos termos do art. 1.022 do CPC, cabem embargos de declaração para integrar a decisão judicial e fins de prequestionamento.",
+          pedidos: "Requer-se o conhecimento e acolhimento dos presentes embargos."
+        }
+      },
+      {
+        id: "adv-apelacao-civel", organ: "ADV", category: "Cível e Empresarial",
+        title: "Recurso de Apelação Cível",
+        legalRef: "Arts. 1.009 e 1.010 do CPC",
+        summary: "Recurso contra sentença cível dirigido ao Tribunal de Justiça.",
+        defaultFields: {
+          enderecamento: "EGRÉGIO TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO",
+          processo: "APEL nº 0000000-00.2026.8.26.0000",
+          autor: "Apelante",
+          partePassiva: "Apelado(a)",
+          assunto: "Razões de Apelação Cível",
+          fatos: "Irresignado com a r. sentença de primeiro grau, o apelante interpõe recurso com preparo devidamente recolhido.",
+          fundamentacao: "A decisão recorrida incorreu em error in judicando na valoração da prova e aplicação da norma material.",
+          pedidos: "Requer-se o provimento do recurso para reformar integralmente a sentença e inverter os ônus sucumbenciais."
+        }
+      },
+      {
+        id: "adv-contrarrazoes-civel", organ: "ADV", category: "Cível e Empresarial",
+        title: "Contrarrazões de Apelação Cível",
+        legalRef: "Art. 1.010, § 1º, do CPC",
+        summary: "Resposta ao recurso de apelação defendendo a manutenção da sentença.",
+        defaultFields: {
+          enderecamento: "EGRÉGIO TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO",
+          processo: "APEL nº 0000000-00.2026.8.26.0000",
+          autor: "Apelante",
+          partePassiva: "Apelado(a)",
+          assunto: "Contrarrazões de Apelação Cível",
+          fatos: "A parte adversa interpôs apelação buscando reverter sentença devidamente fundamentada.",
+          fundamentacao: "As razões recursais não trazem qualquer elemento capaz de infirmar a conclusão do juízo de origem.",
+          pedidos: "Requer-se o desprovimento do apelo e a majoração dos honorários recursais (art. 85, § 11, do CPC)."
+        }
+      },
+      {
+        id: "adv-memoriais-criminal", organ: "ADV", category: "Criminal Privada",
+        title: "Memoriais Finais (Defesa Criminal Privada)",
+        legalRef: "Art. 403, § 3º, do CPP",
+        summary: "Alegações finais da advocacia criminal após o encerramento da instrução.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CRIMINAL DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Ministério Público",
+          partePassiva: "Acusado(a)",
+          assunto: "Alegações Finais por Memoriais",
+          fatos: "Findada a instrução criminal, não há prova robusta que autorize decreto condenatório.",
+          fundamentacao: "A presunção de inocência e o princípio do in dubio pro reo impõem a absolvição nos termos do art. 386 do CPP.",
+          pedidos: "Requer-se a absolvição do(a) acusado(a) ou, subsidiariamente, a aplicação da pena no mínimo legal."
+        }
+      },
+      {
+        id: "adv-queixa-crime", organ: "ADV", category: "Criminal Privada",
+        title: "Queixa-Crime (Ação Penal Privada)",
+        legalRef: "Arts. 30 e 41 do CPP",
+        summary: "Peça inicial de ação penal privada (calúnia, difamação, injúria etc.) com procuração de poderes especiais.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DO JUIZADO ESPECIAL CRIMINAL / VARA CRIMINAL",
+          processo: "QCR nº 0000000-00.2026.8.26.0000",
+          autor: "Querelante",
+          partePassiva: "Querelado(a)",
+          assunto: "Queixa-Crime — Crimes contra a Honra",
+          fatos: "Na data e local descritos, o querelado proferiu ofensas contra a honra do querelante, conforme provas documentais e testemunhais.",
+          fundamentacao: "A conduta amolda-se ao tipo penal previsto no Código Penal, observando-se o prazo decadencial de 6 meses (art. 38 do CPP).",
+          pedidos: "Requer-se o recebimento da queixa-crime, citação do querelado e sua condenação penal."
+        }
+      },
+      {
+        id: "adv-hc-privado", organ: "ADV", category: "Criminal Privada",
+        title: "Habeas Corpus (Advocacia Criminal)",
+        legalRef: "Art. 5º, LXVIII, da CF • Arts. 647 e 648 do CPP",
+        summary: "Impetração de HC com pedido liminar para cessar constrangimento ilegal à liberdade.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DESEMBARGADOR PRESIDENTE DO TRIBUNAL DE JUSTIÇA / TRF-3",
+          processo: "HC nº 0000000-00.2026.8.26.0000",
+          autor: "Impetrante (Advogado) em favor de Paciente",
+          partePassiva: "Autoridade Coatora",
+          assunto: "Habeas Corpus com Pedido Liminar",
+          fatos: "O paciente sofre constrangimento ilegal em virtude de ato/decisão proferida pela autoridade apontada como coatora.",
+          fundamentacao: "Configurado o periculum in libertatis e o fumus boni juris, cabe a concessão da ordem de ofício ou liminar.",
+          pedidos: "Requer-se a concessão da liminar e a confirmação definitiva da ordem de Habeas Corpus."
+        }
+      },
+      {
+        id: "adv-reclamacao-trabalhista", organ: "ADV", category: "Trabalhista",
+        title: "Reclamação Trabalhista (Petição Inicial CLT)",
+        legalRef: "Art. 840 da CLT",
+        summary: "Inicial trabalhista com pedidos liquidados de verbas rescisórias, horas extras e reflexos.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DO TRABALHO DA ___ VARA DO TRABALHO",
+          processo: "ATOrd nº 0000000-00.2026.5.02.0000",
+          autor: "Reclamante",
+          partePassiva: "Reclamada",
+          assunto: "Reclamação Trabalhista (Rito Ordinário / Sumaríssimo)",
+          fatos: "O reclamante prestou serviços à reclamada no período indicado, havendo inadimplemento de verbas contratuais e rescisórias.",
+          fundamentacao: "Nos termos da CLT e da Constituição Federal, são devidas as verbas pleiteadas com indicação estimada de valores (art. 840, § 1º).",
+          pedidos: "Requer-se a notificação da reclamada e a procedência integral dos pedidos liquidados, com honorários sucumbenciais."
+        }
+      },
+      {
+        id: "adv-parecer-juridico", organ: "ADV", category: "Instrumentos e Contratos",
+        title: "Parecer Jurídico Consultivo",
+        legalRef: "Art. 1º, II, da Lei nº 8.906/1994 (EAOAB)",
+        summary: "Análise técnica de riscos, viabilidade legal e recomendações estratégicas para cliente.",
+        defaultFields: {
+          enderecamento: "ILUSTRÍSSIMO(A) SENHOR(A) CONSULENTE",
+          processo: "PAR-ADV nº 0000/2026",
+          autor: "Sociedade de Advogados / Advogado(a)",
+          partePassiva: "Consulta Jurídica",
+          assunto: "Parecer Jurídico — Análise Técnica",
+          fatos: "Submeteu-se a este escritório consulta jurídica envolvendo os documentos e questionamentos descritos.",
+          fundamentacao: "Sob a ótica da legislação vigente e da jurisprudência dos Tribunais Superiores, avaliam-se os riscos e alternativas.",
+          pedidos: "Conclui-se pela adoção da estratégia recomendada, com acompanhamento preventivo."
+        }
+      },
+      {
+        id: "adv-acordo-homologacao", organ: "ADV", category: "Instrumentos e Contratos",
+        title: "Petição de Acordo Extrajudicial para Homologação",
+        legalRef: "Art. 487, III, b, e Art. 725, VIII, do CPC",
+        summary: "Instrumento conjunto de transação para extinção de litígio com resolução de mérito.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Parte Acordante A",
+          partePassiva: "Parte Acordante B",
+          assunto: "Pedido de Homologação de Acordo",
+          fatos: "As partes chegaram a uma composição amigável pondo fim à controvérsia mediante concessões recíprocas.",
+          fundamentacao: "Nos termos do art. 487, III, b, do CPC, a homologação da transação extingue o processo com resolução do mérito.",
+          pedidos: "Requer-se a homologação integral do acordo e a dispensa de prazos recursais."
+        }
+      },
+      {
+        id: "adv-contrato-honorarios", organ: "ADV", category: "Instrumentos e Contratos",
+        title: "Contrato de Prestação de Serviços e Honorários Advocatícios",
+        legalRef: "Arts. 22 a 24 da Lei nº 8.906/1994",
+        summary: "Contrato formal fixando objeto da atuação, honorários contratuais, sucumbenciais e cláusulas de rescisão.",
+        defaultFields: {
+          enderecamento: "INSTRUMENTO PARTICULAR DE CONTRATO DE HONORÁRIOS",
+          processo: "CONT nº 0000/2026",
+          autor: "Contratado(a) — Advogado(a)",
+          partePassiva: "Contratante (Cliente)",
+          assunto: "Contrato de Honorários Advocatícios",
+          fatos: "As partes pactuam a prestação de serviços jurídicos profissionais de natureza judicial e/ou extrajudicial.",
+          fundamentacao: "Regido pelo Estatuto da Advocacia (Lei nº 8.906/1994) e pela Tabela de Honorários da OAB/SP.",
+          pedidos: "Elege-se o foro da Comarca de Cidade dos Artistas - SP para dirimir eventuais dúvidas oriundas deste instrumento."
+        }
+      },
+      {
+        id: "adv-sustentacao-requerimento", organ: "ADV", category: "Cível e Empresarial",
+        title: "Pedido de Sustentação Oral / Destaque em Julgamento",
+        legalRef: "Art. 937 do CPC • Regimento Interno",
+        summary: "Requerimento formal de inscrição para sustentação oral em sessão de julgamento.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR PRESIDENTE DA ___ CÂMARA / TURMA",
+          processo: "APEL nº 0000000-00.2026.8.26.0000",
+          autor: "Patrono Constituído",
+          partePassiva: "Processo Pautado",
+          assunto: "Pedido de Sustentação Oral",
+          fatos: "O processo acima encontra-se incluído na pauta de julgamento da próxima sessão colegiada.",
+          fundamentacao: "Nos termos do art. 937 do CPC e do art. 7º, IX, da Lei nº 8.906/1994, é assegurada a sustentação oral.",
+          pedidos: "Requer-se o deferimento da inscrição para sustentação oral e eventuais memoriais."
+        }
+      },
+      {
+        id: "tjsp-tutela-urgencia", organ: "TJSP", category: "Atos Ordinatórios e Decisórios",
+        title: "Decisão Interlocutória — Tutela de Urgência",
+        legalRef: "Arts. 300 e 489 do CPC",
+        summary: "Decisão fundamentada deferindo ou indeferindo pedido liminar de tutela antecipada ou cautelar.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — ___ VARA CÍVEL DE CIDADE DOS ARTISTAS",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Parte Autora",
+          partePassiva: "Parte Ré",
+          assunto: "Decisão Interlocutória — Tutela de Urgência",
+          fatos: "Vistos. Trata-se de pedido de tutela de urgência formulado na inicial, acompanhado de documentos.",
+          fundamentacao: "Analisados os requisitos do art. 300 do CPC (probabilidade do direito e perigo de dano), verifica-se a presença/ausência dos pressupostos.",
+          pedidos: "Ante o exposto, DEFIRO (ou INDEFIRO) a tutela de urgência requerida. Cite-se e intime-se."
+        }
+      },
+      {
+        id: "tjsp-saneamento", organ: "TJSP", category: "Atos Ordinatórios e Decisórios",
+        title: "Decisão de Saneamento e Organização do Processo",
+        legalRef: "Art. 357 do CPC",
+        summary: "Fixação de pontos controvertidos, apreciação de preliminares, ônus da prova e deferimento de perícias/testemunhas.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — ___ VARA CÍVEL",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Parte Autora",
+          partePassiva: "Parte Ré",
+          assunto: "Decisão de Saneamento (Art. 357 do CPC)",
+          fatos: "Vistos. Processo em ordem, sem nulidades a sanar. Passo ao saneamento e organização do feito.",
+          fundamentacao: "Delimito as questões de fato e de direito relevantes e distribuo o ônus da prova nos termos do art. 373 do CPC.",
+          pedidos: "Defiro as provas pertinentes e designo audiência de instrução e julgamento. Intimem-se."
+        }
+      },
+      {
+        id: "tjsp-recebimento-denuncia", organ: "TJSP", category: "Atos Ordinatórios e Decisórios",
+        title: "Decisão de Recebimento da Denúncia",
+        legalRef: "Arts. 395 e 396 do CPP",
+        summary: "Juízo positivo de admissibilidade da denúncia ministerial com determinação de citação do acusado.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — ___ VARA CRIMINAL",
+          processo: "AP nº 0000000-00.2026.8.26.0000",
+          autor: "Justiça Pública",
+          partePassiva: "Acusado(a)",
+          assunto: "Recebimento da Denúncia",
+          fatos: "Vistos. O Ministério Público ofereceu denúncia em face do(a) acusado(a), lastreada em elementos do inquérito policial.",
+          fundamentacao: "Presentes os requisitos do art. 41 do CPP e ausentes as hipóteses de rejeição liminar do art. 395 do CPP, há justa causa para a ação penal.",
+          pedidos: "RECEBO a denúncia. Cite-se o(a) réu(é) para responder à acusação no prazo de 10 dias (art. 396-A do CPP)."
+        }
+      },
+      {
+        id: "tjsp-pronuncia", organ: "TJSP", category: "Sentenças e Acórdãos",
+        title: "Decisão de Pronúncia (Tribunal do Júri)",
+        legalRef: "Art. 413 do CPP",
+        summary: "Decisão interlocutória mista submetendo o acusado a julgamento pelo Conselho de Sentença.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — VARA DO TRIBUNAL DO JÚRI",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Justiça Pública",
+          partePassiva: "Acusado(a)",
+          assunto: "Decisão de Pronúncia",
+          fatos: "Vistos. Encerrada a primeira fase do procedimento do Tribunal do Júri (judicium accusationis).",
+          fundamentacao: "Convencido da materialidade do fato e da existência de indícios suficientes de autoria, impõe-se a pronúncia sem excesso de linguagem.",
+          pedidos: "PRONUNCIO o(a) acusado(a) para que seja submetido(a) a julgamento perante o Tribunal do Júri. P.I.C."
+        }
+      },
+      {
+        id: "tjsp-absolvicao-sumaria", organ: "TJSP", category: "Sentenças e Acórdãos",
+        title: "Decisão de Impronúncia / Absolvição Sumária",
+        legalRef: "Arts. 397, 414 e 415 do CPP",
+        summary: "Decisão encerrando a persecução penal diante de excludente, atipicidade ou insuficiência indiciária.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — ___ VARA CRIMINAL / JÚRI",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Justiça Pública",
+          partePassiva: "Acusado(a)",
+          assunto: "Impronúncia / Absolvição Sumária",
+          fatos: "Vistos. Aprecia-se a resposta à acusação ou o encerramento da instrução preliminar.",
+          fundamentacao: "Configurada hipótese legal de absolvição sumária ou ausência de indícios mínimos de autoria/materialidade.",
+          pedidos: "JULGO IMPROCEDENTE a denúncia / IMPRONUNCIO o(a) acusado(a). Transitada em julgado, arquivem-se os autos."
+        }
+      },
+      {
+        id: "tjsp-audiencia-custodia", organ: "TJSP", category: "Atos Ordinatórios e Decisórios",
+        title: "Decisão em Audiência de Custódia",
+        legalRef: "Art. 310 do CPP • Resolução CNJ nº 213/2015",
+        summary: "Termo decisório homologando flagrante, convertendo em preventiva ou concedendo liberdade provisória.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — PLANTÃO / AUDIÊNCIA DE CUSTÓDIA",
+          processo: "APF nº 0000000-00.2026.8.26.0000",
+          autor: "Justiça Pública",
+          partePassiva: "Custodiado(a)",
+          assunto: "Decisão em Audiência de Custódia",
+          fatos: "Realizada a audiência de custódia com presença do MP e da Defesa, analisada a legalidade do flagrante e a integridade física do custodiado.",
+          fundamentacao: "Apreciados os artigos 310, 312 e 319 do CPP quanto à necessidade ou não da prisão cautelar.",
+          pedidos: "Homologo o flagrante e CONVERTO em prisão preventiva (ou CONCEDO liberdade provisória com cautelares). Expeça-se o competente mandado/alvará."
+        }
+      },
+      {
+        id: "tjsp-preventiva", organ: "TJSP", category: "Atos Ordinatórios e Decisórios",
+        title: "Decisão de Decretação / Revisão de Prisão Preventiva",
+        legalRef: "Arts. 312, 313 e 316 do CPP",
+        summary: "Fundamentação concreta de manutenção, revogação ou decretação da prisão preventiva.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — ___ VARA CRIMINAL",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Justiça Pública",
+          partePassiva: "Representado(a) / Acusado(a)",
+          assunto: "Decisão sobre Prisão Preventiva",
+          fatos: "Vistos. Trata-se de representação/revisão nonagesimal acerca da necessidade da custódia preventiva.",
+          fundamentacao: "Preenchidos o fumus comissi delicti e o periculum libertatis exigidos pelos arts. 312 e 313 do CPP.",
+          pedidos: "DECRETO (ou MANTENHO) a prisão preventiva. Expeça-se mandado de prisão no BNMP."
+        }
+      },
+      {
+        id: "tjsp-quebra-sigilo", organ: "TJSP", category: "Atos Ordinatórios e Decisórios",
+        title: "Decisão de Interceptação / Quebra de Sigilo",
+        legalRef: "Lei nº 9.296/1996 • LC nº 105/2001",
+        summary: "Autorização judicial fundamentada para afastamento de sigilo telefônico, telemático, bancário ou fiscal.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — ___ VARA CRIMINAL (SIGILOSO)",
+          processo: "AUTOS SIGILOSOS nº 0000000-00.2026.8.26.0000",
+          autor: "Autoridade Requerente (MP / Polícia Civil)",
+          partePassiva: "Investigado(a)",
+          assunto: "Decisão de Quebra de Sigilo / Interceptação",
+          fatos: "Vistos. Cuida-se de representação sigilosa para deferimento de medida cautelar de obtenção de prova.",
+          fundamentacao: "Indispensável a medida ante a impossibilidade de produção da prova por outros meios disponíveis.",
+          pedidos: "DEFIRO a medida pelo prazo legal de 15 dias, oficiando-se às operadoras/instituições com sigilo absoluto."
+        }
+      },
+      {
+        id: "tjsp-sentenca-acordo", organ: "TJSP", category: "Sentenças e Acórdãos",
+        title: "Sentença Homologatória de Acordo",
+        legalRef: "Art. 487, III, b, do CPC",
+        summary: "Homologação judicial de transação celebrada entre as partes com resolução do mérito.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — ___ VARA CÍVEL",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Parte Autora",
+          partePassiva: "Parte Ré",
+          assunto: "Sentença Homologatória de Acordo",
+          fatos: "Vistos. As partes celebraram acordo nos autos e requereram sua homologação judicial.",
+          fundamentacao: "O acordo abrange direitos disponíveis e não contém vícios formais ou ofensa à ordem pública.",
+          pedidos: "HOMOLOGO por sentença o acordo celebrado e JULGO EXTINTO o processo com resolução do mérito (art. 487, III, b, CPC). P.R.I."
+        }
+      },
+      {
+        id: "tjsp-sentenca-extintiva", organ: "TJSP", category: "Sentenças e Acórdãos",
+        title: "Sentença Extintiva sem Resolução do Mérito",
+        legalRef: "Art. 485 do CPC",
+        summary: "Extinção do processo por desistência, abandono, litispendência ou falta de pressuposto processual.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — ___ VARA CÍVEL",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Parte Autora",
+          partePassiva: "Parte Ré",
+          assunto: "Sentença Extintiva (Art. 485 do CPC)",
+          fatos: "Vistos. Intimada para regularizar o feito ou se manifestar, ocorreu causa extintiva sem exame do mérito.",
+          fundamentacao: "Incide na espécie hipótese prevista no art. 485 do Código de Processo Civil.",
+          pedidos: "JULGO EXTINTO o processo sem resolução de mérito. Custas na forma da lei. Arquivem-se."
+        }
+      },
+      {
+        id: "tjsp-sentenca-fazenda", organ: "TJSP", category: "Sentenças e Acórdãos",
+        title: "Sentença de Execução Fiscal / Fazenda Pública",
+        legalRef: "Lei nº 6.830/1980 (LEF) • Art. 487 do CPC",
+        summary: "Julgamento de embargos à execução fiscal ou extinção de crédito tributário.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — VARA DA FAZENDA PÚBLICA",
+          processo: "EF nº 0000000-00.2026.8.26.0000",
+          autor: "Fazenda Pública",
+          partePassiva: "Executado(a)",
+          assunto: "Sentença em Execução Fiscal",
+          fatos: "Vistos. Analisa-se a exigibilidade da Certidão de Dívida Ativa (CDA) ou eventual prescrição intercorrente.",
+          fundamentacao: "Aplicam-se as disposições da Lei nº 6.830/1980 e do Código Tributário Nacional.",
+          pedidos: "JULGO (procedente/extinta) a execução fiscal nos termos da fundamentação. P.R.I."
+        }
+      },
+      {
+        id: "tjsp-sentenca-interdicao", organ: "TJSP", category: "Sentenças e Acórdãos",
+        title: "Sentença de Interdição / Curatela",
+        legalRef: "Arts. 747 a 758 do CPC • Estatuto da Pessoa com Deficiência",
+        summary: "Fixação dos limites da curatela e nomeação de curador definitivo.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — VARA DE FAMÍLIA E SUCESSÕES",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Requerente",
+          partePassiva: "Curatelado(a)",
+          assunto: "Sentença de Curatela",
+          fatos: "Vistos. Realizada entrevista e laudo pericial médico nos autos, ouviu-se o Ministério Público.",
+          fundamentacao: "Nos termos da Lei nº 13.146/2015, a curatela é medida extraordinária e proporcional restrita a atos patrimoniais e negociais.",
+          pedidos: "DECRETO a curatela e nomeio curador(a) definitivo(a). Inscreva-se no Registro Civil."
+        }
+      },
+      {
+        id: "tjsp-despacho-citacao", organ: "TJSP", category: "Atos Ordinatórios e Decisórios",
+        title: "Despacho de Citação e Intimação Inicial",
+        legalRef: "Art. 334 do CPC",
+        summary: "Determinação de citação da parte ré e designação de audiência de conciliação/mediação.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — ___ VARA CÍVEL",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Parte Autora",
+          partePassiva: "Parte Ré",
+          assunto: "Despacho Inicial — Citação",
+          fatos: "Vistos. Preenchidos os requisitos da petição inicial (art. 319 do CPC).",
+          fundamentacao: "Aplica-se o art. 334 do CPC visando à autocomposição do litígio.",
+          pedidos: "Cite-se e intime-se a parte ré para comparecer à audiência designada ou ofertar contestação no prazo legal."
+        }
+      },
+      {
+        id: "tjsp-despacho-vista", organ: "TJSP", category: "Atos Ordinatórios e Decisórios",
+        title: "Despacho de Vista às Partes / MP",
+        legalRef: "Art. 203, § 3º, do CPC",
+        summary: "Abertura de prazo para manifestação sobre documentos, laudos ou pareceres.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Parte Autora",
+          partePassiva: "Parte Ré",
+          assunto: "Despacho — Vista às Partes",
+          fatos: "Vistos. Juntado o documento/manifestação nos autos.",
+          fundamentacao: "Em homenagem ao princípio do contraditório (art. 9º do CPC), impõe-se a oitiva dos interessados.",
+          pedidos: "Dê-se vista às partes e ao Ministério Público pelo prazo legal. Após, tornem conclusos."
+        }
+      },
+      {
+        id: "tjsp-alvara-soltura", organ: "TJSP", category: "Atos Ordinatórios e Decisórios",
+        title: "Mandado de Prisão / Alvará de Soltura",
+        legalRef: "Resolução CNJ nº 417/2021 (BNMP 3.0)",
+        summary: "Ordem judicial de recolhimento prisional ou imediata colocação em liberdade.",
+        defaultFields: {
+          enderecamento: "À AUTORIDADE POLICIAL / DIRETOR(A) DA UNIDADE PRISIONAL",
+          processo: "BNMP nº 0000000-00.2026.8.26.0000",
+          autor: "Juízo de Direito — TJSP",
+          partePassiva: "Pessoa Qualificada",
+          assunto: "Alvará de Soltura / Mandado de Prisão",
+          fatos: "Em cumprimento à r. decisão judicial proferida nos autos acima referidos.",
+          fundamentacao: "Cumprimento imediato após consulta de impedimentos no Banco Nacional de Medidas Penais e Prisões.",
+          pedidos: "Cumpra-se imediatamente, devolvendo-se o expediente com certidão."
+        }
+      },
+      {
+        id: "tjsp-certidao-transito", organ: "TJSP", category: "Cartório e Certidões",
+        title: "Certidão de Trânsito em Julgado",
+        legalRef: "Art. 502 do CPC",
+        summary: "Certidão cartorária atestando a preclusão máxima da sentença ou acórdão.",
+        defaultFields: {
+          enderecamento: "CARTÓRIO JUDICIAL — TJSP (COMARCA DE CIDADE DOS ARTISTAS)",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Parte Autora",
+          partePassiva: "Parte Ré",
+          assunto: "Certidão de Trânsito em Julgado",
+          fatos: "Certifico e dou fé que a r. sentença/acórdão proferido nos autos transitou livremente em julgado em ___/___/2026.",
+          fundamentacao: "Decorrido in albis o prazo legal para interposição de recursos.",
+          pedidos: "Nada mais. O referido é verdade e dou fé."
+        }
+      },
+      {
+        id: "tjsp-ata-audiencia", organ: "TJSP", category: "Cartório e Certidões",
+        title: "Ata de Audiência (Conciliação / Instrução)",
+        legalRef: "Art. 367 do CPC • Art. 405 do CPP",
+        summary: "Registro formal da sessão judicial com presença das partes, depoimentos e deliberações.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — SALA DE AUDIÊNCIAS",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Parte Autora",
+          partePassiva: "Parte Ré",
+          assunto: "Termo de Audiência",
+          fatos: "Aberta a audiência sob a presidência do(a) MM. Juiz(a) de Direito, presentes as partes e seus patronos/MP.",
+          fundamentacao: "Colhidos os depoimentos pessoais e testemunhais registrados em sistema audiovisual.",
+          pedidos: "Deliberações proferidas em audiência. Nada mais havendo, encerrou-se o presente termo."
+        }
+      },
+      {
+        id: "tjsp-carta-precatoria", organ: "TJSP", category: "Cartório e Certidões",
+        title: "Carta Precatória Judicial",
+        legalRef: "Arts. 260 a 268 do CPC • Art. 353 do CPP",
+        summary: "Solicitação de cooperação a outro juízo para citação, intimação ou oitiva de testemunha.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA COMARCA DEPRECANTE",
+          processo: "CP nº 0000000-00.2026.8.26.0000",
+          autor: "Juízo Deprecante — Cidade dos Artistas",
+          partePassiva: "Juízo Deprecado",
+          assunto: "Carta Precatória",
+          fatos: "Solicita-se a Vossa Excelência o cumprimento do ato processual especificado no expediente anexo.",
+          fundamentacao: "Com base na cooperação judiciária nacional (arts. 67 a 69 e 260 do CPC).",
+          pedidos: "Cumprido o ato, devolva-se com as homenagens de estilo."
+        }
+      },
+      {
+        id: "tjsp-oficio-requisitorio", organ: "TJSP", category: "Cartório e Certidões",
+        title: "Ofício Judicial Requisitório (RPV / Precatório / Informações)",
+        legalRef: "Art. 100 da CF • Art. 535 do CPC",
+        summary: "Comunicação oficial do juízo a órgãos públicos, bancos ou autoridades policiais.",
+        defaultFields: {
+          enderecamento: "ILUSTRÍSSIMA AUTORIDADE / ÓRGÃO DESTINATÁRIO",
+          processo: "OF-TJSP nº 0000/2026",
+          autor: "Juízo da ___ Vara — TJSP",
+          partePassiva: "Destinatário",
+          assunto: "Ofício Judicial Requisitório",
+          fatos: "Por determinação judicial proferida nos autos acima, requisita-se a informação/providência descrita.",
+          fundamentacao: "Cumprimento no prazo fixado em decisão anexa.",
+          pedidos: "Aguarda-se resposta nos autos eletrônicos com referência ao número do processo."
+        }
+      },
+      {
+        id: "trf3-tutela-recursal", organ: "TRF3", category: "Decisões Federais",
+        title: "Decisão em Efeito Suspensivo / Tutela Recursal Federal",
+        legalRef: "Art. 1.019, I, do CPC",
+        summary: "Decisão monocrática de Desembargador Federal sobre efeito suspensivo ou tutela antecipada em agravo.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — GABINETE DO RELATOR",
+          processo: "AI nº 0000000-00.2026.4.03.0000",
+          autor: "Agravante",
+          partePassiva: "Agravado (União / INSS / CEF)",
+          assunto: "Decisão — Tutela Antecipada Recursal",
+          fatos: "Trata-se de agravo de instrumento com pedido de efeito suspensivo/ativo em face de decisão da Justiça Federal de 1º grau.",
+          fundamentacao: "Verificados os requisitos do art. 995, parágrafo único, e art. 1.019, I, do CPC.",
+          pedidos: "DEFIRO (ou INDEFIRO) o efeito pretendido. Intime-se a parte agravada para contraminuta."
+        }
+      },
+      {
+        id: "trf3-liminar-ms", organ: "TRF3", category: "Decisões Federais",
+        title: "Decisão Liminar em Mandado de Segurança Federal",
+        legalRef: "Lei nº 12.016/2009",
+        summary: "Análise de pedido liminar contra ato ilegal de autoridade federal.",
+        defaultFields: {
+          enderecamento: "JUSTIÇA FEDERAL DA 3ª REGIÃO / TRF-3",
+          processo: "MS nº 0000000-00.2026.4.03.0000",
+          autor: "Impetrante",
+          partePassiva: "Autoridade Coatora Federal",
+          assunto: "Decisão Liminar em Mandado de Segurança",
+          fatos: "Cuida-se de mandado de segurança com pedido liminar contra ato administrativo federal.",
+          fundamentacao: "Examinados o fundamento relevante e o risco de ineficácia da medida caso deferida apenas ao final (art. 7º, III, Lei 12.016/09).",
+          pedidos: "Defiro/Indefiro a liminar. Notifique-se a autoridade coatora para informações em 10 dias e após vista ao MPF."
+        }
+      },
+      {
+        id: "trf3-admissibilidade-resp", organ: "TRF3", category: "Decisões Federais",
+        title: "Decisão de Admissibilidade de REsp / RE (Vice-Presidência)",
+        legalRef: "Art. 1.030 do CPC",
+        summary: "Juízo de admissibilidade de recurso especial ou extraordinário pela Vice-Presidência do TRF-3.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — VICE-PRESIDÊNCIA",
+          processo: "APEL nº 0000000-00.2026.4.03.0000",
+          autor: "Recorrente",
+          partePassiva: "Recorrido",
+          assunto: "Decisão de Admissibilidade de REsp / RE",
+          fatos: "Trata-se de recurso especial/extraordinário interposto contra acórdão de Turma deste Tribunal.",
+          fundamentacao: "Aferidos os pressupostos gerais e específicos de admissibilidade, bem como a incidência de temas repetitivos ou Súmula 7/STJ.",
+          pedidos: "ADMITO (ou INADMITO / SOBRESTO) o recurso. Intimem-se."
+        }
+      },
+      {
+        id: "trf3-conflito-competencia", organ: "TRF3", category: "Decisões Federais",
+        title: "Decisão em Conflito de Competência Federal",
+        legalRef: "Arts. 66 e 951 do CPC • Art. 114 do CPP",
+        summary: "Fixação do juízo competente e designação de juízo provisório para medidas urgentes.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — SEÇÃO",
+          processo: "CC nº 0000000-00.2026.4.03.0000",
+          autor: "Suscitante",
+          partePassiva: "Suscitado",
+          assunto: "Decisão em Conflito de Competência",
+          fatos: "Trata-se de conflito positivo/negativo de competência instaurado entre juízos federais.",
+          fundamentacao: "Nos termos do art. 955 do CPC, designa-se o juízo para resolução de medidas urgentes.",
+          pedidos: "Oficie-se aos juízos em conflito e abra-se vista ao Ministério Público Federal (PRR3)."
+        }
+      },
+      {
+        id: "trf3-quebra-sigilo", organ: "TRF3", category: "Decisões Federais",
+        title: "Decisão de Quebra de Sigilo Bancário/Fiscal (Federal)",
+        legalRef: "LC nº 105/2001 • Lei nº 9.296/1996",
+        summary: "Afastamento de sigilo no âmbito de investigações de crimes federais, lavagem de dinheiro ou contra o sistema financeiro.",
+        defaultFields: {
+          enderecamento: "JUSTIÇA FEDERAL — ___ VARA CRIMINAL FEDERAL (SIGILOSO)",
+          processo: "SIG nº 0000000-00.2026.4.03.0000",
+          autor: "MPF / Polícia Federal",
+          partePassiva: "Investigado(a)",
+          assunto: "Quebra de Sigilo Bancário/Fiscal",
+          fatos: "Cuida-se de representação sigilosa formulada em inquérito policial federal.",
+          fundamentacao: "Demonstrada a justa causa e a proporcionalidade da medida restritiva de privacidade.",
+          pedidos: "DEFIRO o afastamento de sigilo nos estritos limites temporais indicados, determinando sigilo absoluto."
+        }
+      },
+      {
+        id: "trf3-sentenca-previdenciaria", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Sentença Federal Previdenciária / Assistencial",
+        legalRef: "Lei nº 8.213/1991 • Art. 487, I, CPC",
+        summary: "Julgamento de concessão de aposentadoria, auxílio por incapacidade ou BPC/LOAS.",
+        defaultFields: {
+          enderecamento: "JUSTIÇA FEDERAL DA 3ª REGIÃO — ___ VARA PREVIDENCIÁRIA",
+          processo: "PROC nº 0000000-00.2026.4.03.0000",
+          autor: "Segurado(a)",
+          partePassiva: "INSS",
+          assunto: "Sentença Previdenciária",
+          fatos: "Vistos. A parte autora pleiteia a concessão/revisão de benefício previdenciário em face do INSS.",
+          fundamentacao: "Comprovada a qualidade de segurado, carência e requisitos específicos (incapacidade ou tempo de contribuição).",
+          pedidos: "JULGO PROCEDENTE o pedido para condenar o INSS à implantação do benefício e pagamento dos atrasados."
+        }
+      },
+      {
+        id: "trf3-sentenca-tributaria", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Sentença Federal Tributária / Administrativa",
+        legalRef: "CTN • Art. 487, I, CPC",
+        summary: "Decisão de mérito em ação anulatória, declaratória de inexistência de relação tributária ou repetição de indébito.",
+        defaultFields: {
+          enderecamento: "JUSTIÇA FEDERAL DA 3ª REGIÃO — ___ VARA CÍVEL FEDERAL",
+          processo: "PROC nº 0000000-00.2026.4.03.0000",
+          autor: "Contribuinte",
+          partePassiva: "União / Fazenda Nacional",
+          assunto: "Sentença Tributária Federal",
+          fatos: "Vistos. Discute-se a legalidade da exação tributária federal apontada na inicial.",
+          fundamentacao: "Aplicação da legislação tributária federal e precedentes vinculantes dos Tribunais Superiores.",
+          pedidos: "JULGO (procedente/improcedente) o pedido. Sentença sujeita a remessa necessária se aplicável."
+        }
+      },
+      {
+        id: "trf3-sentenca-penal", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Sentença Penal Federal",
+        legalRef: "Art. 109, IV, CF • Art. 381 CPP",
+        summary: "Condenação ou absolvição em crimes federais (descaminho, contrabando, moeda falsa, lavagem etc.).",
+        defaultFields: {
+          enderecamento: "JUSTIÇA FEDERAL DA 3ª REGIÃO — ___ VARA CRIMINAL FEDERAL",
+          processo: "AP nº 0000000-00.2026.4.03.0000",
+          autor: "Ministério Público Federal",
+          partePassiva: "Acusado(a)",
+          assunto: "Sentença Penal Federal",
+          fatos: "Vistos. O MPF denunciou o acusado por infração penal de competência da Justiça Federal.",
+          fundamentacao: "Análise da materialidade, autoria, tipicidade e dosimetria trifásica da pena (art. 68 do CP).",
+          pedidos: "JULGO (procedente/improcedente) a pretensão punitiva estatal. P.R.I."
+        }
+      },
+      {
+        id: "trf3-acordao-apelacao-civel", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Acórdão em Apelação Cível Federal",
+        legalRef: "Art. 941 e 943 do CPC",
+        summary: "Decisão colegiada de Turma do TRF-3 em recurso de apelação cível/previdenciária/tributária.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — ___ TURMA",
+          processo: "APEL nº 0000000-00.2026.4.03.0000",
+          autor: "Apelante",
+          partePassiva: "Apelado",
+          assunto: "Acórdão — Apelação Cível Federal",
+          fatos: "Trata-se de apelação cível interposta contra sentença federal.",
+          fundamentacao: "Examinadas as razões recursais à luz da jurisprudência consolidada do TRF-3, STJ e STF.",
+          pedidos: "ACORDAM os integrantes da Turma, por unanimidade, em (dar/negar) provimento à apelação."
+        }
+      },
+      {
+        id: "trf3-acordao-apelacao-criminal", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Acórdão em Apelação Criminal Federal",
+        legalRef: "Art. 593 do CPP",
+        summary: "Julgamento colegiado de recurso penal federal pela Turma Criminal do TRF-3.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — ___ TURMA CRIMINAL",
+          processo: "APEL-CRIM nº 0000000-00.2026.4.03.0000",
+          autor: "Apelante",
+          partePassiva: "Ministério Público Federal",
+          assunto: "Acórdão — Apelação Criminal Federal",
+          fatos: "Recurso penal contra sentença proferida por vara criminal federal.",
+          fundamentacao: "Valoração da prova, autoria, materialidade e revisão da dosimetria penal.",
+          pedidos: "ACORDAM os membros da Turma Criminal, nos termos do voto do Relator."
+        }
+      },
+      {
+        id: "trf3-acordao-remessa", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Acórdão em Remessa Necessária",
+        legalRef: "Art. 496 do CPC",
+        summary: "Reexame obrigatório de sentença proferida contra a União, autarquia ou fundação pública federal.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — ___ TURMA",
+          processo: "REMNEC nº 0000000-00.2026.4.03.0000",
+          autor: "Juízo Remetente",
+          partePassiva: "União / Autarquia Federal",
+          assunto: "Acórdão em Remessa Necessária",
+          fatos: "Sentença sujeita ao duplo grau de jurisdição obrigatório nos termos do art. 496 do CPC.",
+          fundamentacao: "Confirmada a conformidade do julgado com o ordenamento jurídico federal.",
+          pedidos: "Nega-se provimento à remessa necessária."
+        }
+      },
+      {
+        id: "trf3-acordao-agravo", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Acórdão em Agravo de Instrumento Federal",
+        legalRef: "Art. 1.015 do CPC",
+        summary: "Julgamento definitivo de agravo de instrumento por Turma do TRF-3.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — ___ TURMA",
+          processo: "AI nº 0000000-00.2026.4.03.0000",
+          autor: "Agravante",
+          partePassiva: "Agravado",
+          assunto: "Acórdão em Agravo de Instrumento",
+          fatos: "Trata-se de agravo de instrumento interposto contra decisão interlocutória federal.",
+          fundamentacao: "Examinada a juridicidade da medida de urgência ou questão processual impugnada.",
+          pedidos: "ACORDA a Turma em (dar/negar) provimento ao agravo."
+        }
+      },
+      {
+        id: "trf3-acordao-embargos", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Acórdão em Embargos de Declaração (TRF-3)",
+        legalRef: "Art. 1.022 do CPC • Art. 619 do CPP",
+        summary: "Julgamento colegiado de aclaratórios para esclarecimento ou prequestionamento.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — ___ TURMA",
+          processo: "ED nº 0000000-00.2026.4.03.0000",
+          autor: "Embargante",
+          partePassiva: "Embargado",
+          assunto: "Acórdão em Embargos de Declaração",
+          fatos: "Opostos embargos de declaração alegando omissão/contradição no julgado.",
+          fundamentacao: "Inexistência/existência dos vícios elencados no art. 1.022 do CPC.",
+          pedidos: "ACORDA a Turma em (acolher/rejeitar) os embargos de declaração."
+        }
+      },
+      {
+        id: "trf3-acordao-hc", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Acórdão em Habeas Corpus (Turma Criminal TRF-3)",
+        legalRef: "Arts. 647 e 648 do CPP",
+        summary: "Julgamento de mérito de Habeas Corpus impetrado perante o Tribunal Regional Federal.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — ___ TURMA CRIMINAL",
+          processo: "HC nº 0000000-00.2026.4.03.0000",
+          autor: "Impetrante",
+          partePassiva: "Juízo Federal (Autoridade Coatora)",
+          assunto: "Acórdão em Habeas Corpus",
+          fatos: "Examina-se alegação de constrangimento ilegal à liberdade de locomoção.",
+          fundamentacao: "Ouvido o MPF (PRR3), aprecia-se a legalidade da prisão ou do trancamento da ação penal.",
+          pedidos: "ACORDA a Turma em (conceder/denegar) a ordem de Habeas Corpus."
+        }
+      },
+      {
+        id: "trf3-voto-relator", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Voto do Relator (Ementa + Relatório + Fundamentação)",
+        legalRef: "Regimento Interno TRF-3",
+        summary: "Minuta completa de voto condutor para inclusão em pauta de sessão colegiada.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — VOTO DO RELATOR",
+          processo: "PROC nº 0000000-00.2026.4.03.0000",
+          autor: "Desembargador(a) Federal Relator(a)",
+          partePassiva: "Turma Julgadora",
+          assunto: "Voto do Relator",
+          fatos: "RELATÓRIO: Síntese fiel da controvérsia e das peças recursais.",
+          fundamentacao: "VOTO: Enfrentamento sistemático das preliminares e do mérito recursal.",
+          pedidos: "Ante o exposto, voto no sentido de (dar/negar) provimento ao recurso. É o voto."
+        }
+      },
+      {
+        id: "trf3-despacho-prr3", organ: "TRF3", category: "Decisões Federais",
+        title: "Despacho de Distribuição e Vista ao MPF (PRR3)",
+        legalRef: "Regimento Interno TRF-3",
+        summary: "Abertura de vista obrigatória à Procuradoria Regional da República da 3ª Região.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO",
+          processo: "PROC nº 0000000-00.2026.4.03.0000",
+          autor: "Gabinete do Relator",
+          partePassiva: "PRR-3 (MPF)",
+          assunto: "Despacho de Vista ao MPF",
+          fatos: "Autos distribuídos a esta Relatoria e regularmente processados.",
+          fundamentacao: "Obrigatória a intervenção ministerial na qualidade de custos legis / parte.",
+          pedidos: "À Procuradoria Regional da República da 3ª Região para parecer. Após, conclusos."
+        }
+      },
+      {
+        id: "trf3-rpv-precatorio", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Ofício Requisitório — RPV / Precatório Federal",
+        legalRef: "Art. 100 da CF • Resolução CJF nº 822/2023",
+        summary: "Requisição de pagamento contra a Fazenda Pública Federal após trânsito em julgado.",
+        defaultFields: {
+          enderecamento: "PRESIDÊNCIA DO TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO",
+          processo: "RPV/PREC nº 0000000-00.2026.4.03.0000",
+          autor: "Beneficiário(a)",
+          partePassiva: "União / INSS",
+          assunto: "Requisição de Pequeno Valor / Precatório",
+          fatos: "Transitada em julgado a conta de liquidação, expede-se o presente ofício requisitório.",
+          fundamentacao: "Em conformidade com o art. 100 da Constituição Federal e normativa do CJF.",
+          pedidos: "Requisita-se a inclusão orçamentária e liberação dos valores na conta vinculada."
+        }
+      },
+      {
+        id: "trf3-certidao-julgamento", organ: "TRF3", category: "Decisões Federais",
+        title: "Certidão de Julgamento / Publicação no DJEN",
+        legalRef: "Resolução CNJ nº 455/2022",
+        summary: "Registro oficial do resultado da votação colegiada e publicação eletrônica.",
+        defaultFields: {
+          enderecamento: "SECRETARIA DE TURMA — TRF-3",
+          processo: "PROC nº 0000000-00.2026.4.03.0000",
+          autor: "Secretaria Judiciária",
+          partePassiva: "Partes",
+          assunto: "Certidão de Julgamento",
+          fatos: "Certifico que na sessão ordinária realizada nesta data a Turma proferiu a decisão unânime/por maioria registrada.",
+          fundamentacao: "Composição da Turma devidamente registrada em ata.",
+          pedidos: "Publique-se no Diário de Justiça Eletrônico Nacional (DJEN)."
+        }
+      },
+      {
+        id: "stj-monocratica-aresp", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Decisão Monocrática — Agravo em Recurso Especial (AREsp)",
+        legalRef: "Art. 1.042 do CPC • Art. 253 do RISTJ",
+        summary: "Decisão do Ministro Relator conhecendo ou não conhecendo do AREsp (Súmula 182/STJ).",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — GABINETE DO MINISTRO RELATOR",
+          processo: "AREsp nº 0000000/SP",
+          autor: "Agravante",
+          partePassiva: "Agravado",
+          assunto: "Decisão Monocrática — AREsp",
+          fatos: "Trata-se de agravo contra decisão que inadmitiu recurso especial na origem.",
+          fundamentacao: "Analisada a impugnação específica dos fundamentos da decisão agravada (Súmula 182/STJ).",
+          pedidos: "Ante o exposto, CONHEÇO do agravo para (dar/negar) provimento ao Recurso Especial. Publique-se."
+        }
+      },
+      {
+        id: "stj-monocratica-resp", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Decisão Monocrática — Recurso Especial (REsp)",
+        legalRef: "Art. 932 do CPC • Súmula 568/STJ",
+        summary: "Julgamento monocrático baseado em jurisprudência dominante do Superior Tribunal de Justiça.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — GABINETE DO MINISTRO RELATOR",
+          processo: "REsp nº 0000000/SP",
+          autor: "Recorrente",
+          partePassiva: "Recorrido",
+          assunto: "Decisão Monocrática — REsp",
+          fatos: "Cuida-se de recurso especial fundado no art. 105, III, alíneas 'a' e 'c', da CF.",
+          fundamentacao: "O acórdão recorrido está em consonância/confronto com a jurisprudência dominante do STJ (Súmula 568/STJ).",
+          pedidos: "Nos termos do art. 932 do CPC, dou/nego provimento ao Recurso Especial. P.I."
+        }
+      },
+      {
+        id: "stj-monocratica-cc", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Decisão Monocrática — Conflito de Competência (CC)",
+        legalRef: "Art. 105, I, d, da CF • Art. 196 do RISTJ",
+        summary: "Definição de competência entre juízos vinculados a tribunais diversos (ex.: Estadual x Federal).",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — SEÇÃO",
+          processo: "CC nº 000000/SP",
+          autor: "Suscitante",
+          partePassiva: "Suscitado",
+          assunto: "Decisão em Conflito de Competência",
+          fatos: "Conflito de competência instaurado entre juízos subordinados a tribunais distintos.",
+          fundamentacao: "Aferida a competência constitucional segundo a natureza da relação jurídica e a jurisprudência da Seção.",
+          pedidos: "CONHEÇO do conflito e DECLARO competente o juízo suscitado/suscitante."
+        }
+      },
+      {
+        id: "stj-presidencia-sls", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Decisão da Presidência — Suspensão de Liminar e Sentença (SLS)",
+        legalRef: "Art. 15 da Lei nº 12.016/2009 • Art. 4º da Lei nº 8.437/1992",
+        summary: "Contracautela extraordinária analisada pela Presidência do STJ em caso de grave lesão à ordem pública.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — PRESIDÊNCIA",
+          processo: "SLS nº 0000/SP",
+          autor: "Pessoa Jurídica de Direito Público",
+          partePassiva: "Tribunal de Origem",
+          assunto: "Decisão em Suspensão de Liminar e Sentença",
+          fatos: "Pedido de suspensão voltado a evitar grave lesão à ordem, saúde, segurança ou economia pública.",
+          fundamentacao: "Exame estrito do risco de dano grave ao interesse público sem imiscuir-se no mérito da demanda originária.",
+          pedidos: "Defiro/Indefiro o pedido de suspensão dos efeitos da decisão impugnada."
+        }
+      },
+      {
+        id: "stj-afetacao-repetitivo", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Decisão de Afetação de Tema Repetitivo (Art. 1.036 CPC)",
+        legalRef: "Arts. 1.036 e 1.037 do CPC • Art. 256-I do RISTJ",
+        summary: "Submissão de questão de direito multiplicativa ao rito dos recursos repetitivos com suspensão nacional.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — SEÇÃO / CORTE ESPECIAL",
+          processo: "ProAfR no REsp nº 0000000/SP",
+          autor: "Ministro(a) Relator(a)",
+          partePassiva: "Tribunais de Todo o País",
+          assunto: "Afetação de Recurso Especial Repetitivo",
+          fatos: "Identificada multiplicidade de recursos com fundamento em idêntica questão de direito federal.",
+          fundamentacao: "Delimitação da controvérsia e determinação de suspensão nacional dos processos pendentes (art. 1.037, II, CPC).",
+          pedidos: "Afeto o processo ao rito dos repetitivos, comunicando-se aos Presidentes dos Tribunais Regionais e Estaduais."
+        }
+      },
+      {
+        id: "stj-acordao-resp", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Acórdão de Turma — Recurso Especial (REsp)",
+        legalRef: "Art. 105, III, da CF",
+        summary: "Julgamento colegiado de Turma uniformizando a interpretação da lei federal.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — ___ TURMA",
+          processo: "REsp nº 0000000/SP",
+          autor: "Recorrente",
+          partePassiva: "Recorrido",
+          assunto: "Acórdão em Recurso Especial",
+          fatos: "Vistos, relatados e discutidos os autos do presente Recurso Especial.",
+          fundamentacao: "Unificação da interpretação da legislação infraconstitucional federal.",
+          pedidos: "A Turma, por unanimidade, deu/negou provimento ao Recurso Especial."
+        }
+      },
+      {
+        id: "stj-acordao-hc", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Acórdão de Turma — Habeas Corpus (HC)",
+        legalRef: "Art. 105, I, c, da CF",
+        summary: "Decisão colegiada de Turma Criminal (5ª ou 6ª Turma) em sede de Habeas Corpus.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — ___ TURMA (PENAL)",
+          processo: "HC nº 000000/SP",
+          autor: "Impetrante",
+          partePassiva: "Tribunal de Justiça / TRF",
+          assunto: "Acórdão em Habeas Corpus",
+          fatos: "Trata-se de Habeas Corpus substitutivo/originário visando à cessação de constrangimento ilegal.",
+          fundamentacao: "Aferição de flagrante ilegalidade capaz de justificar a concessão da ordem de ofício.",
+          pedidos: "Ordem concedida / denegada, nos termos do voto do Ministro Relator."
+        }
+      },
+      {
+        id: "stj-acordao-rhc", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Acórdão de Turma — Recurso Ordinário em Habeas Corpus (RHC)",
+        legalRef: "Art. 105, II, a, da CF",
+        summary: "Julgamento colegiado de recurso ordinário contra denegação de HC na origem.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — ___ TURMA (PENAL)",
+          processo: "RHC nº 000000/SP",
+          autor: "Recorrente",
+          partePassiva: "Ministério Público",
+          assunto: "Acórdão em RHC",
+          fatos: "Recurso ordinário constitucional interposto contra acórdão denegatório de HC.",
+          fundamentacao: "Exame da legalidade da prisão preventiva, nulidade processual ou dosimetria.",
+          pedidos: "Recurso provido / desprovido pela Turma Criminal."
+        }
+      },
+      {
+        id: "stj-acordao-agint", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Acórdão de Turma — Agravo Interno (AgInt)",
+        legalRef: "Art. 1.021 do CPC • Art. 259 do RISTJ",
+        summary: "Submissão de decisão monocrática do Relator ao crivo do colegiado em matéria cível.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — ___ TURMA",
+          processo: "AgInt no AREsp nº 0000000/SP",
+          autor: "Agravante",
+          partePassiva: "Agravado",
+          assunto: "Acórdão em Agravo Interno",
+          fatos: "Agravo interno interposto contra decisão monocrática desta Relatoria.",
+          fundamentacao: "A parte agravante não apresentou argumentos hábeis a desconstituir a decisão impugnada.",
+          pedidos: "Agravo interno desprovido, com eventual aplicação da multa do art. 1.021, § 4º, CPC."
+        }
+      },
+      {
+        id: "stj-acordao-agrg", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Acórdão de Turma — Agravo Regimental Penal (AgRg)",
+        legalRef: "Art. 258 do RISTJ",
+        summary: "Apreciação colegiada de agravo regimental interposto em processo criminal no STJ.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — ___ TURMA (PENAL)",
+          processo: "AgRg no HC nº 000000/SP",
+          autor: "Agravante",
+          partePassiva: "Ministério Público",
+          assunto: "Acórdão em Agravo Regimental",
+          fatos: "Agravo regimental contra decisão unipessoal que julgou o habeas corpus/recurso especial.",
+          fundamentacao: "Manutenção da decisão agravada por seus próprios e jurídicos fundamentos.",
+          pedidos: "Agravo regimental não provido."
+        }
+      },
+      {
+        id: "stj-acordao-eresp", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Acórdão de Seção — Embargos de Divergência (EREsp)",
+        legalRef: "Art. 1.043 do CPC • Art. 266 do RISTJ",
+        summary: "Uniformização de divergência interna entre Turmas do próprio STJ.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — ___ SEÇÃO",
+          processo: "EREsp nº 0000000/SP",
+          autor: "Embargante",
+          partePassiva: "Embargado",
+          assunto: "Acórdão em Embargos de Divergência",
+          fatos: "Sustenta-se dissídio jurisprudencial interno entre acórdãos de Turmas distintas do STJ.",
+          fundamentacao: "Similitude fática e teses jurídicas divergentes devidamente cotejadas.",
+          pedidos: "Embargos de divergência acolhidos/rejeitados para pacificar a jurisprudência."
+        }
+      },
+      {
+        id: "stj-corte-especial-rcl", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Acórdão da Corte Especial — Reclamação / APn",
+        legalRef: "Art. 105, I, a e f, da CF",
+        summary: "Julgamento originário da Corte Especial para preservar competência ou autoridade das decisões do STJ.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — CORTE ESPECIAL",
+          processo: "Rcl nº 00000/SP",
+          autor: "Reclamante",
+          partePassiva: "Autoridade Reclamada",
+          assunto: "Acórdão da Corte Especial — Reclamação",
+          fatos: "Trata-se de reclamação ajuizada com base no art. 988 do CPC.",
+          fundamentacao: "Verificada a efetiva violação da competência ou de tese vinculante deste Tribunal.",
+          pedidos: "Reclamação procedente/improcedente pela Corte Especial."
+        }
+      },
+      {
+        id: "stj-acordao-ms", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Acórdão em Mandado de Segurança Originário (MS)",
+        legalRef: "Art. 105, I, b, da CF",
+        summary: "Mandado de segurança contra ato de Ministro de Estado ou Comandante das Forças Armadas.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — ___ SEÇÃO",
+          processo: "MS nº 00000/DF",
+          autor: "Impetrante",
+          partePassiva: "Ministro de Estado",
+          assunto: "Acórdão em MS Originário",
+          fatos: "Mandado de segurança originário apontando ato coator de autoridade submetida à jurisdição do STJ.",
+          fundamentacao: "Análise do direito líquido e certo comprovado de plano.",
+          pedidos: "Segurança concedida / denegada."
+        }
+      },
+      {
+        id: "stj-ementa-tese", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Ementa Estruturada Padrão STJ (Tema + Tese Fixada)",
+        legalRef: "Recomendação CNJ nº 154/2024",
+        summary: "Ementa padronizada no novo formato técnico (Caso em Exame, Questão em Discussão, Razões de Decidir e Tese).",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — EMENTA OFICIAL",
+          processo: "REsp nº 0000000/SP",
+          autor: "Ministro(a) Relator(a)",
+          partePassiva: "Publicação DJe",
+          assunto: "Ementa Estruturada",
+          fatos: "I. CASO EM EXAME: Síntese objetiva da controvérsia.\nII. QUESTÃO EM DISCUSSÃO: Delimitação da tese jurídica.",
+          fundamentacao: "III. RAZÕES DE DECIDIR: Fundamentos determinantes adotados pelo colegiado.",
+          pedidos: "IV. DISPOSITIVO E TESE: Resultado do julgamento e tese jurídica firmada."
+        }
+      },
+      {
+        id: "stj-vista-mpf", organ: "STJ", category: "Certidões e Comunicações",
+        title: "Despacho de Vista ao MPF (Subprocurador-Geral)",
+        legalRef: "Art. 64 do RISTJ",
+        summary: "Remessa eletrônica ao Ministério Público Federal (PGR) para emissão de parecer nos autos.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA",
+          processo: "PROC nº 0000000/SP",
+          autor: "Gabinete do Ministro",
+          partePassiva: "Subprocuradoria-Geral da República (MPF)",
+          assunto: "Despacho de Vista ao MPF",
+          fatos: "Regularmente instruído e distribuído o feito nesta Corte Superior.",
+          fundamentacao: "Conforme art. 64 do Regimento Interno do STJ, impõe-se a oitiva do órgão ministerial.",
+          pedidos: "Vista ao Ministério Público Federal para manifestação no prazo regimental."
+        }
+      },
+      {
+        id: "stj-embargos-declaracao", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Acórdão em Embargos de Declaração (STJ)",
+        legalRef: "Art. 1.022 do CPC • Art. 619 do CPP",
+        summary: "Apreciação de embargos declaratórios opostos contra julgado de Turma ou Seção.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — ___ TURMA",
+          processo: "EDcl no REsp nº 0000000/SP",
+          autor: "Embargante",
+          partePassiva: "Embargado",
+          assunto: "Acórdão em EDcl",
+          fatos: "Embargos de declaração alegando omissão, obscuridade ou contradição no acórdão embargado.",
+          fundamentacao: "Não configurados os vícios do art. 1.022 do CPC; tentativa de rediscussão do mérito.",
+          pedidos: "Embargos de declaração rejeitados (ou acolhidos)."
+        }
+      },
+      {
+        id: "stj-baixa-origem", organ: "STJ", category: "Certidões e Comunicações",
+        title: "Certidão de Baixa Definitiva à Origem",
+        legalRef: "Secretaria Judiciária do STJ",
+        summary: "Remessa eletrônica dos autos ao Tribunal de origem após encerramento da jurisdição do STJ.",
+        defaultFields: {
+          enderecamento: "AO TRIBUNAL DE JUSTIÇA / TRF DE ORIGEM",
+          processo: "PROC nº 0000000/SP",
+          autor: "Secretaria Judiciária — STJ",
+          partePassiva: "Origem",
+          assunto: "Certidão de Baixa Definitiva",
+          fatos: "Certifica-se o trânsito em julgado e a conclusão integral da prestação jurisdicional neste Tribunal Superior.",
+          fundamentacao: "Autos remetidos eletronicamente à origem.",
+          pedidos: "Proceda-se às anotações e arquivamento definitivo."
+        }
+      },
+      {
+        id: "stj-despacho-pauta", organ: "STJ", category: "Certidões e Comunicações",
+        title: "Despacho de Inclusão em Pauta de Julgamento",
+        legalRef: "Art. 935 do CPC • Art. 91 do RISTJ",
+        summary: "Determinação de inclusão de feito em pauta presencial ou virtual.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — SECRETARIA DE TURMA",
+          processo: "PROC nº 0000000/SP",
+          autor: "Ministro(a) Relator(a)",
+          partePassiva: "Partes e Patronos",
+          assunto: "Inclusão em Pauta de Julgamento",
+          fatos: "Feito apto a julgamento pelo órgão colegiado.",
+          fundamentacao: "Observância do prazo mínimo de publicação da pauta (art. 935 do CPC).",
+          pedidos: "Inclua-se em pauta para a próxima sessão ordinária. Publique-se."
+        }
+      },
+      {
+        id: "oab-pedido-prerrogativas", organ: "OAB", category: "Prerrogativas",
+        title: "Requerimento de Intervenção em Defesa de Prerrogativas",
+        legalRef: "Art. 7º da Lei nº 8.906/1994 (EAOAB)",
+        summary: "Acionamento urgente da Comissão de Direitos e Prerrogativas da OAB diante de violação funcional.",
+        defaultFields: {
+          enderecamento: "ILUSTRÍSSIMO(A) SENHOR(A) PRESIDENTE DA COMISSÃO DE PRERROGATIVAS — OAB/SP",
+          processo: "PRERROG nº 0000/2026",
+          autor: "Advogado(a) Requerente",
+          partePassiva: "Autoridade / Órgão Envolvido",
+          assunto: "Violação de Prerrogativas Profissionais",
+          fatos: "O advogado(a) teve suas prerrogativas profissionais violadas no exercício regular da advocacia, nos termos do relato e provas anexas.",
+          fundamentacao: "As prerrogativas do art. 7º do EAOAB são garantias da cidadania e não podem ser cerceadas.",
+          pedidos: "Requer-se a imediata intervenção institucional, expedição de ofício e eventual desagravo público."
+        }
+      },
+      {
+        id: "oab-defesa-previa-ted", organ: "OAB", category: "Ética e Disciplina (TED)",
+        title: "Defesa Prévia em Processo Ético-Disciplinar (TED)",
+        legalRef: "Art. 73, § 1º, do EAOAB • CED/OAB",
+        summary: "Apresentação de defesa prévia perante o Tribunal de Ética e Disciplina.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO(A) SENHOR(A) RELATOR(A) DO TRIBUNAL DE ÉTICA E DISCIPLINA — OAB/SP",
+          processo: "PD-TED nº 0000/2026",
+          autor: "Representado(a)",
+          partePassiva: "Representante",
+          assunto: "Defesa Prévia — Processo Ético-Disciplinar",
+          fatos: "Trata-se de representação ético-disciplinar instaurada perante o Tribunal de Ética e Disciplina.",
+          fundamentacao: "Inexistência de infração disciplinar (art. 34 do EAOAB), agindo o profissional dentro dos limites da ética e da legalidade.",
+          pedidos: "Requer-se o arquivamento liminar da representação ou instrução com oitiva das testemunhas arroladas."
+        }
+      },
+      {
+        id: "oab-razoes-finais-ted", organ: "OAB", category: "Ética e Disciplina (TED)",
+        title: "Razões Finais em Processo Ético-Disciplinar (TED)",
+        legalRef: "Art. 73 do EAOAB",
+        summary: "Alegações finais após instrução no Tribunal de Ética e Disciplina.",
+        defaultFields: {
+          enderecamento: "TURMA DISCIPLINAR DO TRIBUNAL DE ÉTICA E DISCIPLINA — OAB/SP",
+          processo: "PD-TED nº 0000/2026",
+          autor: "Representado(a)",
+          partePassiva: "Processo Disciplinar",
+          assunto: "Razões Finais (TED)",
+          fatos: "Concluída a instrução disciplinar, abre-se prazo para oferecimento das razões finais.",
+          fundamentacao: "A prova colhida não demonstra violação aos deveres éticos previstos no Código de Ética e Disciplina.",
+          pedidos: "Requer-se a improcedência da representação com arquivamento definitivo."
+        }
+      },
+      {
+        id: "oab-acordao-ted", organ: "OAB", category: "Ética e Disciplina (TED)",
+        title: "Decisão / Acórdão do Tribunal de Ética e Disciplina (TED)",
+        legalRef: "Art. 70 da Lei nº 8.906/1994",
+        summary: "Julgamento colegiado de Turma do TED aplicando arquivamento ou sanção disciplinar.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL DE ÉTICA E DISCIPLINA DA OAB/SP — ___ TURMA",
+          processo: "PD-TED nº 0000/2026",
+          autor: "Relator(a) — TED",
+          partePassiva: "Representado(a)",
+          assunto: "Acórdão Disciplinar (TED)",
+          fatos: "Vistos e analisados os autos do processo ético-disciplinar.",
+          fundamentacao: "Aferição da tipicidade ético-disciplinar e proporcionalidade da sanção (censura, suspensão ou exclusão).",
+          pedidos: "ACORDA a Turma do TED em julgar (procedente/improcedente) a representação."
+        }
+      },
+      {
+        id: "oab-recurso-conselho", organ: "OAB", category: "Ética e Disciplina (TED)",
+        title: "Recurso ao Conselho Seccional / Conselho Federal",
+        legalRef: "Arts. 75 e 76 do EAOAB",
+        summary: "Recurso contra decisão do TED ou de Diretoria de Subseção.",
+        defaultFields: {
+          enderecamento: "EGRÉGIO CONSELHO SECCIONAL DA OAB/SP",
+          processo: "REC-OAB nº 0000/2026",
+          autor: "Recorrente",
+          partePassiva: "Órgão Recorrido",
+          assunto: "Recurso Administrativo — OAB",
+          fatos: "Interpõe-se recurso tempestivo com fundamento no art. 76 da Lei nº 8.906/1994.",
+          fundamentacao: "Demonstrada a necessidade de reforma da decisão recorrida por violação regimental ou legal.",
+          pedidos: "Requer-se o conhecimento e provimento integral do recurso."
+        }
+      },
+      {
+        id: "oab-inscricao-principal", organ: "OAB", category: "Institucional e Certidões",
+        title: "Requerimento de Inscrição Principal / Suplementar / Estagiário",
+        legalRef: "Arts. 8º a 10 da Lei nº 8.906/1994",
+        summary: "Pedido administrativo de registro nos quadros da OAB/SP.",
+        defaultFields: {
+          enderecamento: "ILUSTRÍSSIMO(A) SENHOR(A) PRESIDENTE DA OAB/SP — COMISSÃO DE SELEÇÃO",
+          processo: "INSC nº 0000/2026",
+          autor: "Requerente",
+          partePassiva: "Secretaria de Inscrição OAB",
+          assunto: "Requerimento de Inscrição nos Quadros da OAB",
+          fatos: "O requerente preenche os requisitos legais do art. 8º do EAOAB (aprovação no Exame de Ordem, idoneidade e capacidade civil).",
+          fundamentacao: "Documentação obrigatória regularmente anexada.",
+          pedidos: "Requer-se o deferimento da inscrição e agendamento da solenidade de compromisso legal."
+        }
+      },
+      {
+        id: "oab-transferencia", organ: "OAB", category: "Institucional e Certidões",
+        title: "Requerimento de Transferência de Inscrição",
+        legalRef: "Art. 10, § 3º, do EAOAB",
+        summary: "Mudança de domicílio profissional principal entre Conselhos Seccionais.",
+        defaultFields: {
+          enderecamento: "PRESIDENTE DO CONSELHO SECCIONAL DA OAB/SP",
+          processo: "TRANSF nº 0000/2026",
+          autor: "Advogado(a) Requerente",
+          partePassiva: "Secretaria de Registro",
+          assunto: "Transferência de Inscrição Principal",
+          fatos: "O requerente estabeleceu novo domicílio profissional na base territorial desta Seccional.",
+          fundamentacao: "Aplica-se o art. 10, § 3º, do EAOAB.",
+          pedidos: "Requer-se o deferimento da transferência e expedição da nova identidade profissional."
+        }
+      },
+      {
+        id: "oab-licenciamento", organ: "OAB", category: "Institucional e Certidões",
+        title: "Pedido de Licenciamento / Cancelamento de Inscrição",
+        legalRef: "Arts. 11 e 12 do EAOAB",
+        summary: "Afastamento temporário (licenciamento) ou definitivo (cancelamento) dos quadros da Ordem.",
+        defaultFields: {
+          enderecamento: "PRESIDENTE DA OAB/SP",
+          processo: "LIC nº 0000/2026",
+          autor: "Advogado(a) Requerente",
+          partePassiva: "Secretaria de Cadastro",
+          assunto: "Licenciamento / Cancelamento de Inscrição",
+          fatos: "Por motivo justificado ou assunção de cargo incompatível, solicita-se a anotação cadastral.",
+          fundamentacao: "Nos termos dos arts. 11 e 12 da Lei nº 8.906/1994.",
+          pedidos: "Requer-se a baixa ou licenciamento regular no sistema."
+        }
+      },
+      {
+        id: "oab-sociedade-advogados", organ: "OAB", category: "Institucional e Certidões",
+        title: "Requerimento de Registro de Sociedade de Advogados / SLU",
+        legalRef: "Arts. 15 a 17 da Lei nº 8.906/1994",
+        summary: "Constituição e registro de Sociedade Simples de Advogados ou Sociedade Unipessoal de Advocacia.",
+        defaultFields: {
+          enderecamento: "COMISSÃO DE SOCIEDADES DE ADVOGADOS — OAB/SP",
+          processo: "SOC nº 0000/2026",
+          autor: "Sócio(s) Fundador(es)",
+          partePassiva: "Registro de Sociedades",
+          assunto: "Registro de Sociedade de Advogados",
+          fatos: "Apresenta-se ato constitutivo em conformidade com o Provimento do Conselho Federal da OAB.",
+          fundamentacao: "Vedação ao caráter mercantil e exclusividade de sócios regularmente inscritos.",
+          pedidos: "Requer-se o registro e emissão do CNPJ/certidão societária."
+        }
+      },
+      {
+        id: "oab-alteracao-sociedade", organ: "OAB", category: "Institucional e Certidões",
+        title: "Alteração Contratual de Sociedade de Advogados",
+        legalRef: "Art. 15 do EAOAB",
+        summary: "Alteração de quadro societário, sede, razão social ou capital social perante a OAB.",
+        defaultFields: {
+          enderecamento: "COMISSÃO DE SOCIEDADES DE ADVOGADOS — OAB/SP",
+          processo: "ALT-SOC nº 0000/2026",
+          autor: "Sociedade de Advogados",
+          partePassiva: "OAB/SP",
+          assunto: "Averbação de Alteração Contratual",
+          fatos: "Os sócios deliberaram alteração no contrato social conforme instrumento anexo.",
+          fundamentacao: "Cumprimento das normas estatutárias da Ordem dos Advogados do Brasil.",
+          pedidos: "Requer-se a averbação e consolidação contratual."
+        }
+      },
+      {
+        id: "oab-convenio-assistencia", organ: "OAB", category: "Institucional e Certidões",
+        title: "Pedido de Nomeação — Convênio Assistência Judiciária (OAB/DPESP)",
+        legalRef: "Convênio OAB/SP — DPESP",
+        summary: "Requerimento de inscrição ou certidão de atuação no convênio de assistência judiciária suplementar.",
+        defaultFields: {
+          enderecamento: "COMISSÃO DE ASSISTÊNCIA JUDICIÁRIA — SUBSEÇÃO CIDADE DOS ARTISTAS",
+          processo: "AJ nº 0000/2026",
+          autor: "Advogado(a) Conveniado(a)",
+          partePassiva: "Coordenação do Convênio",
+          assunto: "Assistência Judiciária — Nomeação / Certidão",
+          fatos: "Solicita-se a regularização da inscrição ou expedição de certidão de honorários do convênio.",
+          fundamentacao: "Nos termos do convênio celebrado entre OAB/SP e Defensoria Pública.",
+          pedidos: "Requer-se o deferimento e anotação na escala de plantão."
+        }
+      },
+      {
+        id: "oab-requisicao-autos", organ: "OAB", category: "Prerrogativas",
+        title: "Ofício de Requisição de Vista / Cópia de Autos (Art. 7º, XIV)",
+        legalRef: "Art. 7º, XIII e XIV, do EAOAB • Súmula Vinculante 14/STF",
+        summary: "Garantia de acesso do advogado a autos de inquérito e procedimentos administrativos.",
+        defaultFields: {
+          enderecamento: "À AUTORIDADE POLICIAL / ADMINISTRATIVA",
+          processo: "OF-PRERROG nº 0000/2026",
+          autor: "OAB — Comissão de Prerrogativas",
+          partePassiva: "Órgão Destinatário",
+          assunto: "Requisição de Vista e Cópia de Autos",
+          fatos: "Reportou-se dificuldade de acesso de advogado regularmente constituído a elementos de prova já documentados.",
+          fundamentacao: "Garantia prevista no art. 7º, XIV, do EAOAB e na Súmula Vinculante nº 14 do STF.",
+          pedidos: "Solicita-se o imediato deferimento de vista e cópia integral dos autos documentados."
+        }
+      },
+      {
+        id: "oab-inspecao-prisional", organ: "OAB", category: "Prerrogativas",
+        title: "Relatório de Inspeção em Estabelecimento Prisional / Delegacia",
+        legalRef: "Comissão de Direitos Humanos e Política Criminal — OAB",
+        summary: "Relatório circunstanciado de vistoria institucional sobre condições carcerárias e respeito a direitos.",
+        defaultFields: {
+          enderecamento: "DIRETORIA DA OAB / AUTORIDADES DO SISTEMA PRISIONAL",
+          processo: "REL-INSP nº 0000/2026",
+          autor: "Comissão de Direitos Humanos / Política Criminal",
+          partePassiva: "Unidade Inspecionada",
+          assunto: "Relatório de Inspeção Institucional",
+          fatos: "Realizou-se vistoria técnica nas dependências da unidade com escuta de internos e verificação de parlatórios.",
+          fundamentacao: "Atuação fiscalizatória prevista no art. 44, I, do EAOAB.",
+          pedidos: "Encaminham-se as constatações e recomendações para saneamento."
+        }
+      },
+      {
+        id: "oab-ata-comissao", organ: "OAB", category: "Institucional e Certidões",
+        title: "Ata de Reunião de Comissão Temática / Diretoria",
+        legalRef: "Regimento Interno OAB/SP",
+        summary: "Registro formal das deliberações, presenças e encaminhamentos de reunião da Subseção.",
+        defaultFields: {
+          enderecamento: "OAB — SUBSEÇÃO CIDADE DOS ARTISTAS - SP",
+          processo: "ATA nº 0000/2026",
+          autor: "Secretaria da Comissão / Diretoria",
+          partePassiva: "Membros Presentes",
+          assunto: "Ata de Reunião Ordinária / Extraordinária",
+          fatos: "Reuniram-se os membros abaixo assinados para apreciação da pauta previamente convocada.",
+          fundamentacao: "Deliberações aprovadas por maioria/unanimidade nos termos do Regimento Interno.",
+          pedidos: "Nada mais havendo a tratar, encerrou-se a sessão lavrando-se a presente ata."
+        }
+      },
+      {
+        id: "oab-edital-convocacao", organ: "OAB", category: "Institucional e Certidões",
+        title: "Edital de Convocação (Sessão / Assembleia / Desagravo)",
+        legalRef: "Regimento Interno OAB/SP",
+        summary: "Publicação oficial convocando conselheiros, inscritos ou interessados para sessão pública.",
+        defaultFields: {
+          enderecamento: "À ADVOCACIA E AO PÚBLICO EM GERAL",
+          processo: "EDITAL nº 0000/2026",
+          autor: "Presidência da OAB — Subseção Cidade dos Artistas",
+          partePassiva: "Diário Eletrônico da OAB",
+          assunto: "Edital de Convocação Oficial",
+          fatos: "A Presidência torna público que será realizada sessão solene/ordinária na data, horário e local especificados.",
+          fundamentacao: "Em conformidade com as normas estatutárias e regimentais.",
+          pedidos: "Publique-se no quadro de avisos e no Diário Eletrônico da OAB."
+        }
+      },
+      {
+        id: "oab-declaracao-exercicio", organ: "OAB", category: "Institucional e Certidões",
+        title: "Declaração de Exercício da Advocacia / Nada Consta Ético",
+        legalRef: "Art. 1º do EAOAB",
+        summary: "Declaração institucional de efetiva militância ou inexistência de punição disciplinar.",
+        defaultFields: {
+          enderecamento: "A QUEM POSSA INTERESSAR",
+          processo: "DECL nº 0000/2026",
+          autor: "Secretaria Geral — OAB/SP",
+          partePassiva: "Inscrito(a)",
+          assunto: "Declaração de Exercício / Nada Consta",
+          fatos: "Declara-se que o(a) advogado(a) indicado(a) encontra-se regularmente inscrito(a) e sem impedimentos éticos registrados.",
+          fundamentacao: "Verificação nos assentamentos oficiais desta Seccional.",
+          pedidos: "Emitida para fins legais e comprobatórios."
+        }
+      },
+      {
+        id: "oab-portaria-comissao", organ: "OAB", category: "Institucional e Certidões",
+        title: "Portaria de Nomeação de Membro de Comissão",
+        legalRef: "Regimento Interno OAB/SP",
+        summary: "Ato administrativo designando presidente, relator ou membro de comissão temática.",
+        defaultFields: {
+          enderecamento: "PRESIDÊNCIA DA OAB — SUBSEÇÃO CIDADE DOS ARTISTAS",
+          processo: "PORT nº 0000/2026",
+          autor: "Presidente da Subseção",
+          partePassiva: "Advogado(a) Nomeado(a)",
+          assunto: "Portaria de Nomeação em Comissão",
+          fatos: "No uso das atribuições regimentais conferidas pela Lei nº 8.906/1994.",
+          fundamentacao: "Considerando a relevância dos trabalhos institucionais da Comissão Temática.",
+          pedidos: "RESOLVE nomear o(a) profissional indicado(a) para integrar a Comissão pelo biênio vigente."
+        }
+      },
+      {
+        id: "oab-nota-conjunta", organ: "OAB", category: "Prerrogativas",
+        title: "Nota Pública Conjunta (Instituições do Sistema de Justiça)",
+        legalRef: "Defesa do Estado Democrático de Direito",
+        summary: "Manifestação institucional conjunta da OAB com demais entidades do Sistema de Justiça.",
+        defaultFields: {
+          enderecamento: "À SOCIEDADE E ÀS AUTORIDADES CONSTITUÍDAS",
+          processo: "NOTA nº 0000/2026",
+          autor: "OAB — Subseção Cidade dos Artistas - SP",
+          partePassiva: "Opinião Pública",
+          assunto: "Nota Pública Institucional",
+          fatos: "Diante dos fatos de repercussão pública ocorridos nesta Comarca, manifesta-se a entidade em defesa da legalidade.",
+          fundamentacao: "Cumprimento da missão constitucional de defender a Constituição, a ordem jurídica e os direitos humanos.",
+          pedidos: "Subscrevem a presente nota os representantes institucionais."
+        }
       }
     ];
 
@@ -3036,6 +5621,16 @@
     ];
 
     const DEFAULT_ROLES = [
+      { id: 'r-dpe-def', name: 'Defensor(a) Público(a) do Estado', organ: 'DPESP' },
+      { id: 'r-adv-adv', name: 'Advogado(a)', organ: 'ADV' },
+      { id: 'r-adv-soc', name: 'Sócio(a) / Coordenador(a) Jurídico', organ: 'ADV' },
+      { id: 'r-tjsp-juiz', name: 'Juiz(a) de Direito', organ: 'TJSP' },
+      { id: 'r-tjsp-des', name: 'Desembargador(a) do TJSP', organ: 'TJSP' },
+      { id: 'r-trf3-juiz', name: 'Juiz(a) Federal (TRF-3)', organ: 'TRF3' },
+      { id: 'r-trf3-des', name: 'Desembargador(a) Federal (TRF-3)', organ: 'TRF3' },
+      { id: 'r-stj-min', name: 'Ministro(a) do STJ', organ: 'STJ' },
+      { id: 'r-oab-pres', name: 'Presidente da Subseção OAB/SP', organ: 'OAB' },
+      { id: 'r-oab-cons', name: 'Conselheiro(a) / TED (OAB)', organ: 'OAB' },
       { id: 'r-prodecon-prom', name: 'Promotor(a) de Defesa do Consumidor', organ: 'PRODECON' },
       { id: 'r-prodecon-coord', name: 'Coordenador(a) do PRODECON', organ: 'PRODECON' },
       { id: 'r-prodecon-ass', name: 'Assessor(a) Jurídico do Consumidor', organ: 'PRODECON' },
@@ -3144,6 +5739,12 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       if (organs.includes('MPF')) map.MPF = `${slug}@mpf.mp.br`;
       if (organs.includes('PGR')) map.PGR = `${slug}@mpf.mp.br`;
       if (organs.includes('PRODECON')) map.PRODECON = `${slug}@prodecon.mp.br`;
+      if (organs.includes('DPESP')) map.DPESP = `${slug}@defensoria.sp.def.br`;
+      if (organs.includes('ADV')) map.ADV = `${slug}@advocacia.adv.br`;
+      if (organs.includes('TJSP')) map.TJSP = `${slug}@tjsp.jus.br`;
+      if (organs.includes('TRF3')) map.TRF3 = `${slug}@trf3.jus.br`;
+      if (organs.includes('STJ')) map.STJ = `${slug}@stj.jus.br`;
+      if (organs.includes('OAB')) map.OAB = `${slug}@oabsp.org.br`;
       return map;
     }
 
@@ -3160,11 +5761,22 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
         name: 'Procurador-Geral',
         role: 'Procurador-Geral da República',
         realEmail: ADMIN_EMAIL,
-        institutionalEmails: { MPSP: 'procurador.geral@mpsp.mp.br', MPF: 'procurador.geral@mpf.mp.br', PGR: 'procurador.geral@mpf.mp.br', PRODECON: 'procurador.geral@prodecon.mp.br' },
+        institutionalEmails: {
+          MPSP: 'procurador.geral@mpsp.mp.br',
+          MPF: 'procurador.geral@mpf.mp.br',
+          PGR: 'procurador.geral@mpf.mp.br',
+          PRODECON: 'procurador.geral@prodecon.mp.br',
+          DPESP: 'defensor.geral@defensoria.sp.def.br',
+          ADV: 'coordenacao@advocacia.adv.br',
+          TJSP: 'presidencia@tjsp.jus.br',
+          TRF3: 'presidencia@trf3.jus.br',
+          STJ: 'presidencia@stj.jus.br',
+          OAB: 'presidencia@oabsp.org.br'
+        },
         status: 'active',
         isAdmin: true,
         canManageUsers: true,
-        organs: ['MPSP', 'MPF', 'PGR', 'PRODECON']
+        organs: ['MPSP', 'MPF', 'PGR', 'PRODECON', 'DPESP', 'ADV', 'TJSP', 'TRF3', 'STJ', 'OAB']
       }
     ];
 
@@ -3188,10 +5800,16 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       users: (() => {
         const list = safeLoad(STORAGE_KEYS.USERS, DEFAULT_USERS);
         list.forEach(u => {
-          if (u.isAdmin && Array.isArray(u.organs) && !u.organs.includes('PRODECON')) {
-            u.organs.push('PRODECON');
+          if (u.isAdmin && Array.isArray(u.organs)) {
+            const allOrgIds = ['MPSP', 'MPF', 'PGR', 'PRODECON', 'DPESP', 'ADV', 'TJSP', 'TRF3', 'STJ', 'OAB'];
             u.institutionalEmails = u.institutionalEmails || {};
-            if (!u.institutionalEmails.PRODECON) u.institutionalEmails.PRODECON = 'procurador.geral@prodecon.mp.br';
+            allOrgIds.forEach(oid => {
+              if (!u.organs.includes(oid)) u.organs.push(oid);
+              if (!u.institutionalEmails[oid]) {
+                const map = generateInstitutionalEmails(u.name || 'coordenacao', [oid]);
+                if (map[oid]) u.institutionalEmails[oid] = map[oid];
+              }
+            });
           }
         });
         return list;
@@ -3421,11 +6039,11 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
               name: cred.user.displayName || resolvedEmail.split('@')[0],
               role: resolvedEmail === ADMIN_EMAIL ? 'Procurador-Geral da República' : 'Promotor de Justiça',
               realEmail: resolvedEmail,
-              institutionalEmails: generateInstitutionalEmails(resolvedEmail.split('@')[0], resolvedEmail === ADMIN_EMAIL ? ['MPSP', 'MPF', 'PGR', 'PRODECON'] : ['MPSP']),
+              institutionalEmails: generateInstitutionalEmails(resolvedEmail.split('@')[0], resolvedEmail === ADMIN_EMAIL ? ['MPSP', 'MPF', 'PGR', 'PRODECON', 'DPESP', 'ADV', 'TJSP', 'TRF3', 'STJ', 'OAB'] : ['MPSP']),
               status: 'active',
               isAdmin: resolvedEmail === ADMIN_EMAIL,
               canManageUsers: resolvedEmail === ADMIN_EMAIL,
-              organs: resolvedEmail === ADMIN_EMAIL ? ['MPSP', 'MPF', 'PGR', 'PRODECON'] : ['MPSP']
+              organs: resolvedEmail === ADMIN_EMAIL ? ['MPSP', 'MPF', 'PGR', 'PRODECON', 'DPESP', 'ADV', 'TJSP', 'TRF3', 'STJ', 'OAB'] : ['MPSP']
             };
             state.users.push(user);
             safeSave(STORAGE_KEYS.USERS, state.users);
@@ -3600,29 +6218,101 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
     // =========================================================================
     function renderHome() {
       const org = ORGANS[state.activeOrgan] || ORGANS.MPSP;
+      const allOrganKeys = Object.keys(ORGANS);
+      const userOrgans = (state.currentUser && Array.isArray(state.currentUser.organs)) ? state.currentUser.organs : [];
       const banner = document.getElementById('home-hero-banner');
-      banner.style.background = `linear-gradient(135deg, ${org.accentDark} 0%, #0f172a 100%)`;
+      banner.style.background = `linear-gradient(135deg, #0f172a 0%, ${org.accentDark} 55%, #1e293b 100%)`;
       banner.innerHTML = `
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Cidade dos Artistas - SP
-            </span>
-            <h2 class="text-2xl lg:text-3xl font-extrabold tracking-tight">${esc(org.nome)}</h2>
-            <p class="text-sm text-white/80 mt-1.5 max-w-2xl">${esc(org.unidade)} — Portal interno integrado para gestão de processos, notícias oficiais e emissão de peças processuais com assinatura digital.</p>
+            <div class="flex items-center gap-2 flex-wrap mb-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
+                <i data-lucide="scale" class="w-3.5 h-3.5 text-amber-300"></i> Sistema Integrado de Justiça
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-xs font-medium text-white/90">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Cidade dos Artistas - SP
+              </span>
+            </div>
+            <h2 class="text-2xl lg:text-3xl font-extrabold tracking-tight">Portal Unificado do Sistema de Justiça</h2>
+            <p class="text-sm text-white/85 mt-2 max-w-2xl leading-relaxed">
+              Ambiente integrado para <strong>MPSP, MPF, PGR, PRODECON, Defensoria Pública, Advocacia Privada, TJSP, TRF-3, STJ e OAB</strong>. Órgão ativo no momento: <strong class="text-white">${esc(org.nome)}</strong>.
+            </p>
+            <div class="mt-3 text-xs text-white/75 flex items-center gap-2 flex-wrap">
+              <span>${allOrganKeys.length} instituições conectadas</span>
+              <span>•</span>
+              <span>${TEMPLATES.length} modelos oficiais</span>
+              <span>•</span>
+              <span>Assinatura digital com QR Code</span>
+            </div>
           </div>
-          <div class="bg-white rounded-xl p-4 shadow-md shrink-0 flex items-center justify-center">${org.logoSvg(false)}</div>
+          <div class="bg-white rounded-xl p-4 shadow-md shrink-0 flex flex-col items-center justify-center gap-1.5">
+            ${org.logoSvg(false)}
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Órgão Ativo: ${esc(org.sigla)}</span>
+          </div>
         </div>
       `;
 
-      const visFolders = state.folders.filter(f => state.currentUser.organs.includes(f.organ));
-      const visDocs = state.docs.filter(d => state.currentUser.organs.includes(d.organ));
+      const visFolders = state.folders.filter(f => userOrgans.includes(f.organ));
+      const visDocs = state.docs.filter(d => userOrgans.includes(d.organ));
       const visTemplates = TEMPLATES.filter(t => t.organ === state.activeOrgan);
 
       document.getElementById('home-stat-folders').textContent = visFolders.length;
       document.getElementById('home-stat-docs').textContent = visDocs.length;
-      document.getElementById('home-stat-templates').textContent = visTemplates.length;
+      document.getElementById('home-stat-templates').textContent = `${visTemplates.length}`;
       document.getElementById('home-stat-news').textContent = state.news.length;
+
+      const totalBadge = document.getElementById('home-total-templates-badge');
+      if (totalBadge) totalBadge.textContent = `${TEMPLATES.length} modelos no sistema`;
+
+      const organsGrid = document.getElementById('home-organs-grid');
+      if (organsGrid) {
+        organsGrid.innerHTML = allOrganKeys.map(key => {
+          const o = ORGANS[key];
+          const count = TEMPLATES.filter(t => t.organ === key).length;
+          const hasAccess = userOrgans.includes(key) || (state.currentUser && state.currentUser.isAdmin);
+          const isActive = state.activeOrgan === key;
+          return `
+            <button type="button" data-home-switch-organ="${esc(key)}" class="text-left p-3 rounded-xl border transition flex flex-col justify-between gap-2 ${
+              isActive
+                ? 'border-slate-900 ring-2 ring-slate-900/15 bg-slate-50 shadow-sm'
+                : hasAccess
+                  ? 'border-slate-200 hover:border-slate-400 hover:bg-slate-50 bg-white'
+                  : 'border-slate-200 bg-slate-50/70 opacity-75 hover:opacity-100'
+            }">
+              <div class="bg-white rounded-lg border border-slate-100 h-12 px-2 flex items-center justify-center overflow-hidden">
+                ${o.logoSvg(true)}
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs font-extrabold text-slate-900">${esc(o.sigla)}</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white" style="background:${o.accent}">${count} mod.</span>
+                </div>
+                <div class="text-[10px] text-slate-500 truncate mt-0.5" title="${esc(o.nome)}">${esc(o.nome)}</div>
+                <div class="text-[10px] font-semibold mt-1 ${hasAccess ? (isActive ? 'text-emerald-700' : 'text-indigo-700') : 'text-slate-400'}">
+                  ${isActive ? '● Ativo agora' : hasAccess ? 'Acessar órgão →' : 'Sem vínculo'}
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        organsGrid.querySelectorAll('[data-home-switch-organ]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetOrg = btn.getAttribute('data-home-switch-organ');
+            const allowed = userOrgans.includes(targetOrg) || (state.currentUser && state.currentUser.isAdmin);
+            if (!allowed) {
+              showToast(`Seu perfil não possui vínculo com ${ORGANS[targetOrg]?.sigla || targetOrg}. Solicite habilitação à Administração.`, 'warning');
+              return;
+            }
+            if (typeof switchOrgan === 'function') {
+              switchOrgan(targetOrg);
+            } else {
+              state.activeOrgan = targetOrg;
+              renderApp();
+            }
+          });
+        });
+      }
 
       document.getElementById('home-news-list').innerHTML = state.news.slice(0, 4).map(n => {
         const o = ORGANS[n.organ] || ORGANS.MPSP;
@@ -3693,7 +6383,7 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
             </div>
             <div>
               <h3 class="text-base font-bold text-slate-900 leading-tight">Meu Perfil</h3>
-              <p class="text-[11px] text-slate-500">${esc(user.role || 'Membro do Ministério Público')}</p>
+              <p class="text-[11px] text-slate-500">${esc(user.role || 'Membro do Sistema de Justiça')}</p>
             </div>
           </div>
           <button type="button" id="modal-close-profile" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -3942,6 +6632,12 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
                 <option value="MPF" ${existingItem?.organ === 'MPF' ? 'selected' : ''}>MPF</option>
                 <option value="PGR" ${existingItem?.organ === 'PGR' ? 'selected' : ''}>PGR</option>
                 <option value="PRODECON" ${existingItem?.organ === 'PRODECON' ? 'selected' : ''}>PRODECON</option>
+                <option value="DPESP" ${existingItem?.organ === 'DPESP' ? 'selected' : ''}>DPESP</option>
+                <option value="ADV" ${existingItem?.organ === 'ADV' ? 'selected' : ''}>ADV</option>
+                <option value="TJSP" ${existingItem?.organ === 'TJSP' ? 'selected' : ''}>TJSP</option>
+                <option value="TRF3" ${existingItem?.organ === 'TRF3' ? 'selected' : ''}>TRF-3</option>
+                <option value="STJ" ${existingItem?.organ === 'STJ' ? 'selected' : ''}>STJ</option>
+                <option value="OAB" ${existingItem?.organ === 'OAB' ? 'selected' : ''}>OAB</option>
               </select>
             </div>
             <div>
@@ -5259,7 +7955,7 @@ ${u.type}${u.contact ? ' — ' + u.contact : ''}`;
         }[u.status] || u.status;
 
         const instEmails = uniqueEmailList(u.institutionalEmails);
-        const orgChecks = ['MPSP', 'MPF', 'PGR', 'PRODECON'].map(oid => {
+        const orgChecks = ['MPSP', 'MPF', 'PGR', 'PRODECON', 'DPESP', 'ADV', 'TJSP', 'TRF3', 'STJ', 'OAB'].map(oid => {
           const checked = u.organs.includes(oid) ? 'checked' : '';
           return `
             <label class="inline-flex items-center gap-1 mr-2 text-xs font-semibold cursor-pointer">
@@ -5345,7 +8041,7 @@ ${u.type}${u.contact ? ' — ' + u.contact : ''}`;
             const instList = uniqueEmailList(user.institutionalEmails).join('\n- ');
             await dispatchEmail(
               user.realEmail,
-              'Acesso Aprovado — Sistema do Ministério Público (Cidade dos Artistas - SP)',
+              'Acesso Aprovado — Sistema Integrado de Justiça (Cidade dos Artistas - SP)',
               `Olá, ${user.name}.
 
 Sua solicitação de acesso foi APROVADA.
@@ -5360,10 +8056,10 @@ Você também pode usar a opção "Recuperar Senha" com este e-mail real.`
           } else if (status === 'rejected') {
             await dispatchEmail(
               user.realEmail,
-              'Solicitação de Acesso Recusada — Ministério Público',
+              'Solicitação de Acesso Recusada — Sistema Integrado de Justiça',
               `Olá, ${user.name}.
 
-Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artistas - SP) não foi aprovada pela Administração (${ADMIN_EMAIL}).`
+Sua solicitação de acesso ao Sistema Integrado de Justiça (Cidade dos Artistas - SP) não foi aprovada pela Administração (${ADMIN_EMAIL}).`
             );
           }
           if (status === 'active') {
@@ -5476,7 +8172,7 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Cargo do Ministério Público</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Cargo Institucional</label>
               <select id="eu-role" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
                 ${roleOptions.map(rn => `<option value="${esc(rn)}" ${rn === user.role ? 'selected' : ''}>${esc(rn)}</option>`).join('')}
               </select>
@@ -5493,7 +8189,7 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1.5">Órgãos Autorizados</label>
             <div class="flex items-center gap-4">
-              ${['MPSP', 'MPF', 'PGR', 'PRODECON'].map(oid => `
+              ${['MPSP', 'MPF', 'PGR', 'PRODECON', 'DPESP', 'ADV', 'TJSP', 'TRF3', 'STJ', 'OAB'].map(oid => `
                 <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
                   <input type="checkbox" name="eu-org" value="${oid}" ${user.organs.includes(oid) ? 'checked' : ''} class="accent-slate-900" />
                   <span>${oid}</span>
@@ -5506,13 +8202,13 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
               <button type="button" id="btn-eu-gen-inst" class="text-[11px] font-semibold text-indigo-700 hover:underline">Gerar automático</button>
             </div>
             <div class="space-y-2">
-              ${['MPSP', 'MPF', 'PGR', 'PRODECON'].map(oid => {
+              ${['MPSP', 'MPF', 'PGR', 'PRODECON', 'DPESP', 'ADV', 'TJSP', 'TRF3', 'STJ', 'OAB'].map(oid => {
                 const currentVal = (user.institutionalEmails && user.institutionalEmails[oid]) || '';
                 const hiddenCls = user.organs.includes(oid) ? '' : 'hidden';
                 return `
                 <div id="eu-inst-row-${oid}" class="flex items-center gap-2 ${hiddenCls}">
                   <span class="w-12 text-[11px] font-bold text-slate-600 shrink-0">${oid}</span>
-                  <input id="eu-inst-${oid}" type="email" value="${esc(currentVal)}" placeholder="${oid === 'MPSP' ? 'nome.sobrenome@mpsp.mp.br' : oid === 'PRODECON' ? 'nome.sobrenome@prodecon.mp.br' : 'nome.sobrenome@mpf.mp.br'}" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
+                  <input id="eu-inst-${oid}" type="email" value="${esc(currentVal)}" placeholder="${generateInstitutionalEmails('nome.sobrenome', [oid])[oid] || 'nome.sobrenome@justica.br'}" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
                 </div>`;
               }).join('')}
             </div>
@@ -5541,8 +8237,8 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
       document.getElementById('modal-close-eu').onclick = closeModal;
 
       const syncInstRows = () => {
-        const autoMap = generateInstitutionalEmails(document.getElementById('eu-name').value.trim() || user.name, ['MPSP', 'MPF', 'PGR', 'PRODECON']);
-        ['MPSP', 'MPF', 'PGR', 'PRODECON'].forEach(oid => {
+        const autoMap = generateInstitutionalEmails(document.getElementById('eu-name').value.trim() || user.name, ['MPSP', 'MPF', 'PGR', 'PRODECON', 'DPESP', 'ADV', 'TJSP', 'TRF3', 'STJ', 'OAB']);
+        ['MPSP', 'MPF', 'PGR', 'PRODECON', 'DPESP', 'ADV', 'TJSP', 'TRF3', 'STJ', 'OAB'].forEach(oid => {
           const checked = box.querySelector(`input[name="eu-org"][value="${oid}"]`)?.checked;
           const row = document.getElementById(`eu-inst-row-${oid}`);
           const input = document.getElementById(`eu-inst-${oid}`);
@@ -6033,11 +8729,11 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
         await dispatchEmail(
           ADMIN_EMAIL,
           `Nova Solicitação de Acesso — ${name} (${organs.join('/')})`,
-          `Há uma nova solicitação de acesso pendente no Sistema do Ministério Público (Cidade dos Artistas - SP).\n\nNome: ${name}\nID: ${memberId}\nE-mail Real: ${realEmail}\nÓrgãos: ${organs.join(', ')}`
+          `Há uma nova solicitação de acesso pendente no Sistema Integrado de Justiça (Cidade dos Artistas - SP).\n\nNome: ${name}\nID: ${memberId}\nE-mail Real: ${realEmail}\nÓrgãos: ${organs.join(', ')}`
         );
         await dispatchEmail(
           realEmail,
-          'Solicitação de Acesso Recebida — Ministério Público',
+          'Solicitação de Acesso Recebida — Sistema Integrado de Justiça',
           `Olá, ${name}.
 
 Sua solicitação de acesso para ${organs.join(', ')} foi recebida e está aguardando análise da Administração.
@@ -6145,10 +8841,10 @@ Assim que aprovada, você receberá neste e-mail suas credenciais institucionais
 
         await dispatchEmail(
           realEmail,
-          'Conta Criada — Sistema do Ministério Público (Cidade dos Artistas - SP)',
+          'Conta Criada — Sistema Integrado de Justiça (Cidade dos Artistas - SP)',
           `Olá, ${name}.
 
-Sua conta foi criada no Sistema do Ministério Público.
+Sua conta foi criada no Sistema Integrado de Justiça.
 
 E-mail(s) institucional(is):
 - ${uniqueEmailList(instEmails).join('\n- ')}
