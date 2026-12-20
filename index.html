@@ -70,15 +70,18 @@
     .custom-scroll::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
+    #header-organ-badge-mini { display: none; }
     @media (min-width: 1024px) {
-      #app-sidebar.sidebar-collapsed { width: 5rem !important; min-width: 5rem !important; }
+      #app-sidebar.sidebar-collapsed { width: 5rem !important; min-width: 5rem !important; overflow-x: hidden !important; }
       #app-sidebar.sidebar-collapsed .sidebar-label,
       #app-sidebar.sidebar-collapsed .sidebar-section-title,
       #app-sidebar.sidebar-collapsed .sidebar-brand-text,
-      #app-sidebar.sidebar-collapsed .sidebar-footer-info { display: none !important; }
+      #app-sidebar.sidebar-collapsed .sidebar-footer-info,
+      #app-sidebar.sidebar-collapsed #header-organ-logo { display: none !important; }
+      #app-sidebar.sidebar-collapsed #header-organ-badge-mini { display: inline-flex !important; }
       #app-sidebar.sidebar-collapsed .nav-btn { justify-content: center; padding-left: 0; padding-right: 0; }
       #app-sidebar.sidebar-collapsed .nav-btn .sidebar-badge { position: absolute; top: 4px; right: 6px; margin-left: 0; }
-      #app-sidebar.sidebar-collapsed .sidebar-header { flex-direction: column; height: auto; padding: 0.65rem 0.5rem; gap: 0.5rem; justify-content: center; }
+      #app-sidebar.sidebar-collapsed .sidebar-header { flex-direction: column; height: auto; padding: 0.75rem 0.5rem; gap: 0.5rem; justify-content: center; align-items: center; }
     }
     .news-article-body p {
       color: #334155;
@@ -503,11 +506,12 @@
     <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-[1px] hidden lg:hidden"></div>
 
     <!-- Collapsible Left Sidebar -->
-    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-slate-100 border-r border-slate-800 flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-all duration-200">
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-slate-100 border-r border-slate-800 flex flex-col shrink-0 overflow-hidden transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-all duration-200">
       <!-- Sidebar Brand -->
       <div class="sidebar-header h-16 px-4 flex items-center justify-between gap-2 border-b border-slate-800 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" id="sidebar-brand-trigger" title="Expandir/recolher menu lateral">
-          <div class="bg-white rounded-lg px-1.5 py-1 h-9 flex items-center justify-center shrink-0" id="header-organ-logo"></div>
+          <div class="bg-white rounded-lg px-1.5 py-1 h-9 flex items-center justify-center shrink-0 overflow-hidden" id="header-organ-logo"></div>
+          <div id="header-organ-badge-mini" class="h-9 min-w-[44px] px-2 rounded-lg items-center justify-center text-[11px] font-black tracking-tight text-white shadow-xs shrink-0">MP</div>
           <div class="sidebar-brand-text min-w-0">
             <div class="text-xs font-extrabold leading-tight truncate text-white" id="header-organ-title">Ministério Público</div>
             <div class="text-[10px] text-slate-400 truncate">Cidade dos Artistas - SP</div>
@@ -2313,6 +2317,7 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       document.getElementById('app-screen').classList.remove('hidden');
 
       updateHeaderAndTabs();
+      if (user.isAdmin || user.canManageUsers) syncPendingRequestsFromFirestore(true);
       switchView('home');
       showToast(`Bem-vindo(a), ${user.name}!`);
     }
@@ -2322,6 +2327,11 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       const org = ORGANS[state.activeOrgan] || ORGANS[user.organs[0]];
 
       document.getElementById('header-organ-logo').innerHTML = org.logoSvg(true);
+      const miniBadge = document.getElementById('header-organ-badge-mini');
+      if (miniBadge) {
+        miniBadge.textContent = org.sigla;
+        miniBadge.style.background = org.accent;
+      }
       document.getElementById('header-organ-title').textContent = org.nome;
       document.getElementById('current-user-name').textContent = user.name;
       document.getElementById('current-user-orgs').textContent = `Vínculo: ${user.organs.join(' • ')}`;
@@ -3820,7 +3830,53 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
     // =========================================================================
     // 8. ADMIN PANEL (APPROVAL + MULTI-ORGAN ACCESS + LOGS)
     // =========================================================================
-    function renderAdmin() {
+    let _syncingRequests = false;
+    async function syncPendingRequestsFromFirestore(rerender = true) {
+      if (!fbConnected || !fbDb || _syncingRequests) return;
+      _syncingRequests = true;
+      try {
+        const snap = await fbDb.collection('solicitacoes_acesso').get();
+        let changed = false;
+        snap.forEach(doc => {
+          const data = doc.data() || {};
+          const email = String(data.realEmail || doc.id || '').trim().toLowerCase();
+          if (!email) return;
+          const existing = state.users.find(u => (u.realEmail || '').toLowerCase() === email);
+          if (!existing) {
+            state.users.push({
+              id: data.id || ('u-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+              username: data.username || makeNameSlug(data.name || email.split('@')[0]),
+              password: '',
+              name: data.name || email,
+              memberId: data.memberId || '',
+              role: data.role || 'A definir pela chefia do MP',
+              realEmail: email,
+              institutionalEmails: data.institutionalEmails || generateInstitutionalEmails(data.name || email.split('@')[0], data.organs || ['MPSP']),
+              status: data.status || 'pending',
+              isAdmin: false,
+              canManageUsers: Boolean(data.canManageUsers),
+              organs: Array.isArray(data.organs) && data.organs.length ? data.organs : ['MPSP']
+            });
+            changed = true;
+          } else if (existing.status === 'pending' && data.status && data.status !== 'pending') {
+            existing.status = data.status;
+            changed = true;
+          }
+        });
+        if (changed) {
+          safeSave(STORAGE_KEYS.USERS, state.users);
+          updateHeaderAndTabs();
+          if (rerender && state.activeView === 'admin') renderAdmin(true);
+        }
+      } catch (err) {
+        // Silencioso caso regras do Firestore ainda não liberem leitura de solicitacoes_acesso
+      } finally {
+        _syncingRequests = false;
+      }
+    }
+
+    function renderAdmin(skipSync = false) {
+      if (!skipSync) syncPendingRequestsFromFirestore(true);
       const activeCount = state.users.filter(u => u.status === 'active').length;
       const pendingCount = state.users.filter(u => u.status === 'pending').length;
       document.getElementById('admin-stat-active').textContent = activeCount;
@@ -3947,6 +4003,32 @@ Você também pode usar a opção "Recuperar Senha" com este e-mail real.`
 
 Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artistas - SP) não foi aprovada pela Administração (${ADMIN_EMAIL}).`
             );
+          }
+          if (status === 'active') {
+            for (const instEmail of uniqueEmailList(user.institutionalEmails)) {
+              state.preCadastros[instEmail] = {
+                name: user.name,
+                role: user.role,
+                realEmail: user.realEmail,
+                organs: user.organs,
+                institutionalEmails: user.institutionalEmails,
+                canManageUsers: Boolean(user.canManageUsers)
+              };
+              state.loginLookup[instEmail] = user.realEmail;
+              if (fbConnected && fbDb) {
+                try {
+                  await fbDb.collection('pre_cadastros').doc(instEmail).set(state.preCadastros[instEmail], { merge: true });
+                  await fbDb.collection('login_lookup').doc(instEmail).set({ instEmail, realEmail: user.realEmail }, { merge: true });
+                } catch (err) {}
+              }
+            }
+            safeSave(STORAGE_KEYS.PRECAD, state.preCadastros);
+            safeSave(STORAGE_KEYS.LOOKUP, state.loginLookup);
+          }
+          if (fbConnected && fbDb && user.realEmail) {
+            try {
+              await fbDb.collection('solicitacoes_acesso').doc(user.realEmail.toLowerCase()).set({ status }, { merge: true });
+            } catch (err) {}
           }
           safeSave(STORAGE_KEYS.USERS, state.users);
           addLog('ADMIN', status === 'active' ? 'APROVAÇÃO' : 'RECUSA', `Usuário ${user.realEmail} marcado como ${status}. E-mail disparado.`);
@@ -4484,7 +4566,7 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
         }
 
         const instEmails = generateInstitutionalEmails(name, organs);
-        state.users.push({
+        const newRequest = {
           id: 'u-' + Date.now(),
           username: makeNameSlug(name),
           password: '',
@@ -4493,9 +4575,17 @@ Sua solicitação de acesso ao Sistema do Ministério Público (Cidade dos Artis
           status: 'pending',
           isAdmin: false,
           canManageUsers: false,
-          organs
-        });
+          organs,
+          createdAt: new Date().toISOString()
+        };
+        state.users.push(newRequest);
         safeSave(STORAGE_KEYS.USERS, state.users);
+        if (fbConnected && fbDb) {
+          try {
+            const { password: _omit, ...publicReq } = newRequest;
+            await fbDb.collection('solicitacoes_acesso').doc(realEmail).set(publicReq, { merge: true });
+          } catch (err) {}
+        }
 
         await dispatchEmail(
           ADMIN_EMAIL,
