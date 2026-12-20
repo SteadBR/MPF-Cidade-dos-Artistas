@@ -660,18 +660,6 @@
           </div>
         </div>
 
-        <!-- Instituições Integradas (10 órgãos) -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="landmark" class="w-4 h-4 text-slate-600"></i>Instituições Integradas</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Selecione uma instituição habilitada no seu perfil para alternar o ambiente e acessar os modelos oficiais.</p>
-            </div>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold self-start sm:self-auto" id="home-total-templates-badge">0 modelos totais</span>
-          </div>
-          <div id="home-organs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
-        </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
             <div class="flex items-center justify-between mb-4">
@@ -706,6 +694,18 @@
               </button>
             </div>
           </div>
+        </div>
+
+        <!-- Instituições Integradas (10 órgãos) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="landmark" class="w-4 h-4 text-slate-600"></i>Instituições Integradas</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Selecione uma instituição habilitada no seu perfil para alternar o ambiente e acessar os modelos oficiais.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold self-start sm:self-auto" id="home-total-templates-badge">0 modelos totais</span>
+          </div>
+          <div id="home-organs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
         </div>
       </section>
 
@@ -854,6 +854,55 @@
               <select id="editor-folder-select" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-slate-900/15"></select>
             </div>
 
+                        <!-- Word-Style Formatting Toolbar -->
+            <div id="word-toolbar" class="mb-3 p-2.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
+                  <i data-lucide="type" class="w-3 h-3"></i> Formatação do Texto (estilo Word)
+                </span>
+                <span id="word-toolbar-target" class="text-[10px] text-slate-400">Selecione texto no campo</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" data-wt-fmt="bold" class="w-7 h-7 rounded border border-slate-300 bg-white hover:bg-slate-100 text-xs font-extrabold" title="Negrito (**texto**)">B</button>
+                <button type="button" data-wt-fmt="italic" class="w-7 h-7 rounded border border-slate-300 bg-white hover:bg-slate-100 text-xs italic font-serif" title="Itálico (*texto*)">I</button>
+                <button type="button" data-wt-fmt="underline" class="w-7 h-7 rounded border border-slate-300 bg-white hover:bg-slate-100 text-xs underline" title="Sublinhado (__texto__)">U</button>
+                <button type="button" data-wt-fmt="strike" class="w-7 h-7 rounded border border-slate-300 bg-white hover:bg-slate-100 text-xs line-through" title="Tachado (~~texto~~)">S</button>
+                <span class="w-px h-5 bg-slate-300 mx-0.5"></span>
+                <button type="button" data-wt-fmt="quote" class="px-1.5 h-7 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[10px] font-semibold" title="Citação ABNT (recuo 4cm)">❝ ABNT</button>
+                <button type="button" data-wt-fmt="bullet" class="px-1.5 h-7 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[10px] font-semibold" title="Lista com marcadores">• Lista</button>
+                <button type="button" data-wt-fmt="number" class="px-1.5 h-7 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[10px] font-semibold" title="Lista numerada">1. Lista</button>
+                <span class="w-px h-5 bg-slate-300 mx-0.5"></span>
+                <button type="button" data-wt-fmt="upper" class="px-1.5 h-7 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[10px] font-bold" title="Transformar em MAIÚSCULAS">AA</button>
+                <button type="button" data-wt-fmt="lower" class="px-1.5 h-7 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[10px] font-semibold" title="Transformar em minúsculas">aa</button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1 border-t border-slate-200/80">
+                <select id="wt-font-family" class="px-1.5 py-1 rounded border border-slate-300 bg-white text-[10px] font-semibold" title="Fonte do documento">
+                  <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                  <option value="'Arial', Helvetica, sans-serif">Arial</option>
+                  <option value="'Georgia', serif">Georgia</option>
+                  <option value="'Calibri', 'Inter', sans-serif">Calibri / Inter</option>
+                </select>
+                <select id="wt-font-size" class="px-1.5 py-1 rounded border border-slate-300 bg-white text-[10px] font-semibold" title="Tamanho da fonte">
+                  <option value="10pt">10 pt</option>
+                  <option value="11pt">11 pt</option>
+                  <option value="12pt" selected>12 pt</option>
+                  <option value="13pt">13 pt</option>
+                  <option value="14pt">14 pt</option>
+                </select>
+                <select id="wt-align" class="px-1.5 py-1 rounded border border-slate-300 bg-white text-[10px] font-semibold" title="Alinhamento do texto">
+                  <option value="justify" selected>Justificado</option>
+                  <option value="left">Esquerda</option>
+                  <option value="center">Centralizado</option>
+                  <option value="right">Direita</option>
+                </select>
+                <select id="wt-line-height" class="px-1.5 py-1 rounded border border-slate-300 bg-white text-[10px] font-semibold" title="Espaçamento entre linhas">
+                  <option value="1.15">Espaç. 1,15</option>
+                  <option value="1.5" selected>Espaç. 1,5</option>
+                  <option value="1.8">Espaç. 1,8</option>
+                  <option value="2.0">Espaç. 2,0</option>
+                </select>
+              </div>
+            </div>
             <div id="editor-form-fields" class="space-y-3.5"></div>
 
             <!-- Digital Signature Module -->
@@ -931,7 +980,7 @@
                 <i data-lucide="award" class="w-4 h-4 text-slate-700"></i>
                 Cargos Institucionais
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Crie e gerencie os cargos oficiais disponíveis para atribuição aos membros do MPSP, MPF e PGR.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Crie cargos por órgão (incluindo cargos administrativos que permitem aprovar e gerenciar apenas membros do respectivo órgão).</p>
             </div>
           </div>
           <form id="admin-role-form" class="flex flex-col sm:flex-row gap-2">
@@ -950,6 +999,7 @@
               <option value="STJ">STJ</option>
               <option value="OAB">OAB</option>
             </select>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg border border-amber-200 bg-amber-50 text-[11px] font-semibold text-amber-900 cursor-pointer whitespace-nowrap" title="Permite gerenciar usuários e solicitações apenas do órgão deste cargo"><input id="new-role-is-admin" type="checkbox" class="accent-amber-600" /> Admin do Órgão</label>
             <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap">Adicionar Cargo</button>
           </form>
           <div id="admin-roles-list" class="flex flex-wrap gap-2"></div>
@@ -5558,6 +5608,726 @@
           fundamentacao: "Cumprimento da missão constitucional de defender a Constituição, a ordem jurídica e os direitos humanos.",
           pedidos: "Subscrevem a presente nota os representantes institucionais."
         }
+      },
+      {
+        id: "adv-inventario", organ: "ADV", category: "Sucessões e Família",
+        title: "Ação de Inventário / Partilha de Bens",
+        legalRef: "Arts. 610 a 658 do CPC",
+        summary: "Abertura de inventário judicial ou arrolamento sumário com plano de partilha.",
+        defaultFields: {
+          enderecamento: "JUÍZO DA ___ VARA DE FAMÍLIA E SUCESSÕES DE CIDADE DOS ARTISTAS - SP",
+          processo: "INV nº 0000000-00.2026.8.26.0000",
+          autor: "Inventariante / Herdeiros",
+          partePassiva: "Espólio",
+          assunto: "Abertura de Inventário e Partilha",
+          fatos: "O(a) autor(a) da herança faleceu deixando bens e herdeiros legítimos/testamentários.",
+          fundamentacao: "Nos termos dos arts. 610 e 611 do CPC, impõe-se a abertura do inventário no prazo legal.",
+          pedidos: "Requer-se a nomeação de inventariante, primeiras declarações, apuração do ITCMD e homologação da partilha."
+        }
+      },
+      {
+        id: "adv-alvara-sucessoes", organ: "ADV", category: "Sucessões e Família",
+        title: "Alvará Judicial (FGTS / PIS / Saldo Bancário)",
+        legalRef: "Lei nº 6.858/1980 • Art. 666 do CPC",
+        summary: "Levantamento célere de valores residuais deixados pelo de cujus sem outros bens a inventariar.",
+        defaultFields: {
+          enderecamento: "JUÍZO DA ___ VARA DE FAMÍLIA E SUCESSÕES",
+          processo: "ALV nº 0000000-00.2026.8.26.0000",
+          autor: "Dependentes / Sucessores",
+          partePassiva: "Instituição Bancária / CEF",
+          assunto: "Alvará Judicial de Levantamento",
+          fatos: "O falecido não deixou bens imóveis, restando apenas saldo bancário/FGTS/PIS.",
+          fundamentacao: "Nos termos da Lei nº 6.858/1980, dispensa-se inventário complexo.",
+          pedidos: "Requer-se a expedição de alvará judicial autorizando o levantamento integral dos valores."
+        }
+      },
+      {
+        id: "adv-despejo", organ: "ADV", category: "Direito Imobiliário",
+        title: "Ação de Despejo por Falta de Pagamento c/c Cobrança",
+        legalRef: "Arts. 59 e 62 da Lei nº 8.245/1991",
+        summary: "Rescisão de contrato de locação com pedido liminar de desocupação e cobrança de aluguéis.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL",
+          processo: "DESP nº 0000000-00.2026.8.26.0000",
+          autor: "Locador(a)",
+          partePassiva: "Locatário(a) e Fiador(a)",
+          assunto: "Ação de Despejo c/c Cobrança",
+          fatos: "O locatário encontra-se inadimplente com os aluguéis e encargos da locação.",
+          fundamentacao: "Aplica-se a Lei do Inquilinato (Lei nº 8.245/1991), com possibilidade de purgação da mora.",
+          pedidos: "Requer-se a liminar de despejo (se cabível), rescisão contratual e condenação nos débitos vencidos e vincendos."
+        }
+      },
+      {
+        id: "adv-reintegracao-posse", organ: "ADV", category: "Direito Imobiliário",
+        title: "Ação de Reintegração / Manutenção de Posse",
+        legalRef: "Arts. 560 a 566 do CPC",
+        summary: "Proteção possessória contra esbulho ou turbação com pedido de liminar.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL",
+          processo: "POSS nº 0000000-00.2026.8.26.0000",
+          autor: "Possuidor(a)",
+          partePassiva: "Esbulhador(a)",
+          assunto: "Ação de Reintegração de Posse",
+          fatos: "O autor exercia posse legítima sobre o imóvel até sofrer esbulho na data indicada.",
+          fundamentacao: "Preenchidos os requisitos do art. 561 do CPC (posse anterior, esbulho, data e perda da posse).",
+          pedidos: "Requer-se a liminar de reintegração de posse e confirmação definitiva em sentença."
+        }
+      },
+      {
+        id: "adv-adjudicacao-compulsoria", organ: "ADV", category: "Direito Imobiliário",
+        title: "Ação de Adjudicação Compulsória",
+        legalRef: "Decreto-Lei nº 58/1937 • Art. 1.418 do CC",
+        summary: "Transferência forçada de escritura definitiva após quitação integral do imóvel.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA CÍVEL",
+          processo: "ADJ nº 0000000-00.2026.8.26.0000",
+          autor: "Promissário Comprador",
+          partePassiva: "Promitente Vendedor",
+          assunto: "Adjudicação Compulsória",
+          fatos: "O preço ajustado no compromisso de compra e venda foi integralmente quitado, mas o vendedor recusa-se a outorgar a escritura.",
+          fundamentacao: "A quitação autoriza a adjudicação compulsória do imóvel (Súmula 239/STJ).",
+          pedidos: "Requer-se sentença substitutiva da vontade para registro no Cartório de Imóveis."
+        }
+      },
+      {
+        id: "dpesp-inventario", organ: "DPESP", category: "Cível e Família",
+        title: "Abertura de Inventário / Alvará Judicial (Justiça Gratuita)",
+        legalRef: "Arts. 610 e 666 do CPC • Lei nº 6.858/1980",
+        summary: "Regularização sucessória para assistidos hipossuficientes com isenção de custas.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA DE FAMÍLIA E SUCESSÕES",
+          processo: "INV nº 0000000-00.2026.8.26.0000",
+          autor: "Assistido(a) — DPESP",
+          partePassiva: "Espólio",
+          assunto: "Inventário / Alvará Judicial",
+          fatos: "Familiares hipossuficientes necessitam regularizar os bens/valores deixados pelo falecido.",
+          fundamentacao: "Requer-se assistência judiciária gratuita e processamento célere.",
+          pedidos: "Deferimento da gratuidade, expedição de alvará/partilha e observância das prerrogativas da DPESP."
+        }
+      },
+      {
+        id: "tjsp-sentenca-inventario", organ: "TJSP", category: "Sentenças e Acórdãos",
+        title: "Sentença Homologatória de Partilha / Inventário",
+        legalRef: "Arts. 654 e 655 do CPC",
+        summary: "Homologação final do plano de partilha e expedição de formal de partilha.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO — VARA DE FAMÍLIA E SUCESSÕES",
+          processo: "INV nº 0000000-00.2026.8.26.0000",
+          autor: "Inventariante",
+          partePassiva: "Espólio",
+          assunto: "Sentença de Partilha",
+          fatos: "Vistos. Apresentadas as certidões negativas fiscais e comprovado o recolhimento/isenção do ITCMD.",
+          fundamentacao: "Cumpridas as exigências legais dos arts. 654 e 655 do CPC.",
+          pedidos: "HOMOLOGO por sentença a partilha. Expeça-se o formal de partilha após o trânsito em julgado."
+        }
+      },
+      {
+        id: "adv-contestacao-trabalhista", organ: "ADV", category: "Trabalhista",
+        title: "Contestação Trabalhista (Defesa CLT)",
+        legalRef: "Art. 847 da CLT",
+        summary: "Defesa empresarial em reclamação trabalhista com preliminares, prescrição e mérito.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DO TRABALHO DA ___ VARA DO TRABALHO",
+          processo: "ATOrd nº 0000000-00.2026.5.02.0000",
+          autor: "Reclamante",
+          partePassiva: "Reclamada (Empresa)",
+          assunto: "Contestação Trabalhista",
+          fatos: "A reclamada impugna especificamente os pedidos formulados na inicial trabalhista.",
+          fundamentacao: "Argui-se prescrição bienal/quinquenal (art. 7º, XXIX, CF) e inexistência das verbas pleiteadas.",
+          pedidos: "Requer-se a total improcedência da reclamação trabalhista e condenação em honorários."
+        }
+      },
+      {
+        id: "adv-ro-trabalhista", organ: "ADV", category: "Trabalhista",
+        title: "Recurso Ordinário Trabalhista (RO)",
+        legalRef: "Art. 895 da CLT",
+        summary: "Recurso ao TRT contra sentença trabalhista.",
+        defaultFields: {
+          enderecamento: "EGRÉGIO TRIBUNAL REGIONAL DO TRABALHO DA 2ª / 15ª REGIÃO",
+          processo: "RO nº 0000000-00.2026.5.02.0000",
+          autor: "Recorrente",
+          partePassiva: "Recorrido",
+          assunto: "Recurso Ordinário Trabalhista",
+          fatos: "Interpõe-se recurso ordinário tempestivo com recolhimento das custas e depósito recursal (ou gratuidade).",
+          fundamentacao: "A sentença trabalhista merece reforma quanto à valoração da prova oral e documental.",
+          pedidos: "Requer-se o conhecimento e provimento integral do RO."
+        }
+      },
+      {
+        id: "adv-agravo-peticao", organ: "ADV", category: "Trabalhista",
+        title: "Agravo de Petição (Execução Trabalhista)",
+        legalRef: "Art. 897, a, da CLT",
+        summary: "Recurso contra decisões proferidas na fase de execução trabalhista.",
+        defaultFields: {
+          enderecamento: "EGRÉGIO TRIBUNAL REGIONAL DO TRABALHO",
+          processo: "AP nº 0000000-00.2026.5.02.0000",
+          autor: "Agravante",
+          partePassiva: "Agravado",
+          assunto: "Agravo de Petição",
+          fatos: "Delimitação justificada das matérias e valores impugnados (art. 897, § 1º, CLT).",
+          fundamentacao: "Os cálculos homologados contrariam a coisa julgada trabalhista.",
+          pedidos: "Provimento do agravo de petição para retificação dos cálculos executivos."
+        }
+      },
+      {
+        id: "adv-acordo-ht-trabalhista", organ: "ADV", category: "Trabalhista",
+        title: "Acordo Extrajudicial Trabalhista (Homologação HT)",
+        legalRef: "Art. 855-B da CLT",
+        summary: "Homologação conjunta de acordo trabalhista com advogados distintos.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DO TRABALHO",
+          processo: "HTE nº 0000000-00.2026.5.02.0000",
+          autor: "Empregador e Empregado",
+          partePassiva: "Acordo Extrajudicial",
+          assunto: "Homologação de Transação Extrajudicial",
+          fatos: "As partes, assistidas por patronos distintos, firmaram acordo extrajudicial com discriminação das verbas.",
+          fundamentacao: "Atendidos os requisitos do art. 855-B da CLT.",
+          pedidos: "Requer-se a homologação judicial do acordo para quitação das parcelas especificadas."
+        }
+      },
+      {
+        id: "adv-inicial-jec", organ: "ADV", category: "Consumidor e JEC",
+        title: "Petição Inicial — Juizado Especial Cível (JEC)",
+        legalRef: "Lei nº 9.099/1995",
+        summary: "Demanda célere de até 40 salários-mínimos perante o Juizado Especial Cível.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DO JUIZADO ESPECIAL CÍVEL",
+          processo: "JEC nº 0000000-00.2026.8.26.0000",
+          autor: "Requerente",
+          partePassiva: "Requerido(a)",
+          assunto: "Ação Indenizatória / Obrigação de Fazer (JEC)",
+          fatos: "Relação de consumo comprovada com falha na prestação do serviço/produto.",
+          fundamentacao: "Aplicação do CDC (responsabilidade objetiva e inversão do ônus da prova — art. 6º, VIII).",
+          pedidos: "Procedência do pedido indenizatório/obrigacional em rito sumaríssimo."
+        }
+      },
+      {
+        id: "adv-recurso-inominado", organ: "ADV", category: "Consumidor e JEC",
+        title: "Recurso Inominado (Colégio Recursal)",
+        legalRef: "Arts. 41 a 43 da Lei nº 9.099/1995",
+        summary: "Recurso contra sentença do Juizado Especial Cível dirigido à Turma Recursal.",
+        defaultFields: {
+          enderecamento: "EGRÉGIO COLÉGIO RECURSAL DOS JUIZADOS ESPECIAIS",
+          processo: "RI nº 0000000-00.2026.8.26.0000",
+          autor: "Recorrente",
+          partePassiva: "Recorrido",
+          assunto: "Recurso Inominado",
+          fatos: "Interposição tempestiva no prazo de 10 dias com preparo legal.",
+          fundamentacao: "A sentença proferida no JEC merece reforma ante a prova documental dos autos.",
+          pedidos: "Conhecimento e provimento do recurso inominado."
+        }
+      },
+      {
+        id: "dpesp-inicial-jec", organ: "DPESP", category: "Cível e Família",
+        title: "Petição Inicial — Juizado Especial (CDC / Indenização)",
+        legalRef: "Lei nº 9.099/1995 • CDC",
+        summary: "Ação consumerista de menor complexidade patrocinada pela Defensoria Pública.",
+        defaultFields: {
+          enderecamento: "JUIZADO ESPECIAL CÍVEL DE CIDADE DOS ARTISTAS - SP",
+          processo: "JEC nº 0000000-00.2026.8.26.0000",
+          autor: "Assistido(a) — DPESP",
+          partePassiva: "Fornecedor(a)",
+          assunto: "Ação de Consumo — JEC",
+          fatos: "Violação de direitos básicos do consumidor hipossuficiente.",
+          fundamentacao: "Incide o Código de Defesa do Consumidor e inversão do ônus da prova.",
+          pedidos: "Requer-se gratuidade, inversão do ônus e procedência integral."
+        }
+      },
+      {
+        id: "prodecon-decisao-recurso-adm", organ: "PRODECON", category: "Processo Administrativo",
+        title: "Decisão em Recurso Administrativo Consumerista",
+        legalRef: "Decreto nº 2.181/1997",
+        summary: "Julgamento de recurso contra auto de infração e multa aplicada em processo consumerista.",
+        defaultFields: {
+          enderecamento: "AUTORIDADE ADMINISTRATIVA SUPERIOR — PRODECON",
+          processo: "PA nº 0000/2026",
+          autor: "Fornecedor Recorrente",
+          partePassiva: "PRODECON",
+          assunto: "Decisão de Recurso Administrativo",
+          fatos: "Analisam-se as razões recursais contra decisão condenatória de primeira instância.",
+          fundamentacao: "A dosimetria da multa observou os critérios do art. 57 do CDC.",
+          pedidos: "Mantém-se (ou reforma-se) a penalidade administrativa aplicada."
+        }
+      },
+      {
+        id: "adv-excecao-pre-exec", organ: "ADV", category: "Tributário e Fiscal",
+        title: "Exceção de Pré-Executividade Fiscal",
+        legalRef: "Súmula 393/STJ • LEF",
+        summary: "Defesa em execução fiscal para matérias de ordem pública sem necessidade de garantia do juízo.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO / FEDERAL — EXECUÇÃO FISCAL",
+          processo: "EF nº 0000000-00.2026.8.26.0000",
+          autor: "Executado(a)",
+          partePassiva: "Fazenda Pública",
+          assunto: "Exceção de Pré-Executividade",
+          fatos: "Identifica-se nulidade da CDA, prescrição, decadência ou ilegitimidade passiva comprovada de plano.",
+          fundamentacao: "Conforme Súmula 393 do STJ, é admissível exceção de pré-executividade sem dilação probatória.",
+          pedidos: "Extinção da execução fiscal e fixação de honorários advocatícios."
+        }
+      },
+      {
+        id: "adv-ms-tributario", organ: "ADV", category: "Tributário e Fiscal",
+        title: "Mandado de Segurança Tributário",
+        legalRef: "Lei nº 12.016/2009 • Art. 5º, LXIX, CF",
+        summary: "Afastamento de cobrança tributária inconstitucional ou ilegal com pedido liminar.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DA VARA DA FAZENDA PÚBLICA / FEDERAL",
+          processo: "MS nº 0000000-00.2026.4.03.0000",
+          autor: "Contribuinte (Impetrante)",
+          partePassiva: "Autoridade Fiscal",
+          assunto: "Mandado de Segurança Tributário",
+          fatos: "O contribuinte sofre exigência tributária ilegal comprovada documentalmente.",
+          fundamentacao: "Direito líquido e certo amparado no princípio da legalidade tributária (art. 150, I, CF).",
+          pedidos: "Concessão de liminar para suspensão da exigibilidade (art. 151, IV, CTN) e confirmação ao final."
+        }
+      },
+      {
+        id: "adv-previdenciaria-inicial", organ: "ADV", category: "Previdenciário",
+        title: "Ação de Concessão / Revisão de Benefício Previdenciário",
+        legalRef: "Lei nº 8.213/1991",
+        summary: "Ação contra o INSS para aposentadoria, auxílio por incapacidade ou BPC/LOAS.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ FEDERAL / JEF",
+          processo: "PROC nº 0000000-00.2026.4.03.0000",
+          autor: "Segurado(a)",
+          partePassiva: "INSS",
+          assunto: "Ação Previdenciária",
+          fatos: "O benefício foi indevidamente indeferido na via administrativa.",
+          fundamentacao: "Preenchidos os requisitos legais de qualidade de segurado, carência e fato gerador.",
+          pedidos: "Concessão do benefício desde a DER com pagamento das parcelas vencidas."
+        }
+      },
+      {
+        id: "adv-administrativo-pad", organ: "ADV", category: "Direito Administrativo",
+        title: "Defesa em Processo Administrativo Disciplinar (PAD)",
+        legalRef: "Lei nº 8.112/1990 • Lei SP nº 10.261/1968",
+        summary: "Defesa escrita de servidor público acusado de infração funcional.",
+        defaultFields: {
+          enderecamento: "COMISSÃO PROCESSANTE DE PAD",
+          processo: "PAD nº 0000/2026",
+          autor: "Servidor(a) Processado(a)",
+          partePassiva: "Administração Pública",
+          assunto: "Defesa Escrita em PAD",
+          fatos: "Apresenta-se defesa técnica rebatendo as imputações constantes do termo de indiciamento.",
+          fundamentacao: "Garantias constitucionais do contraditório, ampla defesa e presunção de inocência.",
+          pedidos: "Arquivamento do PAD ou absolvição administrativa."
+        }
+      },
+      {
+        id: "mpsp-acp-ambiental", organ: "MPSP", category: "Tutela Coletiva",
+        title: "Ação Civil Pública Ambiental",
+        legalRef: "Lei nº 6.938/1981 • Lei nº 7.347/1985",
+        summary: "Reparação de danos ambientais, obrigação de recuperar área degradada e indenização.",
+        defaultFields: {
+          enderecamento: "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO",
+          processo: "ACP nº 0000000-00.2026.8.26.0000",
+          autor: "Ministério Público do Estado de São Paulo",
+          partePassiva: "Infrator Ambiental",
+          assunto: "ACP Ambiental",
+          fatos: "Constatou-se degradação ambiental por laudo técnico em inquérito civil.",
+          fundamentacao: "Responsabilidade civil objetiva e propter rem pelo dano ambiental (art. 225, § 3º, CF).",
+          pedidos: "Condenação à recuperação da área (PRAD), abstenção de atividade danosa e dano moral coletivo."
+        }
+      },
+      {
+        id: "mpf-acp-ambiental", organ: "MPF", category: "Tutela Coletiva",
+        title: "Ação Civil Pública Ambiental Federal",
+        legalRef: "Art. 225 da CF • Lei nº 7.347/1985",
+        summary: "Proteção de biomas, terras indígenas, unidades de conservação ou rios federais.",
+        defaultFields: {
+          enderecamento: "JUÍZO FEDERAL DA ___ VARA FEDERAL",
+          processo: "ACP nº 0000000-00.2026.4.03.0000",
+          autor: "Ministério Público Federal",
+          partePassiva: "Infrator / Órgão Ambiental",
+          assunto: "ACP Ambiental Federal",
+          fatos: "Dano ambiental de competência federal apurado em inquérito civil.",
+          fundamentacao: "Princípios da precaução, prevenção e poluidor-pagador.",
+          pedidos: "Tutela de urgência para paralisação da atividade e reparação integral do dano."
+        }
+      },
+      {
+        id: "tjsp-sentenca-ambiental", organ: "TJSP", category: "Sentenças e Acórdãos",
+        title: "Sentença em Ação Civil Pública Ambiental",
+        legalRef: "Art. 225 CF • Lei nº 7.347/1985",
+        summary: "Julgamento impondo obrigação de recuperação ambiental e indenização.",
+        defaultFields: {
+          enderecamento: "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO",
+          processo: "ACP nº 0000000-00.2026.8.26.0000",
+          autor: "Ministério Público",
+          partePassiva: "Réu(é)",
+          assunto: "Sentença Ambiental",
+          fatos: "Vistos. Encerrada a perícia ambiental nos autos.",
+          fundamentacao: "Comprovado o dano ambiental e o nexo causal.",
+          pedidos: "Procedência da ACP para recuperação da área degradada e reparação pecuniária."
+        }
+      },
+      {
+        id: "mpsp-destituicao-poder", organ: "MPSP", category: "Infância e Juventude",
+        title: "Ação de Destituição / Suspensão do Poder Familiar",
+        legalRef: "Arts. 155 a 163 do ECA",
+        summary: "Proteção de criança ou adolescente em situação de grave risco ou negligência.",
+        defaultFields: {
+          enderecamento: "VARA DA INFÂNCIA E DA JUVENTUDE DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Ministério Público do Estado de São Paulo",
+          partePassiva: "Genitores",
+          assunto: "Destituição do Poder Familiar",
+          fatos: "Relatórios do Conselho Tutelar e equipe técnica indicam violação grave de direitos do menor.",
+          fundamentacao: "Princípio do melhor interesse e proteção integral da criança e do adolescente (art. 227 CF).",
+          pedidos: "Suspensão liminar e destituição do poder familiar com inclusão em cadastro de adoção."
+        }
+      },
+      {
+        id: "mpsp-representacao-ato-infracional", organ: "MPSP", category: "Infância e Juventude",
+        title: "Representação por Ato Infracional (ECA)",
+        legalRef: "Arts. 112 e 182 do ECA",
+        summary: "Início de procedimento judicial para apuração de ato infracional análogo a crime.",
+        defaultFields: {
+          enderecamento: "VARA DA INFÂNCIA E DA JUVENTUDE",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Ministério Público",
+          partePassiva: "Adolescente",
+          assunto: "Representação — Ato Infracional",
+          fatos: "Existem indícios suficientes de autoria e materialidade de ato infracional.",
+          fundamentacao: "Nos termos do Estatuto da Criança e do Adolescente, cabem medidas socioeducativas proporcionais.",
+          pedidos: "Recebimento da representação e aplicação da medida socioeducativa adequada."
+        }
+      },
+      {
+        id: "dpesp-defesa-eca", organ: "DPESP", category: "Infância e Juventude",
+        title: "Defesa Técnica — Ato Infracional (ECA)",
+        legalRef: "Art. 111 do ECA • CF",
+        summary: "Defesa de adolescente em procedimento de apuração de ato infracional.",
+        defaultFields: {
+          enderecamento: "VARA DA INFÂNCIA E DA JUVENTUDE",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Ministério Público",
+          partePassiva: "Adolescente — DPESP",
+          assunto: "Defesa Prévia — ECA",
+          fatos: "Apresenta-se defesa garantindo os direitos individuais do adolescente.",
+          fundamentacao: "Princípio da excepcionalidade e brevidade das medidas privativas de liberdade.",
+          pedidos: "Improcedência da representação ou aplicação de medida em meio aberto."
+        }
+      },
+      {
+        id: "tjsp-sentenca-adocao", organ: "TJSP", category: "Sentenças e Acórdãos",
+        title: "Sentença de Adoção / Guarda Definitiva",
+        legalRef: "Arts. 39 a 52 do ECA",
+        summary: "Constituição do vínculo de filiação afetiva definitiva em favor de adotantes.",
+        defaultFields: {
+          enderecamento: "VARA DA INFÂNCIA E DA JUVENTUDE — TJSP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Adotantes",
+          partePassiva: "Criança / Adolescente",
+          assunto: "Sentença de Adoção",
+          fatos: "Vistos. Concluído o estágio de convivência com parecer favorável da equipe técnica e do MP.",
+          fundamentacao: "Satisfeitos os requisitos do Estatuto da Criança e do Adolescente.",
+          pedidos: "JULGO PROCEDENTE o pedido de adoção e determino novo registro civil."
+        }
+      },
+      {
+        id: "mpf-airc-eleitoral", organ: "MPF", category: "Direito Eleitoral",
+        title: "Ação de Impugnação de Registro de Candidatura (AIRC)",
+        legalRef: "LC nº 64/1990 (Lei da Ficha Limpa)",
+        summary: "Impugnação de registro por causa de inelegibilidade ou ausência de condição de elegibilidade.",
+        defaultFields: {
+          enderecamento: "JUÍZO ELEITORAL / TRIBUNAL REGIONAL ELEITORAL",
+          processo: "AIRC nº 0000000-00.2026.6.26.0000",
+          autor: "Ministério Público Eleitoral",
+          partePassiva: "Candidato(a) Impugnado(a)",
+          assunto: "AIRC — Impugnação de Candidatura",
+          fatos: "Constatou-se causa de inelegibilidade prevista na LC nº 64/1990 no pedido de registro.",
+          fundamentacao: "Proteção da probidade administrativa e moralidade para o exercício do mandato (art. 14, § 9º, CF).",
+          pedidos: "Indeferimento do registro de candidatura."
+        }
+      },
+      {
+        id: "mpf-aije-eleitoral", organ: "MPF", category: "Direito Eleitoral",
+        title: "Ação de Investigação Judicial Eleitoral (AIJE)",
+        legalRef: "Art. 22 da LC nº 64/1990",
+        summary: "Apuração de abuso de poder econômico, político ou uso indevido dos meios de comunicação.",
+        defaultFields: {
+          enderecamento: "JUÍZO ELEITORAL / TRE-SP",
+          processo: "AIJE nº 0000000-00.2026.6.26.0000",
+          autor: "Ministério Público Eleitoral",
+          partePassiva: "Investigados",
+          assunto: "AIJE — Abuso de Poder Eleitoral",
+          fatos: "Reunidos elementos indicando abuso de poder com gravidade para desequilibrar o pleito.",
+          fundamentacao: "Tutela da normalidade e legitimidade das eleições.",
+          pedidos: "Cassação do registro/diploma e declaração de inelegibilidade por 8 anos."
+        }
+      },
+      {
+        id: "adv-defesa-eleitoral", organ: "ADV", category: "Direito Eleitoral",
+        title: "Defesa / Contestação em Representação Eleitoral",
+        legalRef: "Lei nº 9.504/1997",
+        summary: "Defesa contra representação por propaganda eleitoral irregular ou direito de resposta.",
+        defaultFields: {
+          enderecamento: "JUÍZO ELEITORAL",
+          processo: "REP nº 0000000-00.2026.6.26.0000",
+          autor: "Representante",
+          partePassiva: "Candidato(a) / Partido",
+          assunto: "Defesa em Representação Eleitoral",
+          fatos: "Impugna-se a alegação de irregularidade na propaganda eleitoral.",
+          fundamentacao: "Liberdade de expressão política e ausência de infração à legislação eleitoral.",
+          pedidos: "Improcedência da representação eleitoral."
+        }
+      },
+      {
+        id: "pgr-re-manifestacao", organ: "PGR", category: "Controle Constitucional",
+        title: "Parecer em Recurso Extraordinário (Repercussão Geral)",
+        legalRef: "Art. 102, III, da CF",
+        summary: "Manifestação do Procurador-Geral da República em tema de repercussão geral no STF.",
+        defaultFields: {
+          enderecamento: "SUPREMO TRIBUNAL FEDERAL — STF",
+          processo: "RE nº 0000000/SP",
+          autor: "Recorrente",
+          partePassiva: "Recorrido",
+          assunto: "Parecer em RE — Repercussão Geral",
+          fatos: "Processo submetido à sistemática da repercussão geral no Supremo Tribunal Federal.",
+          fundamentacao: "Análise constitucional sistêmica e proposta de tese objetiva.",
+          pedidos: "Conhecimento e provimento/desprovimento do RE com fixação da tese."
+        }
+      },
+      {
+        id: "pgr-mandado-injuncao", organ: "PGR", category: "Controle Constitucional",
+        title: "Parecer em Mandado de Injunção (MI)",
+        legalRef: "Art. 5º, LXXI, da CF • Lei nº 13.300/2016",
+        summary: "Manifestação sobre omissão normativa inconstitucional que inviabiliza direito fundamental.",
+        defaultFields: {
+          enderecamento: "SUPREMO TRIBUNAL FEDERAL — STF",
+          processo: "MI nº 0000/DF",
+          autor: "Impetrante",
+          partePassiva: "Autoridade Omissa",
+          assunto: "Parecer em Mandado de Injunção",
+          fatos: "Discute-se omissão legislativa que obstaculiza exercício de direito constitucional.",
+          fundamentacao: "Aplicação da teoria concretista na jurisprudência do STF.",
+          pedidos: "Procedência parcial/total para suprimento da omissão."
+        }
+      },
+      {
+        id: "stj-revisao-criminal", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Acórdão em Revisão Criminal (STJ)",
+        legalRef: "Art. 621 do CPP • Art. 105, I, e, CF",
+        summary: "Desconstituição de condenação criminal transitada em julgado em casos excepcionais.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — SEÇÃO PENAL",
+          processo: "RvCr nº 0000/SP",
+          autor: "Requerente",
+          partePassiva: "Ministério Público",
+          assunto: "Acórdão em Revisão Criminal",
+          fatos: "Pedido revisional visando à desconstituição de decisão criminal deste Tribunal.",
+          fundamentacao: "Aferição das hipóteses taxativas do art. 621 do CPP.",
+          pedidos: "Procedência / Improcedência da revisão criminal."
+        }
+      },
+      {
+        id: "stj-incidente-assuncao", organ: "STJ", category: "Decisões e Acórdãos (STJ)",
+        title: "Decisão em Incidente de Assunção de Competência (IAC)",
+        legalRef: "Art. 947 do CPC",
+        summary: "Julgamento de questão relevante com grande repercussão social sem repetição massiva.",
+        defaultFields: {
+          enderecamento: "SUPERIOR TRIBUNAL DE JUSTIÇA — SEÇÃO",
+          processo: "IAC nº 0000/SP",
+          autor: "Relator(a)",
+          partePassiva: "Órgão Colegiado",
+          assunto: "Admissão de IAC",
+          fatos: "Questão de direito relevante com interesse público de prevenção de divergência.",
+          fundamentacao: "Preenchidos os requisitos do art. 947 do CPC.",
+          pedidos: "Admissão do Incidente de Assunção de Competência."
+        }
+      },
+      {
+        id: "trf3-irdr", organ: "TRF3", category: "Sentenças e Acórdãos Federais",
+        title: "Acórdão em IRDR (Incidente de Resolução de Demandas Repetitivas)",
+        legalRef: "Arts. 976 a 987 do CPC",
+        summary: "Fixação de tese jurídica vinculante para a 3ª Região (SP e MS).",
+        defaultFields: {
+          enderecamento: "TRIBUNAL REGIONAL FEDERAL DA 3ª REGIÃO — SEÇÃO",
+          processo: "IRDR nº 0000000-00.2026.4.03.0000",
+          autor: "Suscitante",
+          partePassiva: "Tribunal / Partes",
+          assunto: "Acórdão em IRDR",
+          fatos: "Efetiva repetição de processos com risco à isonomia e à segurança jurídica.",
+          fundamentacao: "Atendidos os pressupostos dos arts. 976 e 977 do CPC.",
+          pedidos: "Fixação da tese jurídica vinculante no âmbito da 3ª Região."
+        }
+      },
+      {
+        id: "tjsp-irdr", organ: "TJSP", category: "Sentenças e Acórdãos",
+        title: "Acórdão em IRDR (TJSP)",
+        legalRef: "Arts. 976 a 987 do CPC",
+        summary: "Uniformização vinculante de questão de direito estadual no TJSP.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL DE JUSTIÇA DO ESTADO DE SÃO PAULO — TURMA ESPECIAL",
+          processo: "IRDR nº 0000000-00.2026.8.26.0000",
+          autor: "Suscitante",
+          partePassiva: "Interessados",
+          assunto: "Acórdão em IRDR",
+          fatos: "Repetição de processos com idêntica controvérsia de direito.",
+          fundamentacao: "Uniformização jurisprudencial vinculante (art. 985 CPC).",
+          pedidos: "Fixação de tese obrigatória para os juízos vinculados ao TJSP."
+        }
+      },
+      {
+        id: "oab-amicus-curiae", organ: "OAB", category: "Prerrogativas",
+        title: "Petição de Ingresso como Amicus Curiae (OAB)",
+        legalRef: "Art. 138 do CPC • Art. 44, I, EAOAB",
+        summary: "Intervenção institucional da OAB em processos de relevância constitucional ou da classe.",
+        defaultFields: {
+          enderecamento: "EGRÉGIO TRIBUNAL SUPERIOR / STF / STJ / TJSP",
+          processo: "PROC nº 0000000-00.2026.0.00.0000",
+          autor: "Ordem dos Advogados do Brasil (OAB)",
+          partePassiva: "Tribunal",
+          assunto: "Ingresso como Amicus Curiae",
+          fatos: "A matéria debatida possui repercussão direta nas garantias constitucionais e na advocacia.",
+          fundamentacao: "Relevância da matéria e representatividade adequada da OAB (art. 138 CPC).",
+          pedidos: "Admissão como amicus curiae com direito a sustentação oral e memoriais."
+        }
+      },
+      {
+        id: "mpsp-incidente-insanidade", organ: "MPSP", category: "Criminal / Investigação",
+        title: "Pedido de Instauração de Incidente de Insanidade Mental",
+        legalRef: "Art. 149 do CPP",
+        summary: "Requerimento de exame médico-legal para aferir inimputabilidade ou semi-imputabilidade.",
+        defaultFields: {
+          enderecamento: "JUÍZO DA ___ VARA CRIMINAL",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Ministério Público",
+          partePassiva: "Acusado(a)",
+          assunto: "Incidente de Insanidade Mental",
+          fatos: "Surgem dúvidas fundadas acerca da integridade mental do acusado ao tempo do fato.",
+          fundamentacao: "Nos termos do art. 149 do CPP, impõe-se perícia oficial.",
+          pedidos: "Instauração do incidente e suspensão do processo até juntada do laudo."
+        }
+      },
+      {
+        id: "mpsp-restituicao-coisas", organ: "MPSP", category: "Criminal / Investigação",
+        title: "Parecer em Pedido de Restituição de Coisas Apreendidas",
+        legalRef: "Arts. 118 a 124 do CPP",
+        summary: "Manifestação favorável ou contrária à devolução de bem apreendido em inquérito.",
+        defaultFields: {
+          enderecamento: "JUÍZO DA ___ VARA CRIMINAL",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Requerente",
+          partePassiva: "Justiça Pública",
+          assunto: "Parecer — Restituição de Bem",
+          fatos: "Avalia-se se o bem ainda interessa ao processo criminal ou comprova propriedade lícita.",
+          fundamentacao: "Aplicação dos arts. 118 e 120 do CPP.",
+          pedidos: "Deferimento / indeferimento da restituição."
+        }
+      },
+      {
+        id: "mpf-extradição-cooperacao", organ: "MPF", category: "Cooperação Internacional",
+        title: "Pedido de Cooperação Jurídica Internacional (MLAT)",
+        legalRef: "Art. 26 do CPC • Tratados Bilaterais",
+        summary: "Obtenção de prova ou bloqueio de ativos no exterior via DRCI/MJSP.",
+        defaultFields: {
+          enderecamento: "AUTORIDADE CENTRAL — DRCI / MJSP",
+          processo: "CJI nº 0000/2026",
+          autor: "Ministério Público Federal",
+          partePassiva: "Autoridade Estrangeira",
+          assunto: "Cooperação Jurídica Internacional",
+          fatos: "Investigação criminal federal com ramificações transnacionais.",
+          fundamentacao: "Fundamento em tratado internacional de auxílio mútuo (MLAT) ou reciprocidade.",
+          pedidos: "Encaminhamento formal do pedido de cooperação ao Estado estrangeiro."
+        }
+      },
+      {
+        id: "pgr-conflito-atribuicao", organ: "PGR", category: "Atuação Institucional",
+        title: "Decisão em Conflito de Atribuições (MP)",
+        legalRef: "Art. 118 da CF • Art. 129 CF",
+        summary: "Resolução de conflito entre órgãos do Ministério Público sobre quem deve oficiar.",
+        defaultFields: {
+          enderecamento: "PROCURADORIA-GERAL DA REPÚBLICA",
+          processo: "CA nº 0000/2026",
+          autor: "Órgão Suscitante",
+          partePassiva: "Órgão Suscitado",
+          assunto: "Decisão em Conflito de Atribuições",
+          fatos: "Divergência entre ramos/órgãos ministeriais quanto à atribuição investigativa.",
+          fundamentacao: "Apreciação da competência material e territorial.",
+          pedidos: "Fixação do órgão ministerial com atribuição para prosseguir no feito."
+        }
+      },
+      {
+        id: "dpesp-tutela-urgencia-autonoma", organ: "DPESP", category: "Cível e Família",
+        title: "Tutela Cautelar / Antecipada Antecedente",
+        legalRef: "Arts. 303 a 310 do CPC",
+        summary: "Medida emergencial antes da formulação do pedido principal completo.",
+        defaultFields: {
+          enderecamento: "JUÍZO CÍVEL DE CIDADE DOS ARTISTAS - SP",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Assistido(a) — DPESP",
+          partePassiva: "Parte Ré",
+          assunto: "Tutela de Urgência Antecedente",
+          fatos: "Situação de urgência contemporânea ao ajuizamento impede aguardar a instrução completa.",
+          fundamentacao: "Requisitos do art. 303 do CPC preenchidos.",
+          pedidos: "Concessão liminar imediata e prazo para aditamento da inicial."
+        }
+      },
+      {
+        id: "dpesp-curadoria-especial", organ: "DPESP", category: "Cível e Família",
+        title: "Contestação por Negativa Geral (Curadoria Especial)",
+        legalRef: "Art. 72, II, e Art. 341, parágrafo único, CPC",
+        summary: "Defesa de réu citado por edital ou hora certa revel.",
+        defaultFields: {
+          enderecamento: "JUÍZO CÍVEL",
+          processo: "PROC nº 0000000-00.2026.8.26.0000",
+          autor: "Parte Autora",
+          partePassiva: "Réu Revel — Curador Especial (DPESP)",
+          assunto: "Contestação por Negativa Geral",
+          fatos: "Nomeada a Defensoria Pública como Curadora Especial de réu citado fictamente.",
+          fundamentacao: "Permissão legal expressa do art. 341, parágrafo único, do CPC.",
+          pedidos: "Requer-se o acolhimento da negativa geral e regular instrução probatória."
+        }
+      },
+      {
+        id: "tjsp-sentenca-juizado", organ: "TJSP", category: "Sentenças e Acórdãos",
+        title: "Sentença do Juizado Especial Cível (JEC)",
+        legalRef: "Art. 38 da Lei nº 9.099/1995",
+        summary: "Sentença concisa dispensando relatório formal nos termos do rito sumaríssimo.",
+        defaultFields: {
+          enderecamento: "JUIZADO ESPECIAL CÍVEL — TJSP",
+          processo: "JEC nº 0000000-00.2026.8.26.0000",
+          autor: "Requerente",
+          partePassiva: "Requerido(a)",
+          assunto: "Sentença (JEC)",
+          fatos: "Dispensado o relatório nos termos do art. 38 da Lei nº 9.099/1995.",
+          fundamentacao: "Examinados os elementos de prova e o direito aplicável.",
+          pedidos: "JULGO (procedente/improcedente) o pedido. Sem custas nem honorários nesta instância."
+        }
+      },
+      {
+        id: "oab-parecer-etica", organ: "OAB", category: "Ética e Disciplina (TED)",
+        title: "Consulta / Parecer de Ética Profissional (Publicidade / Honorários)",
+        legalRef: "CED/OAB • Provimento 205/2021",
+        summary: "Orientação preventiva sobre limites éticos da publicidade e advocacia.",
+        defaultFields: {
+          enderecamento: "TRIBUNAL DE ÉTICA E DISCIPLINA — OAB/SP",
+          processo: "CONS nº 0000/2026",
+          autor: "Advogado(a) Consulente",
+          partePassiva: "TED",
+          assunto: "Parecer de Consulta Ética",
+          fatos: "Submete-se questão em tese sobre conduta profissional à luz do Código de Ética.",
+          fundamentacao: "Provimento nº 205/2021 do Conselho Federal da OAB e Código de Ética e Disciplina.",
+          pedidos: "Aprova-se a ementa orientativa para a classe."
+        }
+      },
+      {
+        id: "trf3-oficio-dpf", organ: "TRF3", category: "Decisões Federais",
+        title: "Ofício à Polícia Federal (Cumprimento de Ordem Judicial)",
+        legalRef: "Art. 109 CF",
+        summary: "Determinação judicial dirigida à Superintendência/Delegacia da Polícia Federal.",
+        defaultFields: {
+          enderecamento: "SUPERINTENDÊNCIA REGIONAL DA POLÍCIA FEDERAL — SP",
+          processo: "OF-TRF3 nº 0000/2026",
+          autor: "Justiça Federal / TRF-3",
+          partePassiva: "Polícia Federal",
+          assunto: "Ofício Judicial à Polícia Federal",
+          fatos: "Por determinação proferida nos autos eletrônicos, solicita-se o cumprimento da diligência descrita.",
+          fundamentacao: "Cooperativa instrução probatória e execução de medida cautelar.",
+          pedidos: "Cumprir e informar nos autos no prazo assinalado."
+        }
       }
     ];
 
@@ -6081,9 +6851,35 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       document.getElementById('app-screen').classList.remove('hidden');
 
       updateHeaderAndTabs();
-      if (user.isAdmin || user.canManageUsers) syncPendingRequestsFromFirestore(true);
+      if (canAccessAdmin(user)) syncPendingRequestsFromFirestore(true);
       switchView('home');
       showToast(`Bem-vindo(a), ${user.name}!`);
+    }
+
+    function switchActiveOrgan(oid, navigateTo = null) {
+      if (!state.currentUser || !ORGANS[oid]) return;
+      const allowed = (state.currentUser.organs || []).includes(oid) || state.currentUser.isAdmin;
+      if (!allowed) {
+        showToast(`Seu perfil não possui vínculo com ${ORGANS[oid].sigla}.`, 'warning');
+        return;
+      }
+      state.activeOrgan = oid;
+      updateHeaderAndTabs();
+      if (navigateTo) {
+        switchView(navigateTo);
+      } else if (state.activeView === 'home') renderHome();
+      else if (state.activeView === 'news') renderNews();
+      else if (state.activeView === 'folders') renderFolders();
+      else if (state.activeView === 'catalog') {
+        populateCategoryFilter();
+        renderCatalog();
+      } else if (state.activeView === 'editor') {
+        const firstOfOrgan = TEMPLATES.find(t => t.organ === oid);
+        if (firstOfOrgan) openTemplateInEditor(firstOfOrgan.id);
+      } else if (state.activeView === 'history') {
+        renderHistory();
+      }
+      showToast(`Órgão alterado para ${ORGANS[oid].sigla}.`);
     }
 
     function updateHeaderAndTabs() {
@@ -6098,14 +6894,20 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       }
       document.getElementById('header-organ-title').textContent = org.nome;
       document.getElementById('current-user-name').textContent = user.name;
-      document.getElementById('current-user-orgs').textContent = `Vínculo: ${user.organs.join(' • ')}`;
+      const orgsEl = document.getElementById('current-user-orgs');
+      if (orgsEl) {
+        orgsEl.textContent = user.organs.length > 2
+          ? `${user.organs.length} órgãos vinculados`
+          : `Vínculo: ${user.organs.join(' • ')}`;
+        orgsEl.title = `Vínculos: ${user.organs.join(' • ')}`;
+      }
 
       // Admin nav visibility & pending badge
       const adminBtn = document.getElementById('nav-admin-btn');
       const instGroup = document.getElementById('sidebar-institucional-group');
       const pendingCount = state.users.filter(u => u.status === 'pending').length;
       const pendingBadge = document.getElementById('pending-count-badge');
-      if (user.isAdmin || user.canManageUsers) {
+      if (canAccessAdmin(user)) {
         adminBtn.classList.remove('hidden');
         if (instGroup) instGroup.classList.remove('hidden');
         if (pendingCount > 0) {
@@ -6126,48 +6928,46 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
       const fBadge = document.getElementById('folders-count-badge');
       if (fBadge) fBadge.textContent = visibleFolders.length;
 
-      // Render Organ Switcher Ribbon (strictly authorized organs only!)
+      // Render Organ Switcher (dropdown when >3 organs so header never overflows)
       const ribbon = document.getElementById('organ-switcher-tabs');
-      ribbon.innerHTML = user.organs.map(oid => {
-        const o = ORGANS[oid];
-        const active = oid === state.activeOrgan;
-        return `
-          <button type="button" data-select-organ="${oid}"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 border ${
-              active
-                ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                : 'bg-white text-slate-600 border-slate-200 hover:text-slate-900 hover:border-slate-400'
-            }">
-            <span class="w-2 h-2 rounded-full" style="background:${o.accent}"></span>
-            ${o.sigla}
-          </button>
-        `;
-      }).join('');
-
-      ribbon.querySelectorAll('[data-select-organ]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const oid = btn.getAttribute('data-select-organ');
-          if (!state.currentUser.organs.includes(oid)) return;
-          state.activeOrgan = oid;
-          updateHeaderAndTabs();
-          if (state.activeView === 'home') renderHome();
-          else if (state.activeView === 'news') renderNews();
-          else if (state.activeView === 'folders') renderFolders();
-          else if (state.activeView === 'catalog') {
-            populateCategoryFilter();
-            renderCatalog();
-          } else if (state.activeView === 'editor') {
-            const firstOfOrgan = TEMPLATES.find(t => t.organ === oid);
-            if (firstOfOrgan) openTemplateInEditor(firstOfOrgan.id);
-          } else if (state.activeView === 'history') {
-            renderHistory();
-          }
+      if (user.organs.length > 3) {
+        ribbon.innerHTML = `
+          <div class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white shadow-xs">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${org.accent}"></span>
+            <select id="organ-switcher-select" aria-label="Selecionar órgão ativo" class="bg-transparent text-xs font-bold text-slate-900 focus:outline-none cursor-pointer pr-1 max-w-[200px] sm:max-w-[260px]">
+              ${user.organs.map(oid => {
+                const o = ORGANS[oid];
+                if (!o) return '';
+                return `<option value="${esc(oid)}" ${oid === state.activeOrgan ? 'selected' : ''}>${esc(o.sigla)} — ${esc(o.nome)}</option>`;
+              }).join('')}
+            </select>
+          </div>`;
+        const sel = document.getElementById('organ-switcher-select');
+        if (sel) sel.addEventListener('change', () => switchActiveOrgan(sel.value));
+      } else {
+        ribbon.innerHTML = user.organs.map(oid => {
+          const o = ORGANS[oid];
+          const active = oid === state.activeOrgan;
+          return `
+            <button type="button" data-select-organ="${oid}"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 border ${
+                active
+                  ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                  : 'bg-white text-slate-600 border-slate-200 hover:text-slate-900 hover:border-slate-400'
+              }">
+              <span class="w-2 h-2 rounded-full" style="background:${o.accent}"></span>
+              ${o.sigla}
+            </button>
+          `;
+        }).join('');
+        ribbon.querySelectorAll('[data-select-organ]').forEach(btn => {
+          btn.addEventListener('click', () => switchActiveOrgan(btn.getAttribute('data-select-organ')));
         });
-      });
+      }
     }
 
     function switchView(viewName) {
-      if (viewName === 'admin' && !(state.currentUser?.isAdmin || state.currentUser?.canManageUsers)) return;
+      if (viewName === 'admin' && !canAccessAdmin(state.currentUser)) return;
       state.activeView = viewName;
 
       ['home', 'news', 'folders', 'catalog', 'editor', 'history', 'admin'].forEach(v => {
@@ -6304,12 +7104,7 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
               showToast(`Seu perfil não possui vínculo com ${ORGANS[targetOrg]?.sigla || targetOrg}. Solicite habilitação à Administração.`, 'warning');
               return;
             }
-            if (typeof switchOrgan === 'function') {
-              switchOrgan(targetOrg);
-            } else {
-              state.activeOrgan = targetOrg;
-              renderApp();
-            }
+            switchActiveOrgan(targetOrg, 'home');
           });
         });
       }
@@ -6427,6 +7222,33 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
             <p class="text-[10px] text-slate-500 pt-0.5">Os documentos na folha A4 continuam em fundo branco para impressão fiel.</p>
           </div>
 
+          ${(user.organs && user.organs.includes('ADV')) || user.isAdmin ? (() => {
+            const op = user.officeProfile || {};
+            return `
+            <form id="profile-office-form" class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5 space-y-2.5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="briefcase" class="w-4 h-4 text-indigo-700 shrink-0"></i>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">Dados do Escritório (Advocacia Privada)</div>
+                  <div class="text-[10px] text-slate-500">Utilizados no cabeçalho e rodapé das peças emitidas em <strong>ADV</strong>.</div>
+                </div>
+              </div>
+              <input id="po-name" type="text" value="${esc(op.name || '')}" placeholder="Nome do Escritório de Advocacia" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="po-cnpj" type="text" value="${esc(op.cnpj || '')}" placeholder="CNPJ (opcional)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+                <input id="po-oab" type="text" value="${esc(op.oabNumber || '')}" placeholder="OAB/SP (ex: 123.456)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="po-phone" type="text" value="${esc(op.phone || '')}" placeholder="Telefone / WhatsApp" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+                <input id="po-email" type="email" value="${esc(op.email || '')}" placeholder="E-mail do escritório" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              </div>
+              <input id="po-address" type="text" value="${esc(op.address || '')}" placeholder="Endereço completo (rodapé dos documentos)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <div class="flex justify-end">
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold">Salvar Dados do Escritório</button>
+              </div>
+            </form>`;
+          })() : ''}
+
           <div class="flex justify-end pt-2 border-t border-slate-100">
             <button type="button" id="modal-done-profile" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Concluir</button>
           </div>
@@ -6450,6 +7272,29 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
           openProfileModal();
         });
       });
+      const officeForm = document.getElementById('profile-office-form');
+      if (officeForm) {
+        officeForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const officeProfile = {
+            name: document.getElementById('po-name').value.trim(),
+            cnpj: document.getElementById('po-cnpj').value.trim(),
+            oabNumber: document.getElementById('po-oab').value.trim(),
+            phone: document.getElementById('po-phone').value.trim(),
+            email: document.getElementById('po-email').value.trim(),
+            address: document.getElementById('po-address').value.trim()
+          };
+          state.currentUser.officeProfile = officeProfile;
+          const idx = state.users.findIndex(u => u.id === state.currentUser.id);
+          if (idx >= 0) state.users[idx].officeProfile = officeProfile;
+          safeSave(STORAGE_KEYS.USERS, state.users);
+          if (fbConnected && fbDb && fbAuth && fbAuth.currentUser) {
+            fbDb.collection('users').doc(fbAuth.currentUser.uid).set({ officeProfile }, { merge: true }).catch(() => {});
+          }
+          if (state.selectedTemplate && state.selectedTemplate.organ === 'ADV') renderPreview();
+          showToast('Dados do escritório salvos e aplicados às peças ADV!');
+        });
+      }
       lucide.createIcons();
     }
 
@@ -6659,7 +7504,11 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
           </div>
 
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
-            <label class="block text-xs font-semibold text-slate-700">Imagem de Capa (Opcional)</label>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <label class="block text-xs font-semibold text-slate-700">Imagem de Capa (Opcional)</label>
+              <span class="text-[10px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded">Padrão recomendado: 1200 × 630 px (16:9 / paisagem)</span>
+            </div>
+            <p class="text-[10px] text-slate-500">Use imagens horizontais em JPG, PNG ou WebP (até 2 MB) para melhor enquadramento na Home, na lista e no artigo.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input id="mn-cover-url" type="url" value="${existingItem?.coverUrl && !existingItem.coverUrl.startsWith('data:') ? esc(existingItem.coverUrl) : ''}" placeholder="https://exemplo.com/imagem.jpg" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
               <label class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer flex items-center justify-center gap-1.5">
@@ -6804,7 +7653,7 @@ O material já reflete os modelos oficiais disponíveis no **Emissor** do portal
     }
 
     function renderNews() {
-      const canPublish = state.currentUser?.isAdmin || state.currentUser?.canManageUsers;
+      const canPublish = canAccessAdmin(state.currentUser);
       document.getElementById('btn-open-new-news').classList.toggle('hidden', !canPublish);
 
       const listView = document.getElementById('news-list-view');
@@ -7337,15 +8186,50 @@ ${cargoLabel} — ${auth.organ.toUpperCase()}`;
       });
     }
 
+
+    const ALL_ORGAN_KEYS = ['MPSP', 'MPF', 'PGR', 'PRODECON', 'DPESP', 'ADV', 'TJSP', 'TRF3', 'STJ', 'OAB'];
+
+    function isGlobalAdmin(user) {
+      return Boolean(user && user.isAdmin);
+    }
+
+    function getAdminOrgans(user) {
+      if (!user) return [];
+      if (user.isAdmin) return [...ALL_ORGAN_KEYS];
+      const set = new Set(Array.isArray(user.adminOrgans) ? user.adminOrgans.filter(k => ALL_ORGAN_KEYS.includes(k)) : []);
+      if (user.role && Array.isArray(state.roles)) {
+        const matchedRoles = state.roles.filter(r => r.isAdminRole && r.name === user.role);
+        matchedRoles.forEach(r => {
+          if (r.organ === 'GERAL') ALL_ORGAN_KEYS.forEach(k => set.add(k));
+          else if (ALL_ORGAN_KEYS.includes(r.organ)) set.add(r.organ);
+        });
+      }
+      return [...set];
+    }
+
+    function canAccessAdmin(user) {
+      if (!user) return false;
+      return Boolean(user.isAdmin || user.canManageUsers || getAdminOrgans(user).length > 0);
+    }
+
     function renderAdminRoles() {
       const box = document.getElementById('admin-roles-list');
       if (!box) return;
-      box.innerHTML = state.roles.map(r => `
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800">
-          ${esc(r.name)} <span class="text-[10px] text-slate-500">(${esc(r.organ)})</span>
-          <button type="button" data-del-role="${r.id}" class="text-slate-400 hover:text-red-700 font-bold ml-1">×</button>
-        </span>
-      `).join('');
+      const me = state.currentUser;
+      const globalAdm = isGlobalAdmin(me);
+      const myAdminOrgs = getAdminOrgans(me);
+      const visibleRoles = globalAdm
+        ? state.roles
+        : state.roles.filter(r => r.organ === 'GERAL' || myAdminOrgs.includes(r.organ));
+      box.innerHTML = visibleRoles.map(r => {
+        const canDel = globalAdm || (r.organ !== 'GERAL' && myAdminOrgs.includes(r.organ));
+        return `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border ${r.isAdminRole ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-slate-200 bg-slate-50 text-slate-800'} text-xs font-semibold">
+          ${r.isAdminRole ? '<span class="px-1.5 py-0.2 rounded bg-amber-500 text-slate-950 text-[9px] font-black">ADM</span>' : ''}
+          ${esc(r.name)} <span class="text-[10px] opacity-75">(${esc(r.organ)})</span>
+          ${canDel ? `<button type="button" data-del-role="${r.id}" class="text-slate-400 hover:text-red-700 font-bold ml-1">×</button>` : ''}
+        </span>`;
+      }).join('');
       box.querySelectorAll('[data-del-role]').forEach(btn => {
         btn.addEventListener('click', () => {
           if (state.roles.length <= 1) { showToast('Mantenha ao menos um cargo cadastrado.', 'error'); return; }
@@ -7621,9 +8505,79 @@ ${u.type}${u.contact ? ' — ' + u.contact : ''}`;
       if (window.lucide) lucide.createIcons();
     }
 
+    function formatInlineMarkdown(escapedStr) {
+      return escapedStr
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/__(.+?)__/g, '<u>$1</u>')
+        .replace(/~~(.+?)~~/g, '<s>$1</s>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    }
+
     function formatParagraphs(text) {
       if (!text) return '';
-      return text.split('\n').filter(l => l.trim() !== '').map(l => `<p style="text-indent: 32px; margin-bottom: 8px;">${esc(l)}</p>`).join('');
+      const align = state.docTextAlign || 'justify';
+      const lh = state.docLineHeight || '1.5';
+      const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+      let html = '';
+      let inUl = false;
+      let inOl = false;
+      const closeLists = () => {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+      };
+      for (const raw of lines) {
+        const trimmed = raw.trim();
+        if (trimmed.startsWith('&gt; ') || trimmed.startsWith('> ')) {
+          closeLists();
+          const quoteText = formatInlineMarkdown(esc(trimmed.replace(/^>\s*/, '')));
+          html += `<p style="margin: 10px 0 10px 4cm; font-size: 0.88em; line-height: 1.25; text-align: ${align};">${quoteText}</p>`;
+        } else if (/^[-•]\s+/.test(trimmed)) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (!inUl) { html += `<ul style="margin: 6px 0 8px 36px; list-style: disc; line-height: ${lh}; text-align: ${align};">`; inUl = true; }
+          html += `<li style="margin-bottom: 3px;">${formatInlineMarkdown(esc(trimmed.replace(/^[-•]\s+/, '')))}</li>`;
+        } else if (/^\d+\.\s+/.test(trimmed)) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (!inOl) { html += `<ol style="margin: 6px 0 8px 36px; list-style: decimal; line-height: ${lh}; text-align: ${align};">`; inOl = true; }
+          html += `<li style="margin-bottom: 3px;">${formatInlineMarkdown(esc(trimmed.replace(/^\d+\.\s+/, '')))}</li>`;
+        } else {
+          closeLists();
+          const indent = align === 'justify' || align === 'left' ? 'text-indent: 32px;' : '';
+          html += `<p style="${indent} margin-bottom: 8px; line-height: ${lh}; text-align: ${align};">${formatInlineMarkdown(esc(raw))}</p>`;
+        }
+      }
+      closeLists();
+      return html;
+    }
+
+    function applyWordFormat(fmt) {
+      const target = window._lastEditorTextarea;
+      if (!target || !document.body.contains(target)) {
+        showToast('Clique primeiro em um campo de texto (Fatos, Fundamentação ou Pedidos).', 'warning');
+        return;
+      }
+      const start = target.selectionStart || 0;
+      const end = target.selectionEnd || 0;
+      const val = target.value;
+      const sel = val.slice(start, end);
+      let replacement = sel;
+      if (fmt === 'bold') replacement = `**${sel || 'texto em negrito'}**`;
+      else if (fmt === 'italic') replacement = `*${sel || 'texto em itálico'}*`;
+      else if (fmt === 'underline') replacement = `__${sel || 'texto sublinhado'}__`;
+      else if (fmt === 'strike') replacement = `~~${sel || 'texto tachado'}~~`;
+      else if (fmt === 'quote') replacement = (sel || 'Citação de jurisprudência ou doutrina').split(/\r?\n/).map(l => `> ${l.replace(/^>\s*/, '')}`).join('\n');
+      else if (fmt === 'bullet') replacement = (sel || 'Item').split(/\r?\n/).map(l => `• ${l.replace(/^[-•]\s*/, '')}`).join('\n');
+      else if (fmt === 'number') replacement = (sel || 'Item').split(/\r?\n/).map((l, i) => `${i + 1}. ${l.replace(/^\d+\.\s*/, '')}`).join('\n');
+      else if (fmt === 'upper') replacement = (sel || val).toUpperCase();
+      else if (fmt === 'lower') replacement = (sel || val).toLowerCase();
+
+      if ((fmt === 'upper' || fmt === 'lower') && !sel) {
+        target.value = replacement;
+      } else {
+        target.value = val.slice(0, start) + replacement + val.slice(end);
+        target.setSelectionRange(start, start + replacement.length);
+      }
+      target.focus();
+      target.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
     function renderPreview() {
@@ -7636,6 +8590,32 @@ ${u.type}${u.contact ? ' — ' + u.contact : ''}`;
         ${state.showWatermark ? `<div class="a4-watermark" style="color:${org.accent}">${esc(org.sigla)} • OFICIAL</div>` : ''}
 
         <!-- OFFICIAL LETTERHEAD -->
+        ${(() => {
+          const op = (org.sigla === 'ADV' && state.currentUser && state.currentUser.officeProfile && state.currentUser.officeProfile.name)
+            ? state.currentUser.officeProfile
+            : null;
+          if (op) {
+            const subParts = [
+              op.oabNumber ? `OAB/SP ${esc(op.oabNumber)}` : '',
+              op.cnpj ? `CNPJ ${esc(op.cnpj)}` : ''
+            ].filter(Boolean).join(' • ');
+            const contactParts = [
+              op.phone ? `Tel: ${esc(op.phone)}` : '',
+              op.email ? esc(op.email) : ''
+            ].filter(Boolean).join(' • ');
+            return `
+        <div style="border-bottom: 2.5px solid ${org.accent}; padding-bottom: 14px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: 'Inter', Arial, sans-serif;">
+          <div style="min-width: 0;">
+            <div style="font-size: 15px; font-weight: 800; color: #0f172a; letter-spacing: 0.3px; text-transform: uppercase;">${esc(op.name)}</div>
+            <div style="font-size: 9.5px; font-weight: 700; color: ${org.accent}; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 2px;">Advocacia & Consultoria Jurídica${subParts ? ` • ${subParts}` : ''}</div>
+          </div>
+          <div style="text-align: right; flex-shrink: 0;">
+            ${contactParts ? `<div style="font-size: 9.5px; font-weight: 600; color: #334155;">${contactParts}</div>` : ''}
+            <div style="font-size: 9.5px; color: #64748b; margin-top: 2px;">Protocolo: <strong>${esc(f.protocolo)}</strong></div>
+          </div>
+        </div>`;
+          }
+          return `
         <div style="border-bottom: 2.5px solid ${org.accent}; padding-bottom: 14px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
           <div style="flex-shrink: 0;">${org.logoSvg(false)}</div>
           <div style="text-align: right; font-family: 'Inter', Arial, sans-serif;">
@@ -7643,7 +8623,8 @@ ${u.type}${u.contact ? ' — ' + u.contact : ''}`;
             <div style="font-size: 10px; font-weight: 600; color: #334155; margin-top: 2px;">${esc(f.unidade || org.unidade)}</div>
             <div style="font-size: 9.5px; color: #64748b; margin-top: 2px;">Protocolo: <strong>${esc(f.protocolo)}</strong></div>
           </div>
-        </div>
+        </div>`;
+        })()}
 
         <!-- ENDEREÇAMENTO -->
         <div style="font-weight: 700; text-transform: uppercase; margin-bottom: 18px; font-size: 12.5px; line-height: 1.4;">
@@ -7665,7 +8646,7 @@ ${u.type}${u.contact ? ' — ' + u.contact : ''}`;
         </div>
 
         <!-- BODY -->
-        <div style="flex: 1;">
+        <div style="flex: 1; font-family: ${state.docFontFamily || "'Times New Roman', Times, serif"}; font-size: ${state.docFontSize || '12pt'}; line-height: ${state.docLineHeight || '1.5'}; text-align: ${state.docTextAlign || 'justify'};">
           ${f.fatos ? `<h4 style="font-size: 12.5px; font-weight: 700; text-transform: uppercase; margin: 14px 0 6px 0; color: #0f172a;">I — Dos Fatos</h4>${formatParagraphs(f.fatos)}` : ''}
           ${f.fundamentacao ? `<h4 style="font-size: 12.5px; font-weight: 700; text-transform: uppercase; margin: 14px 0 6px 0; color: #0f172a;">II — Da Fundamentação Jurídica</h4>${formatParagraphs(f.fundamentacao)}` : ''}
           ${f.pedidos ? `<h4 style="font-size: 12.5px; font-weight: 700; text-transform: uppercase; margin: 14px 0 6px 0; color: #0f172a;">III — Dos Pedidos e Determinações</h4>${formatParagraphs(f.pedidos)}` : ''}
@@ -7709,10 +8690,20 @@ ${u.type}${u.contact ? ' — ' + u.contact : ''}`;
         </div>
 
         <!-- FOOTER -->
+        ${(() => {
+          const op = (org.sigla === 'ADV' && state.currentUser && state.currentUser.officeProfile && state.currentUser.officeProfile.name)
+            ? state.currentUser.officeProfile
+            : null;
+          const line1 = op && op.address ? op.address : org.endereco;
+          const line2 = op
+            ? [op.cnpj ? `CNPJ: ${op.cnpj}` : '', op.phone ? `Tel: ${op.phone}` : '', op.email || ''].filter(Boolean).join(' • ') || org.contato
+            : org.contato;
+          return `
         <div style="margin-top: 26px; padding-top: 10px; border-top: 1px solid #cbd5e1; text-align: center; font-family: 'Inter', Arial, sans-serif; font-size: 9.2px; color: #64748b;">
-          <div>${esc(org.endereco)}</div>
-          <div>${esc(org.contato)}</div>
-        </div>
+          <div>${esc(line1)}</div>
+          <div>${esc(line2)}</div>
+        </div>`;
+        })()}
       `;
 
       document.getElementById('print-area').innerHTML = html;
@@ -7934,20 +8925,31 @@ ${u.type}${u.contact ? ' — ' + u.contact : ''}`;
 
     function renderAdmin(skipSync = false) {
       if (!skipSync) syncPendingRequestsFromFirestore(true);
-      const activeCount = state.users.filter(u => u.status === 'active').length;
-      const pendingCount = state.users.filter(u => u.status === 'pending').length;
+      const me = state.currentUser;
+      const globalAdm = isGlobalAdmin(me);
+      const myAdminOrgs = getAdminOrgans(me);
+
+      const visibleUsers = globalAdm
+        ? state.users
+        : state.users.filter(u => !u.isAdmin && (u.organs || []).some(o => myAdminOrgs.includes(o)));
+      const visibleDocsCount = globalAdm
+        ? state.docs.length
+        : state.docs.filter(d => myAdminOrgs.includes(d.organ)).length;
+
+      const activeCount = visibleUsers.filter(u => u.status === 'active').length;
+      const pendingCount = visibleUsers.filter(u => u.status === 'pending').length;
       document.getElementById('admin-stat-active').textContent = activeCount;
       document.getElementById('admin-stat-pending').textContent = pendingCount;
-      document.getElementById('admin-stat-docs').textContent = state.docs.length;
+      document.getElementById('admin-stat-docs').textContent = visibleDocsCount;
 
-      // Show Firebase config card only to full Admin
+      // Show Firebase config card only to full Master Admin
       const intCard = document.getElementById('admin-integration-card');
-      if (intCard) intCard.classList.toggle('hidden', !state.currentUser?.isAdmin);
+      if (intCard) intCard.classList.toggle('hidden', !globalAdm);
 
       updateFirebaseBadges();
 
       const tbody = document.getElementById('admin-users-tbody');
-      tbody.innerHTML = state.users.map(u => {
+      tbody.innerHTML = visibleUsers.map(u => {
         const statusBadge = {
           active: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Ativo</span>',
           pending: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Pendente</span>',
@@ -7955,8 +8957,10 @@ ${u.type}${u.contact ? ' — ' + u.contact : ''}`;
         }[u.status] || u.status;
 
         const instEmails = uniqueEmailList(u.institutionalEmails);
-        const orgChecks = ['MPSP', 'MPF', 'PGR', 'PRODECON', 'DPESP', 'ADV', 'TJSP', 'TRF3', 'STJ', 'OAB'].map(oid => {
-          const checked = u.organs.includes(oid) ? 'checked' : '';
+        const uAdminOrgs = Array.isArray(u.adminOrgans) ? u.adminOrgans : [];
+        const allowedKeysForRow = globalAdm ? ALL_ORGAN_KEYS : myAdminOrgs;
+        const orgChecks = allowedKeysForRow.map(oid => {
+          const checked = (u.organs || []).includes(oid) ? 'checked' : '';
           return `
             <label class="inline-flex items-center gap-1 mr-2 text-xs font-semibold cursor-pointer">
               <input type="checkbox" data-toggle-org="${u.id}:${oid}" ${checked} class="accent-slate-900" />
@@ -7969,22 +8973,23 @@ ${u.type}${u.contact ? ' — ' + u.contact : ''}`;
             <td class="px-4 py-3">
               <div class="font-semibold text-slate-900">${esc(u.name)}</div>
               <div class="text-[11px] text-slate-500">${esc(u.role)}</div>
-              ${u.isAdmin ? '<span class="text-[10px] font-bold text-indigo-800">Chefia Institucional</span>' : ''}
+              ${u.isAdmin ? '<span class="text-[10px] font-bold text-indigo-800">Chefia Geral (Master)</span>' : ''}
+              ${!u.isAdmin && uAdminOrgs.length ? `<div class="mt-0.5"><span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">Admin Setorial: ${esc(uAdminOrgs.join(', '))}</span></div>` : ''}
             </td>
             <td class="px-4 py-3 text-xs">
               <div class="text-slate-600"><span class="text-[10px] font-bold uppercase text-slate-400">Real:</span> ${esc(u.realEmail || '—')}</div>
               <div class="font-mono text-[11px] text-indigo-900 mt-0.5">${instEmails.length ? instEmails.map(esc).join('<br/>') : '—'}</div>
             </td>
             <td class="px-4 py-3">${statusBadge}</td>
-            <td class="px-4 py-3 whitespace-nowrap">
-              <div>${orgChecks}</div>
-              ${!u.isAdmin ? `<label class="inline-flex items-center gap-1 mt-1 text-[10px] font-semibold text-amber-800 cursor-pointer"><input type="checkbox" data-toggle-mgr="${u.id}" ${u.canManageUsers ? 'checked' : ''} class="accent-amber-600" /> Pode cadastrar usuários</label>` : ''}
+            <td class="px-4 py-3">
+              <div class="flex flex-wrap gap-y-1 max-w-xs">${orgChecks}</div>
+              ${globalAdm && !u.isAdmin ? `<label class="inline-flex items-center gap-1 mt-1 text-[10px] font-semibold text-amber-800 cursor-pointer"><input type="checkbox" data-toggle-mgr="${u.id}" ${u.canManageUsers ? 'checked' : ''} class="accent-amber-600" /> Pode cadastrar usuários</label>` : ''}
             </td>
             <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
-              <button type="button" data-edit-user="${u.id}" class="px-2.5 py-1 rounded-md border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold">Editar</button>
+              ${(globalAdm || !u.isAdmin) ? `<button type="button" data-edit-user="${u.id}" class="px-2.5 py-1 rounded-md border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold">Editar</button>` : ''}
               ${u.status !== 'active' ? `<button type="button" data-set-status="${u.id}:active" class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Aprovar</button>` : ''}
               ${u.status === 'pending' ? `<button type="button" data-set-status="${u.id}:rejected" class="px-2.5 py-1 rounded-md border border-red-200 hover:bg-red-50 text-red-700 text-xs font-semibold">Recusar</button>` : ''}
-              ${!u.isAdmin ? `<button type="button" data-del-user="${u.id}" class="px-2.5 py-1 rounded-md border border-red-200 hover:bg-red-50 text-red-700 text-xs font-semibold" title="Excluir registro">Excluir</button>` : ''}
+              ${globalAdm && !u.isAdmin ? `<button type="button" data-del-user="${u.id}" class="px-2.5 py-1 rounded-md border border-red-200 hover:bg-red-50 text-red-700 text-xs font-semibold" title="Excluir registro">Excluir</button>` : ''}
             </td>
           </tr>`;
       }).join('');
@@ -8150,7 +9155,7 @@ Sua solicitação de acesso ao Sistema Integrado de Justiça (Cidade dos Artista
       box.innerHTML = `
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h3 class="text-lg font-bold text-slate-900">Editar Membro do MP</h3>
+            <h3 class="text-lg font-bold text-slate-900">Editar Membro do Sistema de Justiça</h3>
             <p class="text-[11px] text-slate-500">Atualize dados, cargo, vínculos e status da conta.</p>
           </div>
           <button type="button" id="modal-close-eu" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -8214,8 +9219,21 @@ Sua solicitação de acesso ao Sistema Integrado de Justiça (Cidade dos Artista
             </div>
             <p class="text-[10px] text-slate-500">Você pode personalizar livremente o e-mail institucional de cada órgão autorizado.</p>
           </div>
+          ${isGlobalAdmin(state.currentUser) && !user.isAdmin ? `
+            <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3 space-y-2">
+              <div class="text-xs font-bold text-amber-950">Cargos Administrativos por Órgão (Admin Setorial)</div>
+              <p class="text-[10px] text-amber-800">Selecione os órgãos que este membro poderá administrar (aprovar novos membros e gerenciar apenas atribuições do órgão).</p>
+              <div class="flex flex-wrap gap-3">
+                ${ALL_ORGAN_KEYS.map(oid => `
+                  <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-950 cursor-pointer">
+                    <input type="checkbox" name="eu-admin-org" value="${oid}" ${(Array.isArray(user.adminOrgans) && user.adminOrgans.includes(oid)) ? 'checked' : ''} class="accent-amber-600" />
+                    <span>${oid}</span>
+                  </label>`).join('')}
+              </div>
+            </div>
+          ` : ''}
           <label class="inline-flex items-center gap-2 text-xs font-semibold text-amber-800 cursor-pointer pt-1">
-            <input id="eu-can-manage" type="checkbox" ${user.canManageUsers || user.isAdmin ? 'checked' : ''} ${user.isAdmin ? 'disabled' : ''} class="accent-amber-600" />
+            <input id="eu-can-manage" type="checkbox" ${user.canManageUsers || user.isAdmin ? 'checked' : ''} ${user.isAdmin || !isGlobalAdmin(state.currentUser) ? 'disabled' : ''} class="accent-amber-600" />
             Pode cadastrar e gerenciar usuários
           </label>
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
@@ -8299,6 +9317,10 @@ Sua solicitação de acesso ao Sistema Integrado de Justiça (Cidade dos Artista
         user.status = status;
         user.canManageUsers = canManageUsers;
         user.organs = organs;
+        if (isGlobalAdmin(state.currentUser) && !user.isAdmin) {
+          user.adminOrgans = [...box.querySelectorAll('input[name="eu-admin-org"]:checked')].map(c => c.value);
+          if (user.adminOrgans.length > 0) user.canManageUsers = true;
+        }
         user.institutionalEmails = customInstEmails;
         safeSave(STORAGE_KEYS.USERS, state.users);
 
@@ -8535,6 +9557,29 @@ Sua solicitação de acesso ao Sistema Integrado de Justiça (Cidade dos Artista
         doLogin(realEmail, pass);
       });
 
+      // Word-style toolbar bindings
+      document.addEventListener('focusin', e => {
+        if (e.target && e.target.tagName === 'TEXTAREA' && e.target.closest('#editor-form-fields')) {
+          window._lastEditorTextarea = e.target;
+          const lbl = document.getElementById('word-toolbar-target');
+          if (lbl) lbl.textContent = 'Campo ativo pronto';
+        }
+      });
+      document.querySelectorAll('[data-wt-fmt]').forEach(btn => {
+        btn.addEventListener('click', () => applyWordFormat(btn.getAttribute('data-wt-fmt')));
+      });
+      ['wt-font-family', 'wt-font-size', 'wt-align', 'wt-line-height'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', () => {
+          state.docFontFamily = document.getElementById('wt-font-family')?.value || "'Times New Roman', Times, serif";
+          state.docFontSize = document.getElementById('wt-font-size')?.value || '12pt';
+          state.docTextAlign = document.getElementById('wt-align')?.value || 'justify';
+          state.docLineHeight = document.getElementById('wt-line-height')?.value || '1.5';
+          renderPreview();
+        });
+      });
+
       setupSignaturePad();
       document.getElementById('sig-enable-toggle').addEventListener('change', e => {
         state.sigEnabled = e.target.checked;
@@ -8640,13 +9685,22 @@ Sua solicitação de acesso ao Sistema Integrado de Justiça (Cidade dos Artista
         e.preventDefault();
         const name = document.getElementById('new-role-name').value.trim();
         const organ = document.getElementById('new-role-organ').value;
+        const isAdminRole = Boolean(document.getElementById('new-role-is-admin')?.checked);
         if (!name) return;
-        state.roles.push({ id: 'r-' + Date.now(), name, organ });
+        const me = state.currentUser;
+        if (!isGlobalAdmin(me)) {
+          const allowed = getAdminOrgans(me);
+          if (organ === 'GERAL' || !allowed.includes(organ)) {
+            showToast('Você só pode criar cargos para os órgãos que administra.', 'error');
+            return;
+          }
+        }
+        state.roles.push({ id: 'r-' + Date.now(), name, organ, isAdminRole });
         safeSave(STORAGE_KEYS.ROLES, state.roles);
         e.target.reset();
         renderAdminRoles();
         populateRolesDropdown();
-        showToast(`Cargo "${name}" adicionado!`);
+        showToast(`Cargo "${name}" adicionado${isAdminRole ? ' (Administrativo)' : ''}!`);
       });
 
       // Live preview of institutional emails (Admin Create User)
